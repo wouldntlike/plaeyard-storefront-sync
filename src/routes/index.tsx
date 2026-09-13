@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/plaeyard-bottles-hero.png.asset.json";
+import heroAsset from "@/assets/plaeyard-hero-mat.jpeg.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CollectionRow } from "@/components/CollectionRow";
 import { CategoryTiles } from "@/components/CategoryTiles";
@@ -34,8 +34,8 @@ function Index() {
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
         <img
           src={heroAsset.url}
-          alt="Three plaeyard water bottles in plum, cream, and blush"
-          width={1275}
+          alt="Woman carrying a plum plaeyard yoga mat with a pink strap outdoors"
+          width={1356}
           height={1920}
           className="absolute inset-0 size-full object-cover object-center"
         />
