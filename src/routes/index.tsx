@@ -45,7 +45,7 @@ function Index() {
             come as you are.
           </h1>
           <div className="mt-6">
-            <PillButton asChild variant="blushToPlum" size="lg">
+            <PillButton asChild variant="blushOutline" size="lg">
               <Link to="/shop">shop the collection</Link>
             </PillButton>
           </div>
