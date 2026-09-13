@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import heroAsset from "@/assets/plaeyard-hero-mat.jpeg.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CollectionRow } from "@/components/CollectionRow";
@@ -29,6 +30,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const navigate = useNavigate();
+  const [isRolling, setIsRolling] = useState(false);
+
+  const handleShopClick = () => {
+    if (isRolling) return;
+    setIsRolling(true);
+    setTimeout(() => {
+      navigate({ to: "/shop" });
+    }, 700);
+  };
+
   return (
     <SiteLayout>
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
@@ -48,8 +60,14 @@ function Index() {
             mats and bottles made simple, built to go wherever your practice does.
           </p>
           <div className="mt-8">
-            <PillButton asChild variant="cream" size="lg">
-              <Link to="/shop">shop the collection</Link>
+            <PillButton
+              variant="cream"
+              size="lg"
+              onClick={handleShopClick}
+              className={isRolling ? "animate-roll-up pointer-events-none" : ""}
+              aria-label="shop the collection"
+            >
+              <span>shop the collection</span>
             </PillButton>
           </div>
         </div>
