@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Youtube, Music2 } from "lucide-react";
-import wordmark from "@/assets/plaeyard-wordmark.png";
+import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { EmailCapture } from "./EmailCapture";
 
 export function SiteFooter() {
@@ -99,12 +99,12 @@ export function SiteFooter() {
 
       <div className="mt-14">
         <img
-          src={wordmark}
+          src={wordmarkAsset.url}
           alt=""
           aria-hidden="true"
           loading="lazy"
           width={1920}
-          height={640}
+          height={537}
           className="w-[112%] max-w-none -translate-x-[6%] translate-y-[14%] opacity-100 brightness-0 invert-[0.92] sepia-[0.15]"
         />
       </div>
