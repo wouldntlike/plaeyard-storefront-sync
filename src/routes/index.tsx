@@ -48,7 +48,7 @@ function Index() {
             mats and bottles made simple, built to go wherever your practice does.
           </p>
           <div className="mt-8">
-            <PillButton asChild variant="cream" size="lg">
+            <PillButton asChild variant="blushToPlum" size="lg">
               <Link to="/shop">shop the collection</Link>
             </PillButton>
           </div>

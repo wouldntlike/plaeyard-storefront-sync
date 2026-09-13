@@ -12,6 +12,7 @@ export const pillVariants = cva(
         blush: "bg-blush text-plum hover:brightness-105",
         outline: "bg-transparent text-plum ring-1 ring-inset ring-plum/30 hover:bg-plum/5",
         ghostCream: "bg-cream/15 text-cream hover:bg-cream/25",
+        blushToPlum: "bg-blush text-plum hover:bg-plum hover:text-cream active:bg-plum active:text-cream",
       },
       size: {
         sm: "h-9 px-4 text-[10px]",
