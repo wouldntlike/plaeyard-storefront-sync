@@ -35,7 +35,7 @@ export function SiteHeader() {
               alt="plaeyard"
               width={1920}
               height={537}
-              className="h-12 w-auto sm:h-14"
+              className="h-8 w-auto sm:h-9"
             />
           </Link>
 
