@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Search, User, ShoppingBag } from "lucide-react";
-import wordmark from "@/assets/plaeyard-wordmark.png";
+import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
 import { MarqueeBar } from "./MarqueeBar";
 
@@ -31,11 +31,11 @@ export function SiteHeader() {
 
           <Link to="/" className="shrink-0" aria-label="plaeyard home">
             <img
-              src={wordmark}
+              src={wordmarkAsset.url}
               alt="plaeyard"
               width={1920}
-              height={640}
-              className="h-6 w-auto sm:h-7"
+              height={537}
+              className="h-12 w-auto sm:h-14"
             />
           </Link>
 
