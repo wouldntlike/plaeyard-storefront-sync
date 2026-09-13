@@ -1,24 +1,64 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import heroImage from "@/assets/hero-beach.jpg";
+import { SiteLayout } from "@/components/SiteLayout";
+import { CollectionRow } from "@/components/CollectionRow";
+import { CategoryTiles } from "@/components/CategoryTiles";
+import { ValuesSection } from "@/components/ValuesSection";
+import { NewsletterBand } from "@/components/NewsletterBand";
+import { PillButton } from "@/components/PillButton";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "plaeyard — mats & bottles for wherever you land" },
+      {
+        name: "description",
+        content:
+          "plaeyard makes simple, durable yoga mats and water bottles. come as you are — free US shipping over $75.",
+      },
+      { property: "og:title", content: "plaeyard — come as you are" },
+      {
+        property: "og:description",
+        content: "simple, durable mats and bottles for wherever you land.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteLayout>
+      <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
+        <img
+          src={heroImage}
+          alt="Woman on the beach at sunrise holding a rolled plaeyard mat"
+          width={1536}
+          height={1920}
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+        <div className="hero-scrim absolute inset-0" />
+        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
+          <h1 className="text-display max-w-2xl text-5xl text-cream sm:text-7xl lg:text-8xl">
+            come as you are.
+          </h1>
+          <p className="mt-4 max-w-md text-sm text-cream/80 sm:text-base">
+            mats and bottles made simple, built to go wherever your practice does.
+          </p>
+          <div className="mt-8">
+            <PillButton asChild variant="cream" size="lg">
+              <Link to="/shop">shop the collection</Link>
+            </PillButton>
+          </div>
+        </div>
+      </section>
+
+      <CollectionRow />
+      <CategoryTiles />
+      <ValuesSection />
+      <NewsletterBand />
+    </SiteLayout>
   );
 }
