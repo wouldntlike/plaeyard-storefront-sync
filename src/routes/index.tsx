@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import heroAsset from "@/assets/plaeyard-hero-mat.jpeg.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CollectionRow } from "@/components/CollectionRow";
