@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/plaeyard-hero-mat.jpeg.asset.json";
+import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CollectionRow } from "@/components/CollectionRow";
 import { CategoryTiles } from "@/components/CategoryTiles";
