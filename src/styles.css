@@ -52,7 +52,7 @@
   --shadow-card: 0 10px 30px -12px oklch(0.2534 0.0577 0.45 / 18%);
   --shadow-card-hover: 0 18px 44px -14px oklch(0.2534 0.0577 0.45 / 28%);
 
-  --animate-marquee: marquee 31.2s linear infinite;
+  --animate-marquee: marquee 46.8s linear infinite;
 }
 
 @keyframes marquee {
