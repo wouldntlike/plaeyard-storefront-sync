@@ -2,8 +2,6 @@ import valuesVideo from "@/assets/values-background.mp4.asset.json";
 
 const VALUES = [
   { title: "a place to plae", copy: "one mat, one bottle, nothing you don't need." },
-  { title: "durable", copy: "built to be dragged through sand, sweat and seasons." },
-  { title: "yours", copy: "no rules, no levels — just the space you show up in." },
 ];
 
 export function ValuesSection() {
