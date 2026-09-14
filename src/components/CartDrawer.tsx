@@ -32,7 +32,11 @@ export function CartDrawer() {
   const handleCheckout = () => {
     const checkoutUrl = getCheckoutUrl();
     if (checkoutUrl) {
-      window.open(checkoutUrl, "_blank");
+      const win = window.open(checkoutUrl, "_blank");
+      if (!win) {
+        // Popup was blocked — navigate this tab instead
+        window.location.assign(checkoutUrl);
+      }
       setOpen(false);
     }
   };
