@@ -1,4 +1,4 @@
-const MESSAGE = "free US shipping on orders over $75";
+const MESSAGE = "free us shipping over $90";
 
 export function MarqueeBar() {
   const items = Array.from({ length: 12 });
