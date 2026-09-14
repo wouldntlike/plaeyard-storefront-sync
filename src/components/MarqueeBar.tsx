@@ -10,7 +10,7 @@ export function MarqueeBar() {
             {items.map((_, i) => (
               <span
                 key={i}
-                className="label-caps px-6 text-[10px] whitespace-nowrap text-cream/90"
+                className="label-caps px-6 text-[10px] whitespace-nowrap text-blush"
               >
                 {MESSAGE}
               </span>
