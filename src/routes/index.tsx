@@ -46,7 +46,7 @@ function Index() {
               come as you are.
             </h1>
             <p className="mt-3 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
-              plaemats are now available
+              your foundation to plae
             </p>
           </div>
           <div className="mt-6">
