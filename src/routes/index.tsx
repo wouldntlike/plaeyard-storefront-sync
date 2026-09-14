@@ -41,12 +41,14 @@ function Index() {
         />
         <div className="hero-scrim absolute inset-0" />
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-start justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
-          <h1 className="text-display max-w-2xl text-[2.4rem] text-cream sm:text-[3.6rem] lg:text-[4.8rem]">
-            come as you are.
-          </h1>
-          <p className="mt-3 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
-            plaemats are now available
-          </p>
+          <div className="-translate-y-[30px]">
+            <h1 className="text-display max-w-2xl text-[2.4rem] text-cream sm:text-[3.6rem] lg:text-[4.8rem]">
+              come as you are.
+            </h1>
+            <p className="mt-3 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
+              plaemats are now available
+            </p>
+          </div>
           <div className="mt-6">
             <PillButton asChild variant="blushOutline" size="lg">
               <Link to="/shop">shop the collection</Link>
