@@ -41,7 +41,7 @@ function Index() {
         />
         <div className="hero-scrim absolute inset-0" />
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-start justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
-          <div className="-translate-y-[30px]">
+          <div>
             <h1 className="text-display max-w-2xl text-[2.4rem] text-cream sm:text-[3.6rem] lg:text-[4.8rem]">
               come as you are.
             </h1>
