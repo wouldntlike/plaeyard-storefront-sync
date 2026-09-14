@@ -45,7 +45,7 @@ function Index() {
             <h1 className="text-display max-w-2xl text-[2.4rem] text-cream sm:text-[3.6rem] lg:text-[4.8rem]">
               come as you are.
             </h1>
-            <p className="mt-3 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
+            <p className="mt-1 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
               your foundation to plae
             </p>
           </div>
