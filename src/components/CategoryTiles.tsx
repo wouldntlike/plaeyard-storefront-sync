@@ -9,13 +9,13 @@ const TILES = [
 export function CategoryTiles() {
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="flex flex-col gap-4">
         {TILES.map((tile, index) => (
           <Link
             key={tile.handle}
             to="/collection/$handle"
             params={{ handle: tile.handle }}
-            className="group relative flex min-h-[420px] sm:min-h-[520px] flex-col justify-end overflow-hidden rounded-card p-8 shadow-card transition-shadow hover:shadow-card-hover"
+            className="group relative flex min-h-[300px] sm:min-h-[360px] flex-col justify-end overflow-hidden rounded-card p-8 shadow-card transition-shadow hover:shadow-card-hover"
             style={{
               backgroundColor: index === 0 ? "var(--blush)" : "var(--plum)",
             }}
