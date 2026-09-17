@@ -98,9 +98,9 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
 
       console.error("customerCreate failed:", errors);
-      return storefrontFallback();
+      return { ok: false, message: "something went wrong. try again." };
     } catch (error) {
       console.error(error);
-      return storefrontFallback();
+      return { ok: false, message: "something went wrong. try again." };
     }
   });
