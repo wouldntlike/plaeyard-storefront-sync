@@ -43,9 +43,23 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const token =
+    // Prefer a dedicated admin token (raw shpat_...). The connector's online
+    // token is stored as a JSON blob ({ access_token, scope, ... }) and lacks
+    // write_customers — unwrap it as a fallback so the call at least works
+    // once a customer-scoped token is provided.
+    const raw =
+      process.env["SHOPIFY_ADMIN_TOKEN"] ??
       process.env["SHOPIFY_ONLINE_ACCESS_TOKEN:user:zoUhcNywxSZrsSs14IgvvJUP85a2"] ??
-      process.env["SHOPIFY_ACCESS_TOKEN"];
+      process.env["SHOPIFY_ACCESS_TOKEN"] ??
+      "";
+    let token = raw;
+    if (raw.startsWith("{")) {
+      try {
+        token = JSON.parse(raw).access_token ?? "";
+      } catch {
+        token = "";
+      }
+    }
     if (!token) {
       return { ok: false, message: "Store admin access is not configured." };
     }
@@ -58,12 +72,15 @@ export const subscribeEmail = createServerFn({ method: "POST" })
         headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token },
         body: JSON.stringify({ query, variables }),
       });
+      const json = await res.json().catch(() => null);
       if (!res.ok) {
-        const body = await res.text();
-        console.error(`Shopify admin request failed [${res.status}]: ${body}`);
+        console.error(`Shopify admin request failed [${res.status}]:`, json ?? res.statusText);
         throw new Error(`Shopify admin request failed [${res.status}]`);
       }
-      return res.json();
+      if (json?.errors) {
+        console.error("Shopify admin GraphQL errors:", JSON.stringify(json.errors));
+      }
+      return json;
     };
 
     try {
