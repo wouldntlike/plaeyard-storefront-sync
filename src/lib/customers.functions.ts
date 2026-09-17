@@ -43,9 +43,9 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const onlineToken = process.env["SHOPIFY_ONLINE_ACCESS_TOKEN:user:zoUhcNywxSZrsSs14IgvvJUP85a2"];
-    const token = onlineToken ?? process.env["SHOPIFY_ACCESS_TOKEN"];
-    console.log("[subscribeEmail] onlineToken present:", Boolean(onlineToken), "| fallback present:", Boolean(process.env["SHOPIFY_ACCESS_TOKEN"]));
+    const token =
+      process.env["SHOPIFY_ONLINE_ACCESS_TOKEN:user:zoUhcNywxSZrsSs14IgvvJUP85a2"] ??
+      process.env["SHOPIFY_ACCESS_TOKEN"];
     if (!token) {
       return { ok: false, message: "Store admin access is not configured." };
     }
