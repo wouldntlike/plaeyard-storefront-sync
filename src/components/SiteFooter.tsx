@@ -9,7 +9,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-4">
         <div className="flex items-start gap-3">
           {[
-            { icon: Instagram, label: "Instagram", href: "https://instagram.com" },
+            { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/plaeyard/" },
             { icon: Music2, label: "TikTok", href: "https://tiktok.com" },
             { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
           ].map(({ icon: Icon, label, href }) => (
