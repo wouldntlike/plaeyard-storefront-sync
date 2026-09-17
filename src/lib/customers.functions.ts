@@ -43,14 +43,19 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const token = process.env["SHOPIFY_ACCESS_TOKEN"];
+    const token =
+      process.env["SHOPIFY_ONLINE_ACCESS_TOKEN:user:zoUhcNywxSZrsSs14IgvvJUP85a2"] ??
+      process.env["SHOPIFY_ACCESS_TOKEN"];
+    if (!token) {
+      return { ok: false, message: "Store admin access is not configured." };
+    }
 
-    const adminEndpoint = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
+    const endpoint = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
 
     const call = async (query: string, variables: Record<string, unknown>) => {
-      const res = await fetch(adminEndpoint, {
+      const res = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token ?? "" },
+        headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": token },
         body: JSON.stringify({ query, variables }),
       });
       if (!res.ok) {
@@ -60,46 +65,6 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
       return res.json();
     };
-
-    // Fallback: Storefront API customerCreate (no tags, but always works
-    // with the public storefront token). Ensures signups land in the
-    // Shopify customer list even if the admin token is unavailable.
-    const storefrontFallback = async () => {
-      const res = await fetch(
-        `https://${SHOP_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Shopify-Storefront-Access-Token": "019a938c794a0134fb8db280cefb3f26",
-          },
-          body: JSON.stringify({
-            query: STOREFRONT_CUSTOMER_CREATE,
-            variables: {
-              input: {
-                email: data.email,
-                password: crypto.randomUUID() + "Aa1!",
-                acceptsMarketing: true,
-              },
-            },
-          }),
-        },
-      );
-      const json = await res.json();
-      const errs = json?.data?.customerCreate?.customerUserErrors ?? [];
-      if (json?.data?.customerCreate?.customer) {
-        return { ok: true, message: "you're on the list." };
-      }
-      if (errs.some((e: { message: string }) => e.message.toLowerCase().includes("taken"))) {
-        return { ok: true, message: "you're already on the list." };
-      }
-      console.error("storefront customerCreate failed:", errs);
-      return { ok: false, message: errs[0]?.message ?? "something went wrong." };
-    };
-
-    if (!token) {
-      return storefrontFallback();
-    }
 
     try {
       const created = await call(CUSTOMER_CREATE, {
