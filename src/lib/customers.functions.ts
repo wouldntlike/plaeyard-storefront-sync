@@ -43,9 +43,7 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const token =
-      process.env["SHOPIFY_ONLINE_ACCESS_TOKEN:user:zoUhcNywxSZrsSs14IgvvJUP85a2"] ??
-      process.env["SHOPIFY_ACCESS_TOKEN"];
+    const token = process.env["SHOPIFY_ACCESS_TOKEN"];
     if (!token) {
       return { ok: false, message: "Store admin access is not configured." };
     }
