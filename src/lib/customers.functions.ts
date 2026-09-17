@@ -29,6 +29,18 @@ const CUSTOMER_UPDATE_TAGS = `
   }
 `;
 
+// Storefront API fallback (works with the public storefront token).
+// Creates a subscribed customer without tags; a random password is set
+// because the Storefront API requires one.
+const STOREFRONT_CUSTOMER_CREATE = `
+  mutation customerCreate($input: CustomerCreateInput!) {
+    customerCreate(input: $input) {
+      customer { id email }
+      customerUserErrors { field message }
+    }
+  }
+`;
+
 /**
  * Adds an email to the Shopify customer list with the given tags.
  * Used by the newsletter band, the footer VIP list, and product "notify me" captures.
