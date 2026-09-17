@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 const TILES = [
-  { title: "mats", handle: "mats", copy: "grip that stays put." },
+  { title: "mats", handle: "mats", copy: "your foundation to Plae" },
   { title: "water bottles", handle: "water-bottles", copy: "coming soon." },
 ];
 
