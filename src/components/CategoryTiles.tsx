@@ -15,7 +15,7 @@ export function CategoryTiles() {
             key={tile.handle}
             to="/collection/$handle"
             params={{ handle: tile.handle }}
-            className="group relative flex min-h-[300px] sm:min-h-[360px] flex-col justify-end overflow-hidden rounded-card p-8 shadow-card transition-shadow hover:shadow-card-hover"
+            className="group relative flex min-h-[225px] sm:min-h-[270px] flex-col justify-end overflow-hidden rounded-card p-8 shadow-card transition-shadow hover:shadow-card-hover"
             style={{
               backgroundColor: index === 0 ? "var(--blush)" : "var(--plum)",
             }}
