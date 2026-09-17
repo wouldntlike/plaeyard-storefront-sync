@@ -3,6 +3,7 @@ import { useCartSync } from "@/hooks/useCartSync";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CartDrawer } from "./CartDrawer";
+import { WelcomePopup } from "./WelcomePopup";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   useCartSync();
