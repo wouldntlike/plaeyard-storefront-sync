@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="flex items-start gap-3">
           {[
             { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/plaeyard/" },
-            { icon: Music2, label: "TikTok", href: "https://tiktok.com" },
+            { icon: Music2, label: "TikTok", href: "https://www.tiktok.com/@plaeyard?_r=1&_t=ZT-99p6jDty0Bp" },
             { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
           ].map(({ icon: Icon, label, href }) => (
             <a
