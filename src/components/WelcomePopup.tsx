@@ -88,7 +88,7 @@ export function WelcomePopup() {
                 welcome to plaeyard
               </h2>
               <p className="mt-2 text-sm text-plum/70">
-                sign up for launch news, insider tips, and all things plae.
+                early drops, restocks, community events.
               </p>
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3">
                 <input
