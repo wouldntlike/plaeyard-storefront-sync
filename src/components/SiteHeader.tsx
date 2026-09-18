@@ -1,33 +1,71 @@
-import { Link } from "@tanstack/react-router";
-import { Search, ShoppingBag } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
+import { fetchProducts, formatPrice, type ShopifyProduct } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
+
+const MENU_LINKS = [
+  { label: "about", to: "/about" },
+  { label: "shipping & returns", to: "/shipping-returns" },
+  { label: "order support", to: "/order-support" },
+];
 
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
   const setOpen = useCartStore((s) => s.setOpen);
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const { data } = useQuery({
+    queryKey: ["products", "all"],
+    queryFn: () => fetchProducts(10),
+  });
+  const products = (data ?? []).slice(0, 4);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [menuOpen]);
+
+  const closeAndGo = (to: string) => {
+    setMenuOpen(false);
+    navigate({ to });
+  };
+
   return (
-    <div className="sticky top-0 z-50">
+    <div className="sticky top-0 z-50" ref={panelRef}>
       <MarqueeBar />
       <header className="border-b border-plum/10 bg-cream/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <nav className="flex flex-1 items-center gap-5">
-            <Link
-              to="/shop"
-              className="label-caps text-[10px] text-plum transition-opacity hover:opacity-60"
+          <div className="flex flex-1 items-center">
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="flex size-10 items-center justify-center rounded-full text-plum transition-colors hover:bg-plum/5"
             >
-              Shop
-            </Link>
-            <Link
-              to="/about"
-              className="label-caps text-[10px] text-plum transition-opacity hover:opacity-60"
-            >
-              About
-            </Link>
-          </nav>
+              {menuOpen ? <X className="size-[20px]" /> : <Menu className="size-[20px]" />}
+            </button>
+          </div>
 
           <Link to="/" className="shrink-0" aria-label="plaeyard home">
             <img
@@ -61,7 +99,93 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+
+        {/* dropdown panel */}
+        <div
+          className={`absolute inset-x-0 top-full overflow-hidden border-b border-plum/10 bg-cream/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out ${
+            menuOpen ? "max-h-[80vh] opacity-100" : "pointer-events-none max-h-0 opacity-0"
+          }`}
+        >
+          <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6">
+            {/* products */}
+            <div className="flex flex-col gap-3">
+              {products.map((product) => (
+                <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
+              ))}
+              {products.length === 0 && (
+                <div className="flex flex-col gap-3">
+                  {[0, 1].map((i) => (
+                    <div key={i} className="h-20 animate-pulse rounded-2xl bg-plum/5" />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 flex justify-center">
+              <button
+                onClick={() => closeAndGo("/shop")}
+                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
+              >
+                shop all
+              </button>
+            </div>
+
+            <div className="mt-6 border-t border-plum/10 pt-5">
+              <nav className="flex flex-col gap-4">
+                {MENU_LINKS.map((link) => (
+                  <button
+                    key={link.to}
+                    onClick={() => closeAndGo(link.to)}
+                    className="label-caps text-left text-[11px] text-plum transition-opacity hover:opacity-60"
+                  >
+                    {link.label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </div>
       </header>
     </div>
+  );
+}
+
+function MenuProductRow({
+  product,
+  onGo,
+}: {
+  product: ShopifyProduct;
+  onGo: (to: string) => void;
+}) {
+  const node = product.node;
+  const image = node.images.edges[0]?.node.url;
+  const soldOut = !node.availableForSale;
+  const price = formatPrice(
+    node.priceRange.minVariantPrice.amount,
+    node.priceRange.minVariantPrice.currencyCode,
+  );
+
+  return (
+    <button
+      onClick={() => onGo(`/product/${node.handle}`)}
+      className="flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-shadow hover:shadow-md"
+    >
+      <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream">
+        {image ? (
+          <img src={image} alt={node.title} className="size-full object-cover" loading="lazy" />
+        ) : null}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="label-caps text-[11px] text-plum">{node.title.toLowerCase()}</p>
+        <p className="mt-0.5 truncate text-xs text-plum/60">
+          {soldOut ? "coming soon" : price}
+        </p>
+      </div>
+      {soldOut && (
+        <span className="label-caps shrink-0 rounded-full bg-blush px-3 py-1 text-[9px] text-plum">
+          coming soon
+        </span>
+      )}
+    </button>
   );
 }
