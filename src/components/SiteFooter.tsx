@@ -78,9 +78,9 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href="mailto:support@plaeyard.com" className="hover:text-blush">
+                <Link to="/order-support" className="hover:text-blush">
                   order support
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/shipping-returns" className="hover:text-blush">
