@@ -43,6 +43,14 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
+    // Klaviyo is the primary email destination.
+    let klaviyoOk = false;
+    if (process.env["KLAVIYO_PRIVATE_API_KEY"]) {
+      const { sendToKlaviyo } = await import("./klaviyo.server");
+      const result = await sendToKlaviyo(data.email, data.tags);
+      klaviyoOk = result.ok;
+    }
+
     // Prefer a dedicated admin token (raw shpat_...). The connector's online
     // token is stored as a JSON blob ({ access_token, scope, ... }) and lacks
     // write_customers — unwrap it as a fallback so the call at least works
@@ -61,7 +69,9 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
     }
     if (!token) {
-      return { ok: false, message: "Store admin access is not configured." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "email signup is not configured yet." };
     }
 
     const endpoint = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
@@ -115,9 +125,13 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
 
       console.error("customerCreate failed:", errors);
-      return { ok: false, message: "something went wrong. try again." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "something went wrong. try again." };
     } catch (error) {
       console.error(error);
-      return { ok: false, message: "something went wrong. try again." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "something went wrong. try again." };
     }
   });
