@@ -114,7 +114,7 @@ function About() {
             </p>
           </Section>
 
-          <Section className="bg-plum">
+          <Section dark>
             <p className="text-display text-xl font-bold text-cream sm:text-2xl">
               the world is your plaeyard.
               <br />
