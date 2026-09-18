@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import {
+  SHOPIFY_STORE_PERMANENT_DOMAIN,
+  storefrontApiRequest,
+  type ShopifyProduct,
+} from "@/lib/shopify";
 
 export interface CartItem {
   lineId: string | null;
