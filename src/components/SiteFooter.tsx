@@ -29,7 +29,7 @@ export function SiteFooter() {
         <div className="lg:col-span-2">
           <h3 className="text-display text-2xl text-cream">join the VIP list</h3>
           <p className="mt-2 text-sm text-cream/65">
-            early drops, restocks, and the occasional slow morning playlist.
+            early drops, restocks, community events.
           </p>
           <EmailCapture
             tags={["notify-request"]}
