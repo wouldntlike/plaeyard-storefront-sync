@@ -25,9 +25,17 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-function Section({ children }: { children: ReactNode }) {
+function Section({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
-    <section className="rounded-[18px] bg-card p-6 shadow-card sm:p-10">{children}</section>
+    <section
+      className={
+        dark
+          ? "rounded-[18px] bg-plum p-6 shadow-card sm:p-10"
+          : "rounded-[18px] bg-card p-6 text-plum/80 shadow-card sm:p-10"
+      }
+    >
+      {children}
+    </section>
   );
 }
 
