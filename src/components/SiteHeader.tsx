@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, User, ShoppingBag } from "lucide-react";
+import { Search, ShoppingBag } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
 import { MarqueeBar } from "./MarqueeBar";
@@ -47,15 +47,6 @@ export function SiteHeader() {
             >
               <Search className="size-[18px]" />
             </Link>
-            <a
-              href="https://rttq6t-id.myshopify.com/account"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Account"
-              className="flex size-10 items-center justify-center rounded-full text-plum transition-colors hover:bg-plum/5"
-            >
-              <User className="size-[18px]" />
-            </a>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open cart"
