@@ -64,6 +64,9 @@ const CART_LINES_REMOVE_MUTATION = `
 function formatCheckoutUrl(checkoutUrl: string): string {
   try {
     const url = new URL(checkoutUrl);
+    // The custom domain points at this storefront, so Shopify cart/checkout
+    // URLs must use the myshopify.com host or they hit our 404 page.
+    url.hostname = SHOPIFY_STORE_PERMANENT_DOMAIN;
     url.searchParams.set("channel", "online_store");
     return url.toString();
   } catch {
