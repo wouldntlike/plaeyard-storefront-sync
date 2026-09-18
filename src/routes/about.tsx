@@ -77,8 +77,8 @@ function About() {
           <Section>
             <Lead>we're all learning how to plae.</Lead>
             <p className="mt-6">
-              Your version of movement may look completely different from mine. maybe it's pilates.
-              maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show
+              Your version of movement may look completely different from mine. Maybe it's pilates.
+              Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show
               up for your body today.
             </p>
             <p className="mt-6">
