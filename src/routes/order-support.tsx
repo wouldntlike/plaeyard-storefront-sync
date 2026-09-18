@@ -6,17 +6,17 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/order-support")({
   head: () => ({
     meta: [
-      { title: "order support — plaeyard" },
+      { title: "order support · plaeyard" },
       {
         name: "description",
         content:
-          "quick help with your plaeyard order — tracking, changes, damaged items, and more. reach us at support@plaeyard.com.",
+          "quick help with your plaeyard order: tracking, changes, damaged items, and more. reach us at support@plaeyard.com.",
       },
-      { property: "og:title", content: "order support — plaeyard" },
+      { property: "og:title", content: "order support · plaeyard" },
       {
         property: "og:description",
         content:
-          "quick help with your plaeyard order — tracking, changes, damaged items, and more.",
+          "quick help with your plaeyard order: tracking, changes, damaged items, and more.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

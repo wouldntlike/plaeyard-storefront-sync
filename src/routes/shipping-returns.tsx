@@ -6,17 +6,17 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/shipping-returns")({
   head: () => ({
     meta: [
-      { title: "shipping & returns — plaeyard" },
+      { title: "shipping & returns · plaeyard" },
       {
         name: "description",
         content:
-          "shipping details and return policy for plaeyard. free us shipping over $90. all sales are final — but if something arrives damaged, we'll make it right.",
+          "shipping details and return policy for plaeyard. free us shipping over $90. all sales are final, but if something arrives damaged, we'll make it right.",
       },
-      { property: "og:title", content: "shipping & returns — plaeyard" },
+      { property: "og:title", content: "shipping & returns · plaeyard" },
       {
         property: "og:description",
         content:
-          "free us shipping over $90. all sales are final — if something arrives damaged, we'll make it right.",
+          "free us shipping over $90. all sales are final, but if something arrives damaged, we'll make it right.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
