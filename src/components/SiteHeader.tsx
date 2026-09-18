@@ -102,7 +102,7 @@ export function SiteHeader() {
 
         {/* dropdown panel */}
         <div
-          className={`absolute inset-x-0 top-full overflow-hidden border-b border-plum/10 bg-cream/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out ${
+          className={`absolute inset-x-0 top-full overflow-hidden rounded-b-3xl border-b border-plum/10 bg-cream/95 shadow-[0_20px_32px_-14px_rgba(227,149,166,0.5)] backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out ${
             menuOpen ? "max-h-[80vh] opacity-100" : "pointer-events-none max-h-0 opacity-0"
           }`}
         >
