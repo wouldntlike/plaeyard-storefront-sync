@@ -13,7 +13,7 @@ export const Route = createFileRoute("/collection/$handle")({
         { title: `${title} — plaeyard` },
         {
           name: "description",
-          content: `shop the plaeyard ${title} collection. simple, durable gear with free US shipping over $75.`,
+          content: `shop the plaeyard ${title} collection. simple, durable gear with free US shipping over $90.`,
         },
         { property: "og:title", content: `${title} — plaeyard` },
         { property: "og:description", content: `shop the plaeyard ${title} collection.` },
