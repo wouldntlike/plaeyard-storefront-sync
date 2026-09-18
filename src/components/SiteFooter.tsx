@@ -81,8 +81,8 @@ export function SiteFooter() {
             <p className="label-caps text-[10px] text-cream/50">contact</p>
             <ul className="mt-4 space-y-2 text-sm text-cream/80">
               <li>
-                <a href="mailto:hello@plaeyard.com" className="hover:text-blush">
-                  hello@plaeyard.com
+                <a href="mailto:support@plaeyard.com" className="hover:text-blush">
+                  support@plaeyard.com
                 </a>
               </li>
               <li>
