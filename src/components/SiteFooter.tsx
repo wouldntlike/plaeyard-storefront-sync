@@ -83,14 +83,9 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a
-                  href="https://rttq6t-id.myshopify.com/policies/shipping-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-blush"
-                >
+                <Link to="/shipping-returns" className="hover:text-blush">
                   shipping &amp; returns
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
