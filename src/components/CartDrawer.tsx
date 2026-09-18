@@ -48,7 +48,7 @@ export function CartDrawer() {
           <SheetTitle className="text-display text-2xl lowercase text-plum">your bag</SheetTitle>
           <p className="text-sm text-plum/60">
             {totalItems === 0
-              ? "nothing here yet"
+              ? "nothing here yet, pay to plae"
               : `${totalItems} item${totalItems !== 1 ? "s" : ""}`}
           </p>
         </SheetHeader>
