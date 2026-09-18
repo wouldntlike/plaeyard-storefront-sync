@@ -204,7 +204,7 @@ function ProductPage() {
             <div className="mt-8">
               {soldOut ? (
                 <div className="rounded-card bg-blush/30 p-6">
-                  <p className="label-caps text-[10px] text-plum/60">sold out</p>
+                  <p className="label-caps text-[10px] text-plum/60">COMING SOON</p>
                   <h2 className="text-display mt-2 text-2xl text-plum">
                     tell me when it's here.
                   </h2>
