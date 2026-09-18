@@ -125,9 +125,13 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
 
       console.error("customerCreate failed:", errors);
-      return { ok: false, message: "something went wrong. try again." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "something went wrong. try again." };
     } catch (error) {
       console.error(error);
-      return { ok: false, message: "something went wrong. try again." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "something went wrong. try again." };
     }
   });
