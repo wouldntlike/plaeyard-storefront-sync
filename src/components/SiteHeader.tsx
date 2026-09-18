@@ -102,7 +102,7 @@ export function SiteHeader() {
 
         {/* dropdown panel */}
         <div
-          className={`relative absolute inset-x-0 top-full overflow-hidden rounded-b-3xl border-b border-plum/10 bg-cream/95 shadow-[0_20px_32px_-14px_rgba(227,149,166,0.5)] backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-b-3xl after:bg-blush after:shadow-[0_0_14px_5px_rgba(227,149,166,0.9),0_2px_24px_2px_rgba(227,149,166,0.6)] ${
+          className={`absolute inset-x-0 top-full overflow-hidden rounded-b-3xl border-b border-plum/10 bg-cream/95 shadow-[0_20px_32px_-14px_rgba(227,149,166,0.5)] backdrop-blur-xl transition-[max-height,opacity] duration-300 ease-out after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-b-3xl after:bg-blush after:shadow-[0_0_14px_5px_rgba(227,149,166,0.9),0_2px_24px_2px_rgba(227,149,166,0.6)] ${
             menuOpen ? "max-h-[80vh] opacity-100" : "pointer-events-none max-h-0 opacity-0"
           }`}
         >
