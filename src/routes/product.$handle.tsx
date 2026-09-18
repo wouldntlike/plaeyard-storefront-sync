@@ -206,7 +206,7 @@ function ProductPage() {
                 <div className="rounded-card bg-blush/30 p-6">
                   <p className="label-caps text-[10px] text-plum/60">sold out</p>
                   <h2 className="text-display mt-2 text-2xl text-plum">
-                    tell me when it's back.
+                    tell me when it's here.
                   </h2>
                   <EmailCapture
                     tags={[`notify-${node.handle}`]}
