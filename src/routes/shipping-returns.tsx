@@ -6,17 +6,17 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/shipping-returns")({
   head: () => ({
     meta: [
-      { title: "shipping & returns — plaeyard" },
+      { title: "shipping & returns · plaeyard" },
       {
         name: "description",
         content:
-          "shipping details and return policy for plaeyard. free us shipping over $90. all sales are final — but if something arrives damaged, we'll make it right.",
+          "shipping details and return policy for plaeyard. free us shipping over $90. all sales are final, but if something arrives damaged, we'll make it right.",
       },
-      { property: "og:title", content: "shipping & returns — plaeyard" },
+      { property: "og:title", content: "shipping & returns · plaeyard" },
       {
         property: "og:description",
         content:
-          "free us shipping over $90. all sales are final — if something arrives damaged, we'll make it right.",
+          "free us shipping over $90. all sales are final, but if something arrives damaged, we'll make it right.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -55,12 +55,12 @@ function ShippingReturns() {
               <p className="mt-6">
                 because our products are made in small batches and shipped straight to you, every
                 order is final once it's placed. we don't accept returns or offer refunds for
-                changed minds — so please double-check your color, size, and shipping address before
+                changed minds. so please double-check your color, size, and shipping address before
                 you check out.
               </p>
               <p className="mt-6">
                 that said, we stand behind everything we make. if something arrives damaged or
-                defective, that's on us — see "damaged or defective items" below and we'll make it
+                defective, that's on us. see "damaged or defective items" below and we'll make it
                 right.
               </p>
             </Section>
@@ -70,16 +70,16 @@ function ShippingReturns() {
               <ul className="mt-6 list-disc space-y-3 pl-5">
                 <li>free us shipping on orders over $90.</li>
                 <li>
-                  standard us shipping is a flat rate and typically arrives within 5–10 business
+                  standard us shipping is a flat rate and typically arrives within 5 to 10 business
                   days after your order ships.
                 </li>
                 <li>
-                  orders are processed and shipped within 2–5 business days. you'll get a tracking
+                  orders are processed and shipped within 2 to 5 business days. you'll get a tracking
                   link by email as soon as yours is on the way.
                 </li>
                 <li>
                   we currently ship within the united states. international shipping isn't
-                  available yet — join the vip list and you'll be the first to know when it is.
+                  available yet. join the vip list and you'll be the first to know when it is.
                 </li>
               </ul>
             </Section>
@@ -95,7 +95,7 @@ function ShippingReturns() {
                   support@plaeyard.com
                 </a>{" "}
                 within 14 days of delivery with your order number and a photo of the item. we'll
-                replace it or refund you — whichever works best for you.
+                replace it or refund you, whichever works best for you.
               </p>
             </Section>
 
@@ -104,7 +104,7 @@ function ShippingReturns() {
               <p className="mt-6">
                 once your order is marked delivered by the carrier, plaeyard isn't responsible for
                 lost or stolen packages. if your tracking says delivered but you can't find it,
-                check with neighbors and around your doorstep first — then reach out and we'll help
+                check with neighbors and around your doorstep first. then reach out and we'll help
                 you file a claim with the carrier.
               </p>
             </Section>

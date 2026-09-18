@@ -6,17 +6,17 @@ import type { ReactNode } from "react";
 export const Route = createFileRoute("/order-support")({
   head: () => ({
     meta: [
-      { title: "order support — plaeyard" },
+      { title: "order support · plaeyard" },
       {
         name: "description",
         content:
-          "quick help with your plaeyard order — tracking, changes, damaged items, and more. reach us at support@plaeyard.com.",
+          "quick help with your plaeyard order: tracking, changes, damaged items, and more. reach us at support@plaeyard.com.",
       },
-      { property: "og:title", content: "order support — plaeyard" },
+      { property: "og:title", content: "order support · plaeyard" },
       {
         property: "og:description",
         content:
-          "quick help with your plaeyard order — tracking, changes, damaged items, and more.",
+          "quick help with your plaeyard order: tracking, changes, damaged items, and more.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -45,7 +45,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         as soon as your order ships, you'll get a tracking link by email. orders are processed
-        within 2–5 business days and typically arrive 5–10 business days after that. if your
+        within 2 to 5 business days and typically arrive 5 to 10 business days after that. if your
         tracking hasn't updated in a while, reach out and we'll check on it.
       </>
     ),
@@ -65,7 +65,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     a: (
       <>
         that's on us. email us within 14 days of delivery with your order number and a photo of
-        the item, and we'll replace it or refund you — whichever works best for you.
+        the item, and we'll replace it or refund you, whichever works best for you.
       </>
     ),
   },
@@ -82,7 +82,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "can i return my order?",
     a: (
       <>
-        all sales are final — we don't accept returns or offer refunds for changed minds. but if
+        all sales are final. we don't accept returns or offer refunds for changed minds. but if
         something arrives damaged or defective, we'll always make it right. see the full policy
         on our{" "}
         <Link
@@ -118,7 +118,7 @@ function OrderSupport() {
             <Section>
               <Lead>still need a hand?</Lead>
               <p className="mt-6">
-                we're here. email us any time and we'll get back to you within 1–2 business days.
+                we're here. email us any time and we'll get back to you within 1 to 2 business days.
               </p>
             </Section>
           </div>
