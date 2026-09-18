@@ -44,8 +44,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "where's my order?",
     a: (
       <>
-        as soon as your order ships, you'll get a tracking link by email. orders are processed
-        within 2 to 5 business days and typically arrive 5 to 10 business days after that. if your
+        As soon as your order ships, you'll get a tracking link by email. Orders are processed
+        within 2 to 5 business days and typically arrive 5 to 10 business days after that. If your
         tracking hasn't updated in a while, reach out and we'll check on it.
       </>
     ),
