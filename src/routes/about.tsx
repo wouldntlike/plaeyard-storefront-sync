@@ -3,6 +3,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
 import type { ReactNode } from "react";
+import { MatUnroll } from "@/components/MatUnroll";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/about")({
 
 function Section({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
+    <MatUnroll>
     <section
       className={
         dark
@@ -36,6 +38,7 @@ function Section({ children, dark }: { children: ReactNode; dark?: boolean }) {
     >
       {children}
     </section>
+    </MatUnroll>
   );
 }
 
