@@ -2,8 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 const TILES = [
-  { title: "mats", handle: "mats", copy: "your foundation to Plae" },
-  { title: "water bottles", handle: "water-bottles", copy: "coming soon." },
+  {
+    title: "mats",
+    copy: "your foundation to Plae",
+    to: "/product/$handle" as const,
+    params: { handle: "foundation-mat" },
+  },
+  {
+    title: "water bottles",
+    copy: "coming soon.",
+    to: "/collection/$handle" as const,
+    params: { handle: "water-bottles" },
+  },
 ];
 
 export function CategoryTiles() {
