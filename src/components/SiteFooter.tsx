@@ -113,7 +113,7 @@ export function SiteFooter() {
           loading="lazy"
           width={1920}
           height={537}
-          className="w-[112%] max-w-none -translate-x-[6%] translate-y-[14%] opacity-100 brightness-0 invert-[0.92] sepia-[0.15]"
+          className="mx-auto w-[84%] max-w-none translate-y-[14%] opacity-100 brightness-0 invert-[0.92] sepia-[0.15]"
         />
       </div>
     </footer>
