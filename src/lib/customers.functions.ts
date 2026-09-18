@@ -69,7 +69,9 @@ export const subscribeEmail = createServerFn({ method: "POST" })
       }
     }
     if (!token) {
-      return { ok: false, message: "Store admin access is not configured." };
+      return klaviyoOk
+        ? { ok: true, message: "you're on the list." }
+        : { ok: false, message: "email signup is not configured yet." };
     }
 
     const endpoint = `https://${SHOP_DOMAIN}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`;
