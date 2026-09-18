@@ -35,7 +35,7 @@ function Shop() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
         <h1 className="text-display text-5xl text-plum sm:text-6xl">shop all</h1>
         <p className="mt-3 max-w-md text-sm text-plum/60">
-          everything we make, live from our store.
+          out plae yourself&nbsp;
         </p>
 
         {isLoading ? (
