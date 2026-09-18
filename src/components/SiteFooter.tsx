@@ -49,14 +49,14 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/collection/$handle" params={{ handle: "mats" }} className="hover:text-blush">
+                <Link to="/product/$handle" params={{ handle: "foundation-mat" }} className="hover:text-blush">
                   mats
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/collection/$handle"
-                  params={{ handle: "water-bottles" }}
+                  to="/product/$handle"
+                  params={{ handle: "plae-bottle-1" }}
                   className="hover:text-blush"
                 >
                   water bottles
