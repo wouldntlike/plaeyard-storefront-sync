@@ -54,7 +54,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "can i change or cancel my order?",
     a: (
       <>
-        orders start processing right away, so we can't guarantee changes after checkout. if you
+        Orders start processing right away, so we can't guarantee changes after checkout. If you
         catch a mistake immediately, email us with your order number and we'll do our best to
         catch it before it ships.
       </>
@@ -64,7 +64,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "my order arrived damaged or wrong.",
     a: (
       <>
-        that's on us. email us within 14 days of delivery with your order number and a photo of
+        That's on us. Email us within 14 days of delivery with your order number and a photo of
         the item, and we'll replace it or refund you, whichever works best for you.
       </>
     ),
@@ -73,7 +73,7 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "tracking says delivered, but i can't find it.",
     a: (
       <>
-        check with neighbors and around your doorstep first. still nothing? reach out and we'll
+        Check with neighbors and around your doorstep first. Still nothing? Reach out and we'll
         help you file a claim with the carrier.
       </>
     ),
@@ -82,8 +82,8 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: "can i return my order?",
     a: (
       <>
-        all sales are final. we don't accept returns or offer refunds for changed minds. but if
-        something arrives damaged or defective, we'll always make it right. see the full policy
+        All sales are final. We don't accept returns or offer refunds for changed minds. But if
+        something arrives damaged or defective, we'll always make it right. See the full policy
         on our{" "}
         <Link
           to="/shipping-returns"
@@ -118,7 +118,7 @@ function OrderSupport() {
             <Section>
               <Lead>still need a hand?</Lead>
               <p className="mt-6">
-                we're here. email us any time and we'll get back to you within 1 to 2 business days.
+                We're here. Email us any time and we'll get back to you within 1 to 2 business days.
               </p>
             </Section>
           </div>
