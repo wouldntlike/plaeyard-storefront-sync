@@ -18,7 +18,7 @@ export const Route = createFileRoute("/product/$handle")({
         { title: `${title} — plaeyard` },
         {
           name: "description",
-          content: `${title} from plaeyard. simple, durable, yours. free US shipping on orders over $75.`,
+          content: `${title} from plaeyard. simple, durable, yours. free US shipping on orders over $90.`,
         },
         { property: "og:title", content: `${title} — plaeyard` },
         { property: "og:description", content: `${title} from plaeyard. simple, durable, yours.` },
@@ -227,7 +227,7 @@ function ProductPage() {
               )}
             </div>
 
-            <p className="mt-6 text-xs text-plum/50">free US shipping on orders over $75</p>
+            <p className="mt-6 text-xs text-plum/50">free US shipping on orders over $90</p>
           </div>
         </div>
       </div>

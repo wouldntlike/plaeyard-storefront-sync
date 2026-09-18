@@ -11,7 +11,7 @@ export const Route = createFileRoute("/shop")({
       {
         name: "description",
         content:
-          "browse every plaeyard mat and bottle. simple, durable gear with free US shipping over $75.",
+          "browse every plaeyard mat and bottle. simple, durable gear with free US shipping over $90.",
       },
       { property: "og:title", content: "shop all — plaeyard" },
       { property: "og:description", content: "every plaeyard mat and bottle in one place." },

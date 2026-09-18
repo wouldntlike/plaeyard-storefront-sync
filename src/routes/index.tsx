@@ -14,7 +14,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "plaeyard makes simple, durable yoga mats and water bottles. come as you are — free US shipping over $75.",
+          "plaeyard makes simple, durable yoga mats and water bottles. come as you are — free US shipping over $90.",
       },
       { property: "og:title", content: "plaeyard — come as you are" },
       {
