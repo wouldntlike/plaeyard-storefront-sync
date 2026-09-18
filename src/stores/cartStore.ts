@@ -1,6 +1,10 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import {
+  SHOPIFY_STORE_PERMANENT_DOMAIN,
+  storefrontApiRequest,
+  type ShopifyProduct,
+} from "@/lib/shopify";
 
 export interface CartItem {
   lineId: string | null;
@@ -64,6 +68,9 @@ const CART_LINES_REMOVE_MUTATION = `
 function formatCheckoutUrl(checkoutUrl: string): string {
   try {
     const url = new URL(checkoutUrl);
+    // The custom domain points at this storefront, so Shopify cart/checkout
+    // URLs must use the myshopify.com host or they hit our 404 page.
+    url.hostname = SHOPIFY_STORE_PERMANENT_DOMAIN;
     url.searchParams.set("channel", "online_store");
     return url.toString();
   } catch {
@@ -291,7 +298,10 @@ export const useCartStore = create<CartStore>()(
       },
 
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
-      getCheckoutUrl: () => get().checkoutUrl,
+      getCheckoutUrl: () => {
+        const url = get().checkoutUrl;
+        return url ? formatCheckoutUrl(url) : null;
+      },
 
       syncCart: async () => {
         const { cartId, isSyncing, clearCart } = get();
