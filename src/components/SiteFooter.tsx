@@ -19,14 +19,6 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              onClick={(e) => {
-                // Preview iframes often block window.open; fall back to same-tab navigation.
-                if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey) {
-                  e.preventDefault();
-                  const win = window.open(href, "_blank");
-                  if (!win) window.location.assign(href);
-                }
-              }}
               className="flex size-10 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20"
             >
               <Icon className="size-[18px]" />
