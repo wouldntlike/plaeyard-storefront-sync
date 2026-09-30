@@ -25,7 +25,7 @@ export function ComingSoon() {
 
         <div className="max-w-xl pb-6 sm:pb-10">
           <p className="label-caps text-[10px] text-blush sm:text-xs">come as you are</p>
-          <h1 className="mt-3 text-display text-5xl text-cream sm:text-7xl">coming soon </h1>
+          <h1 className="mt-3 text-display text-2xl text-cream sm:text-4xl">coming soon </h1>
           <p className="mt-4 max-w-md text-sm text-cream/85 sm:text-base">
             early drops, new products, community events.
           </p>
