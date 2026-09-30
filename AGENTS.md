@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Public storefront routes render the shared coming-soon gate; `?preview=store` enables the complete store for the current browser session so launch mode can be reversed without removing storefront code.
