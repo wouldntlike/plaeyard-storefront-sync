@@ -27,8 +27,9 @@ export function ComingSoon() {
           <p className="label-caps text-[10px] text-blush sm:text-xs">come as you are</p>
           <h1 className="mt-3 text-display text-2xl text-cream sm:text-4xl">welcome to the plaeyard </h1>
           <p className="mt-4 max-w-md text-xs font-bold tracking-[0.06em] text-cream sm:text-sm">
-            early drops, new products, community events.
+            be the first to plae
           </p>
+
           <EmailCapture
             tags={["newsletter", "coming-soon"]}
             buttonLabel="join the list"
