@@ -10,13 +10,13 @@ import { PillButton } from "@/components/PillButton";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "plaeyard — be the first to plae" },
+      { title: "plaeyard - be the first to plae" },
       {
         name: "description",
         content:
           "plaeyard is coming soon. be the first to plae — join the list for early access.",
       },
-      { property: "og:title", content: "plaeyard — be the first to plae" },
+      { property: "og:title", content: "plaeyard - be the first to plae" },
       {
         property: "og:description",
         content: "plaeyard is coming soon. be the first to plae — join the list for early access.",
