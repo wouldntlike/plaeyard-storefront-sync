@@ -20,7 +20,7 @@ export function ComingSoon() {
           alt="plaeyard"
           width={1920}
           height={537}
-          className="h-8 w-auto self-center brightness-0 invert sm:h-10"
+          className="h-8 w-auto self-center sm:h-10"
         />
 
         <div className="max-w-xl pb-6 sm:pb-10">
