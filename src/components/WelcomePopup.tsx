@@ -85,7 +85,9 @@ export function WelcomePopup() {
           ) : (
             <>
               <h2 className="text-display text-3xl text-plum">
-                welcome to plaeyard{"\n"}be the first to plae{"\u00a0"}
+                welcome to plaeyard
+                <br />
+                <span className="text-xl">be the first to plae{"\u00a0"}</span>
               </h2>
               <p className="mt-2 text-sm text-plum/70">
                 early drops, restocks, community events.
