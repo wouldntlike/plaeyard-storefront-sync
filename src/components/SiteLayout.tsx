@@ -13,6 +13,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const [storePreview, setStorePreview] = useState(false);
 
   useEffect(() => {
+    // Only the published domains are gated; the editor preview always shows the full store.
+    const host = window.location.hostname;
+    const isPublished =
+      host === "plaeyard.com" ||
+      host === "www.plaeyard.com" ||
+      host === "plaeyard-storefront-sync.lovable.app";
+    if (!isPublished) {
+      setStorePreview(true);
+      return;
+    }
+
     const params = new URLSearchParams(window.location.search);
     if (params.get("preview") === "store") {
       sessionStorage.setItem(PREVIEW_KEY, "1");
