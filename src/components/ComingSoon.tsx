@@ -1,6 +1,7 @@
 import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { EmailCapture } from "./EmailCapture";
+import { PasswordUnlock } from "./PasswordUnlock";
 
 export function ComingSoon() {
   return (
@@ -37,6 +38,9 @@ export function ComingSoon() {
             tone="dark"
             className="mt-7"
           />
+          <div className="mt-6">
+            <PasswordUnlock />
+          </div>
         </div>
       </div>
     </main>
