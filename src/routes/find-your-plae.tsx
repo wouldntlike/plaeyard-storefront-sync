@@ -87,7 +87,7 @@ function FindYourPlae() {
         {done ? (
 
           <div className="mt-10 rounded-3xl bg-plum p-8 text-center">
-            <h2 className="text-2xl font-bold text-blush">your plae is yours.</h2>
+            <h2 className="text-2xl font-bold text-blush">your plae has been shared.</h2>
             <p className="mt-3 text-cream/90">
               {Object.values(answers).flat().join(" · ")}
             </p>
@@ -163,7 +163,7 @@ function FindYourPlae() {
               onClick={onSubmit}
               className="label-caps self-start rounded-full bg-plum px-10 py-3 text-[11px] text-cream disabled:opacity-40"
             >
-              find my plae
+              send to plaeyard
             </button>
           </div>
         )}
