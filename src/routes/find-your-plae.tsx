@@ -137,7 +137,7 @@ function FindYourPlae() {
                 a letter to plaeyard.
               </h2>
               <p className="mt-2 text-base leading-relaxed text-plum/80 sm:text-lg">
-                We're all ears. Tell us what plae means to you, something you've always wanted to try, or what you'd love to see us create.
+                We want to know about you. Tell us what plae means to you, something you've always wanted to try, or what you'd love to see us create.
               </p>
               <textarea
                 value={plae}
