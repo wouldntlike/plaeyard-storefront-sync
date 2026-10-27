@@ -78,9 +78,21 @@ function Community() {
 
             <div className="mt-10 flex justify-center">
               <a
-                href="https://www.instagram.com/plaeyard?obrf=cTRrZzNkejhvdGVo&utm_source=qr"
+                href="https://www.instagram.com/plaeyard/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const url = "https://www.instagram.com/plaeyard/";
+                  const w = window.open(url, "_blank", "noopener,noreferrer");
+                  if (!w) {
+                    try {
+                      (window.top ?? window).location.href = url;
+                    } catch {
+                      window.location.href = url;
+                    }
+                  }
+                }}
                 className="label-caps inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[11px] text-cream transition-colors hover:bg-plum/90"
               >
                 <Instagram className="size-4" aria-hidden="true" />
