@@ -78,7 +78,7 @@ function Community() {
 
             <div className="mt-10 flex justify-center">
               <a
-                href="https://www.instagram.com/plaeyard/"
+                href="https://www.instagram.com/plaeyard?obrf=cTRrZzNkejhvdGVo&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="label-caps inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[11px] text-cream transition-colors hover:bg-plum/90"
