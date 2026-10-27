@@ -40,6 +40,7 @@ export function CollectionRow() {
             <ProductCard
               key={product.node.id}
               product={product}
+              hideDescription={product.node.handle === "foundation-mat"}
               className="w-[78vw] shrink-0 snap-start sm:w-72"
             />
           ))}
