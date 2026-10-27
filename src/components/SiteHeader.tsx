@@ -248,10 +248,10 @@ function CommunityRow({ onGo }: { onGo: (to: string) => void }) {
       className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
       <p className="label-caps truncate text-[11px] text-plum group-hover:text-cream">
-        community
+        COMMUNITY EVENTS
       </p>
       <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
-        come plae with us, upcoming community events
+        come plae with us
       </p>
     </button>
   );
