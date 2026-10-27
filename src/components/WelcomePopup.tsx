@@ -86,7 +86,9 @@ export function WelcomePopup() {
             <>
               <h2 className="text-display text-3xl text-plum">welcome to plaeyard</h2>
               <p className="mt-2 text-sm text-plum/70">
-                sign up for first access to new drops, restocks, community events and all things plae.{"\u00a0"}
+                sign up for launch news, community events{"\u00a0"}
+                <br />
+                and all things plae.{"\u00a0"}
               </p>
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-3">
                 <input
