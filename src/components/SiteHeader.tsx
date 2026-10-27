@@ -211,7 +211,29 @@ function MenuProductRow({
   );
 }
 
+function ComingToPlaeRow({
+  product,
+  onGo,
+}: {
+  product: ShopifyProduct;
+  onGo: (to: string) => void;
+}) {
+  const node = product.node;
+  return (
+    <button
+      onClick={() => onGo(`/product/${node.handle}`)}
+      className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
+    >
+      <p className="label-caps text-[11px] text-plum group-hover:text-cream">coming to plae</p>
+      <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
+        {node.title.toLowerCase()}, coming soon
+      </p>
+    </button>
+  );
+}
+
 function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
+
   return (
     <button
       onClick={() => onGo("/shop")}
