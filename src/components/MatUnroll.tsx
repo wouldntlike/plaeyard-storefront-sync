@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * scroll-linked "yoga mat unrolling" reveal.
- * as the section scrolls into view the content unrolls downward from a rolled
- * edge at the top, like a mat being rolled out on the floor.
+ * as the section scrolls into view the content unrolls downward from the top,
+ * like a mat being rolled out on the floor.
  */
 export function MatUnroll({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -58,19 +58,6 @@ export function MatUnroll({ children }: { children: ReactNode }) {
         }}
       >
         {children}
-      </div>
-
-      {/* the rolled edge that travels down as the mat unrolls */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-0 right-0"
-        style={{
-          top: `calc(${p * 100}% - 7px)`,
-          opacity: p > 0.005 && p < 0.995 ? 1 : 0,
-          transition: "opacity 200ms ease",
-        }}
-      >
-        <div className="mx-1 h-[14px] rounded-full bg-blush shadow-[0_8px_18px_rgba(56,21,33,0.28)]" />
       </div>
     </div>
   );
