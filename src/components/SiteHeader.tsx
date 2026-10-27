@@ -177,7 +177,7 @@ function MenuProductRow({
   return (
     <button
       onClick={() => onGo(`/product/${node.handle}`)}
-      className="flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-shadow hover:shadow-md"
+      className="group flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
       <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream">
         {image ? (
@@ -185,8 +185,8 @@ function MenuProductRow({
         ) : null}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="label-caps text-[11px] text-plum">{node.title.toLowerCase()}</p>
-        <p className="mt-0.5 truncate text-xs text-plum/60">
+        <p className="label-caps text-[11px] text-plum group-hover:text-cream">{node.title.toLowerCase()}</p>
+        <p className="mt-0.5 truncate text-xs text-plum/60 group-hover:text-cream/70">
           {soldOut ? "coming soon" : price}
         </p>
       </div>
@@ -203,10 +203,12 @@ function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
   return (
     <button
       onClick={() => onGo("/shop")}
-      className="w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-shadow hover:shadow-md"
+      className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
-      <p className="label-caps text-[11px] text-plum">shop all</p>
-      <p className="mt-1 truncate text-xs text-plum/70">find something for your next plae</p>
+      <p className="label-caps text-[11px] text-plum group-hover:text-cream">shop all</p>
+      <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
+        find something for your next plae
+      </p>
     </button>
   );
 }
