@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Instagram } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import type { ReactNode } from "react";
