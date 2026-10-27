@@ -226,7 +226,7 @@ function ComingToPlaeRow({
     >
       <p className="label-caps text-[11px] text-plum group-hover:text-cream">coming to plae</p>
       <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
-        {node.title.toLowerCase()}, coming soon
+        plae in progress 
       </p>
     </button>
   );
