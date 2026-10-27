@@ -72,7 +72,7 @@ function PhotoPlaceholder({ label }: { label: string }) {
 function OurWorld() {
   return (
     <>
-      <Bubble title="welcome to plaeyard">
+      <Bubble title="your playground of movement ">
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you, giving
           yourself permission to try, fall, grow, change, and keep going.
