@@ -72,6 +72,15 @@ function Community() {
                   <p className="mt-2">
                     Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
+                  <a
+                    href="https://www.instagram.com/plaeyard/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="label-caps mt-5 inline-flex items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-[11px] text-cream transition-colors hover:bg-plum/90"
+                  >
+                    <Instagram className="size-4" aria-hidden="true" />
+                    instagram
+                  </a>
                 </div>
               </div>
             </Card>
