@@ -5,7 +5,7 @@ import { EmailCapture } from "./EmailCapture";
 
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden bg-plum pt-16 text-cream">
+    <footer id="site-footer" className="overflow-hidden bg-plum pt-16 text-cream">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-4">
         <div className="flex items-start gap-3">
           {[
