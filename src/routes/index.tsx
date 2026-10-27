@@ -46,7 +46,7 @@ function Index() {
               come as you are.
             </h1>
             <p className="mt-1 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
-              your foundation to plae
+              your playground of movement
             </p>
           </div>
           <div className="mt-6">
