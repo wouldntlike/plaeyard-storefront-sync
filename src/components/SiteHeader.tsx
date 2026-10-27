@@ -107,8 +107,17 @@ export function SiteHeader() {
           }`}
         >
           <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6">
+            <div className="flex justify-start">
+              <button
+                onClick={() => closeAndGo("/shop")}
+                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
+              >
+                shop all
+              </button>
+            </div>
+
             {/* products */}
-            <div className="flex flex-col gap-3">
+            <div className="mt-4 flex flex-col gap-3">
               {products.map((product) => (
                 <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
               ))}
@@ -119,15 +128,6 @@ export function SiteHeader() {
                   ))}
                 </div>
               )}
-            </div>
-
-            <div className="mt-5 flex justify-center">
-              <button
-                onClick={() => closeAndGo("/shop")}
-                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
-              >
-                shop all
-              </button>
             </div>
 
             <div className="mt-6 border-t border-plum/10 pt-5">
