@@ -26,8 +26,8 @@ const QUESTIONS = [
     options: ["pilates", "yoga", "run club", "strength training", "community events", "dancing"],
   },
   {
-    q: "what would you enjoy most?",
-    options: ["community events", "at-home flows", "outdoor meetups", "a little of everything"],
+    q: "what would you love to see in the plaeyard?",
+    options: ["community events", "at home flows", "plaelists", "workshops"],
   },
 ];
 
