@@ -73,7 +73,7 @@ export function EmailCapture({
         placeholder={placeholder}
         aria-label="Email address"
         className={cn(
-          "h-11 min-w-0 flex-1 rounded-full px-5 text-sm outline-none transition-shadow placeholder:text-current/50 focus:ring-2",
+          "h-11 min-w-0 flex-1 rounded-full px-5 text-sm outline-none transition-shadow placeholder:text-current/75 focus:ring-2",
           tone === "dark"
             ? "bg-cream/10 text-cream ring-1 ring-cream/25 focus:ring-blush"
             : "bg-card text-plum ring-1 ring-plum/15 focus:ring-blush",
