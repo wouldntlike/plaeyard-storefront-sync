@@ -52,7 +52,7 @@ function Community() {
 
           <div className="mt-10">
             <Card>
-              <div className="space-y-10 text-base leading-relaxed text-plum/80 sm:text-lg">
+              <div className="space-y-12 text-base leading-relaxed text-plum/80 sm:space-y-14 sm:text-lg">
                 <div>
                   <Lead>events are on the way.</Lead>
                   <p className="mt-2">
@@ -61,14 +61,14 @@ function Community() {
                 </div>
 
                 <div>
-                  <Lead>{"\n"}be the first to know.</Lead>
+                  <Lead>be the first to know.</Lead>
                   <p className="mt-2">
                     Join the email list below and you'll hear about every event the moment it's announced. That's where dates, locations, and sign-ups will be announced first.
                   </p>
                 </div>
 
                 <div>
-                  <Lead>{"\n"}in the meantime...</Lead>
+                  <Lead>in the meantime...</Lead>
                   <p className="mt-2">
                     Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
