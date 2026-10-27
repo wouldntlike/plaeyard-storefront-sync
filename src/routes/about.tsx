@@ -4,7 +4,6 @@ import { ChevronRight, ImageIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
-import { MatUnroll } from "@/components/MatUnroll";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -50,13 +49,13 @@ function Bubble({
 }) {
   if (dark) {
     return (
-      <MatUnroll><section className="rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10">
+      <section className="rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10">
         {children}
-      </section></MatUnroll>
+      </section>
     );
   }
   return (
-    <MatUnroll><section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
+    <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
         <h2 className="inline-block w-fit max-w-full rounded-full bg-blush-soft px-4 py-1.5 text-display text-[clamp(12px,6.7vw_-_7.5px,23px)] font-bold leading-snug text-nowrap text-plum sm:px-7 sm:py-2 sm:text-[28px]">
           {title}
@@ -78,13 +77,13 @@ function Bubble({
       >
         {children}
       </div>
-    </section></MatUnroll>
+    </section>
   );
 }
 
 function PhotoPlaceholder({ label }: { label: string }) {
   return (
-    <MatUnroll><div
+    <div
       role="img"
       aria-label={`photo placeholder: ${label}`}
       className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-plum/30 bg-cream/50 text-plum/60"
@@ -92,7 +91,7 @@ function PhotoPlaceholder({ label }: { label: string }) {
       <ImageIcon className="size-7" aria-hidden />
       <p className="label-caps text-[10px]">photo placeholder</p>
       <p className="text-xs">{label}</p>
-    </div></MatUnroll>
+    </div>
   );
 }
 
