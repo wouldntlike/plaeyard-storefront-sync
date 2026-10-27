@@ -96,7 +96,7 @@ function OurWorld() {
           We're creating a place to feel welcomed while you're still becoming. Somewhere to explore
           movement, connect with others and share what you learn along the way. 
           <br /><br />
-          Come as you are. There's room for you at the plaeyard.
+          Come as you are. 
         </p>
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
