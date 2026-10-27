@@ -65,7 +65,7 @@ function Bubble({
         <p
           className={`mt-4 font-semibold italic leading-snug text-plum ${
             supportNowrap
-              ? "text-nowrap text-[clamp(12.5px,4.1vw,16px)] sm:text-[18px]"
+              ? "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
               : "text-[16px] sm:text-[18px]"
           }`}
         >
