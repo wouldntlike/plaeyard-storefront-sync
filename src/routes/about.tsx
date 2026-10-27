@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ChevronRight, ImageIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
-import type { ReactNode } from "react";
-import { MatUnroll } from "@/components/MatUnroll";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -26,120 +26,310 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-function Section({ children, dark }: { children: ReactNode; dark?: boolean }) {
+const TABS = [
+  { id: "our-world", label: "our world" },
+  { id: "why-we-plae", label: "why we plae" },
+  { id: "the-community", label: "the community" },
+  { id: "meet-the-founder", label: "meet the founder" },
+] as const;
+type TabId = (typeof TABS)[number]["id"];
+
+function Bubble({ title, children, dark }: { title?: string; children: ReactNode; dark?: boolean }) {
   return (
-    <MatUnroll>
     <section
       className={
         dark
-          ? "rounded-[18px] bg-plum p-6 shadow-card sm:p-10"
-          : "rounded-[18px] bg-card p-6 text-plum/80 shadow-card sm:p-10"
+          ? "rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10"
+          : "rounded-[28px] bg-cream p-6 text-plum/80 shadow-card sm:p-10"
       }
     >
-      {children}
+      {title && (
+        <h2 className={`text-display text-2xl sm:text-3xl ${dark ? "text-cream" : "text-plum"}`}>
+          {title}
+        </h2>
+      )}
+      <div className={`${title ? "mt-5" : ""} space-y-5 text-base leading-relaxed sm:text-lg`}>
+        {children}
+      </div>
     </section>
-    </MatUnroll>
   );
 }
 
-function Lead({ children }: { children: ReactNode }) {
+function PhotoPlaceholder({ label }: { label: string }) {
   return (
-    <p className="text-display text-xl font-bold text-plum sm:text-2xl">{children}</p>
+    <div
+      role="img"
+      aria-label={`photo placeholder: ${label}`}
+      className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-plum/30 bg-cream/50 text-plum/60"
+    >
+      <ImageIcon className="size-7" aria-hidden />
+      <p className="label-caps text-[10px]">photo placeholder</p>
+      <p className="text-xs">{label}</p>
+    </div>
   );
 }
 
-function About() {
+function OurWorld() {
   return (
-    <SiteLayout>
-      <div className="bg-[#f491a6]">
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <h1 className="text-display text-4xl text-plum sm:text-5xl">About Plaeyard</h1>
-        <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
-          <Section>
-            <Lead>
-              Plaeyard started with something i was searching for myself,
-              <br />
-              a place to belong while I was still becoming.
-            </Lead>
-            <p className="mt-6">
-              I didn't create this because I had everything figured out. I created it through the
-              process of figuring it out.
-            </p>
-            <p className="mt-6">
-              Learning movement. Learning how to teach. Learning my body. Learning how to build
-              something from an idea I couldn't stop thinking about. There were mistakes, pivots,
-              uncomfortable seasons, and a lot of moments where all I could do was trust that God was
-              using what I was learning for something bigger than me.
-            </p>
-            <p className="mt-6">and somewhere along the way, I realized that was the point.</p>
-          </Section>
+    <>
+      <Bubble title="welcome to plaeyard">
+        <p>
+          Plaeyard is a community built around discovering what <em>plae</em> means to you, giving
+          yourself permission to try, fall, grow, change, and keep going.
+        </p>
+      </Bubble>
+      <PhotoPlaceholder label="plaeyard lifestyle image" />
+      <Bubble title="what we create">
+        <p>
+          our mat is called <strong className="text-plum">The Foundation Mat</strong>, because
+          every month, every season, and every version of you may bring a different kind of
+          movement, but you can always come back to your foundation.
+        </p>
+      </Bubble>
+      <Bubble title="what plae means">
+        <p>
+          Your version of movement may look completely different from mine. Maybe it's pilates.
+          Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show up
+          for your body today.
+        </p>
+      </Bubble>
+    </>
+  );
+}
 
-          <Section>
-            <Lead>we're all learning how to plae.</Lead>
-            <p className="mt-6">
-              Your version of movement may look completely different from mine. Maybe it's pilates.
-              Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show
-              up for your body today.
-            </p>
-            <p className="mt-6">
-              There is no perfect way to move.&nbsp;
-              <br />
-              No perfect timeline. No finish line you have to reach before you belong here.
-            </p>
-          </Section>
+function WhyWePlae() {
+  return (
+    <>
+      <Bubble title="we're all learning how to plae">
+        <p>
+          There is no perfect way to move. No perfect timeline. No finish line you have to reach
+          before you belong here.
+        </p>
+      </Bubble>
+      <Bubble title="our approach to movement">
+        <p>a place to begin again.</p>
+        <p>a place to grow.</p>
+        <p>a place to plae.</p>
+      </Bubble>
+      <PhotoPlaceholder label="movement / foundation mat image" />
+      <Bubble title="your foundation to plae">
+        <p>
+          every month, every season, and every version of you may bring a different kind of
+          movement, but you can always come back to your foundation.
+        </p>
+      </Bubble>
+    </>
+  );
+}
 
-          <Section>
-            <Lead>come as you are.</Lead>
-            <p className="mt-6">
-              Plaeyard is a community built around discovering what <em>plae</em> means to you,
-              giving yourself permission to try, fall, grow, change, and keep going. And as we grow
-              through our own journeys, we get to share the fruit of what we've learned with the
-              people around us.
-            </p>
-            <p className="mt-6">
-              that's why our mat is called <strong className="text-plum">The Foundation Mat</strong>.
-            </p>
-            <p className="mt-6">
-              because every month, every season, and every version of you may bring a different kind
-              of movement,&nbsp;but you can always come back to your foundation.
-            </p>
-          </Section>
-
-          <Section>
-            <p>a place to begin again.</p>
-            <p className="mt-4">a place to grow.</p>
-            <p className="mt-4">a place to plae.</p>
-          </Section>
-
-          <Section>
-            <Lead>I created plaeyard to share what movement has given me, but i don't want this story to end with mine.</Lead>
-            <p className="mt-6">
-               I want to see how <em>you</em> plae.
-              <br />
-               I want to know what <em>plae</em> means to you.
-              <br />
-               I want us to learn from one another,
-               <br />
-               grow alongside one another, and remember that even through the process, we're allowed to have faith, find joy, and keep playing.
-            </p>
-          </Section>
-
-          <Section dark>
-            <p className="text-display text-xl font-bold text-cream sm:text-2xl">
-              the world is your plaeyard.
-              <br />
-              come as you are.
-              <br />
-              your foundation to plae.
-            </p>
-            <p className="mt-6 text-cream/70">— alyssa, founder of plaeyard</p>
-          </Section>
-        </div>
-        <div className="mt-10">
-          <PillButton asChild variant="primary" size="lg">
-            <Link to="/shop">shop the collection</Link>
+function TheCommunity() {
+  return (
+    <>
+      <Bubble title="who plaeyard is for">
+        <p>
+          for anyone choosing to show up for their body — whatever movement looks like for you
+          today. No finish line you have to reach before you belong here.
+        </p>
+      </Bubble>
+      <Bubble title="come as you are">
+        <p>
+          As we grow through our own journeys, we get to share the fruit of what we've learned with
+          the people around us. We want us to learn from one another and grow alongside one
+          another.
+        </p>
+      </Bubble>
+      <PhotoPlaceholder label="community event image" />
+      <Bubble title="get involved">
+        <p>join the list for early drops, restocks, and community events.</p>
+        <div className="pt-2">
+          <PillButton asChild variant="primary">
+            <a href="#newsletter">join the list</a>
           </PillButton>
         </div>
+      </Bubble>
+    </>
+  );
+}
+
+function MeetTheFounder() {
+  return (
+    <>
+      <PhotoPlaceholder label="portrait of alyssa" />
+      <Bubble title="hi, i'm alyssa">
+        <p>
+          Plaeyard started with something i was searching for myself, a place to belong while I
+          was still becoming.
+        </p>
+        <p>
+          I didn't create this because I had everything figured out. I created it through the
+          process of figuring it out.
+        </p>
+      </Bubble>
+      <Bubble title="my connection to movement">
+        <p>
+          Learning movement. Learning how to teach. Learning my body. Learning how to build
+          something from an idea I couldn't stop thinking about. There were mistakes, pivots,
+          uncomfortable seasons, and a lot of moments where all I could do was trust that God was
+          using what I was learning for something bigger than me.
+        </p>
+        <p>and somewhere along the way, I realized that was the point.</p>
+      </Bubble>
+      <Bubble title="why i started plaeyard">
+        <p>
+          I created plaeyard to share what movement has given me, but i don't want this story to
+          end with mine. I want to see how <em>you</em> plae. I want to know what <em>plae</em>{" "}
+          means to you.
+        </p>
+        <p>
+          even through the process, we're allowed to have faith, find joy, and keep playing.
+        </p>
+      </Bubble>
+      <Bubble dark>
+        <p className="text-display text-xl font-bold text-cream sm:text-2xl">
+          the world is your plaeyard.
+          <br />
+          come as you are.
+          <br />
+          your foundation to plae.
+        </p>
+        <p className="text-cream/70">— alyssa, founder of plaeyard</p>
+      </Bubble>
+    </>
+  );
+}
+
+const PANELS: Record<TabId, () => ReactNode> = {
+  "our-world": OurWorld,
+  "why-we-plae": WhyWePlae,
+  "the-community": TheCommunity,
+  "meet-the-founder": MeetTheFounder,
+};
+
+function About() {
+  const [active, setActive] = useState<TabId>("our-world");
+  const [headerH, setHeaderH] = useState(0);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>("[data-site-header]");
+    if (!header) return;
+    const ro = new ResizeObserver(() => setHeaderH(header.offsetHeight));
+    ro.observe(header);
+    setHeaderH(header.offsetHeight);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const check = () => setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      el.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+
+  const select = (id: TabId, focus = false) => {
+    setActive(id);
+    const i = TABS.findIndex((t) => t.id === id);
+    const btn = tabRefs.current[i];
+    if (focus) btn?.focus();
+    btn?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const top = topRef.current;
+    if (top && top.getBoundingClientRect().top < headerH) {
+      window.scrollTo({ top: top.offsetTop - headerH, behavior: "smooth" });
+    }
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = TABS.findIndex((t) => t.id === active);
+    let next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % TABS.length;
+    else if (e.key === "ArrowLeft") next = (i - 1 + TABS.length) % TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = TABS.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      select(TABS[next].id, true);
+    }
+  };
+
+  const Panel = PANELS[active];
+
+  return (
+    <SiteLayout>
+      <div ref={topRef} className="bg-blush">
+        <div
+          className="sticky z-40 border-b border-plum/10 bg-cream/95 backdrop-blur-xl"
+          style={{ top: headerH }}
+        >
+          <div className="relative mx-auto max-w-3xl">
+            <div
+              ref={listRef}
+              role="tablist"
+              aria-label="about plaeyard sections"
+              onKeyDown={onKeyDown}
+              className="no-scrollbar flex gap-6 overflow-x-auto px-4 sm:justify-center sm:gap-10 sm:px-6"
+            >
+              {TABS.map((tab, i) => {
+                const selected = tab.id === active;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    aria-selected={selected}
+                    aria-controls={`panel-${tab.id}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => select(tab.id)}
+                    className={`shrink-0 whitespace-nowrap border-b-[3px] py-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-t-md ${
+                      selected
+                        ? "border-plum font-extrabold text-plum"
+                        : "border-transparent font-medium text-plum/60 hover:text-plum"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+            {canScrollRight && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-cream to-transparent pr-2 sm:hidden"
+              >
+                <ChevronRight className="size-4 text-plum/70" />
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
+          <h1 className="text-display text-4xl text-plum sm:text-5xl">About Plaeyard</h1>
+          <div
+            key={active}
+            role="tabpanel"
+            id={`panel-${active}`}
+            aria-labelledby={`tab-${active}`}
+            tabIndex={0}
+            className="mt-10 space-y-8 focus-visible:outline-none animate-in fade-in duration-300"
+          >
+            <Panel />
+          </div>
+          <div className="mt-12">
+            <PillButton asChild variant="primary" size="lg">
+              <Link to="/shop">shop the collection</Link>
+            </PillButton>
+          </div>
         </div>
       </div>
       <ValuesSection />

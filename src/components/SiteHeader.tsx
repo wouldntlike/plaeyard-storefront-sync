@@ -52,7 +52,7 @@ export function SiteHeader() {
   };
 
   return (
-    <div className="sticky top-0 z-50" ref={panelRef}>
+    <div className="sticky top-0 z-50" ref={panelRef} data-site-header>
       <MarqueeBar />
       <header className="border-b border-plum/10 bg-cream/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
