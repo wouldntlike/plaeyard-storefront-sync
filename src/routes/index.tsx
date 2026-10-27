@@ -43,10 +43,10 @@ function Index() {
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-start justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
           <div>
             <h1 className="text-display max-w-2xl text-[2.4rem] text-cream sm:text-[3.6rem] lg:text-[4.8rem]">
-              come as you are.
+              your playground of movement.
             </h1>
             <p className="mt-1 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
-              your playground of movement
+              come as you are.{"\u00a0"}
             </p>
           </div>
           <div className="mt-6">
