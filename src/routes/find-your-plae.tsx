@@ -105,7 +105,7 @@ function FindYourPlae() {
         ) : (
           <div className="mt-10 flex flex-col gap-5">
             {QUESTIONS.map((item, i) => (
-              <div key={item.q} className="rounded-3xl border border-plum/10 bg-cream p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.25)]">
+              <div key={item.q} className="rounded-3xl border border-plum/15 bg-cream p-6 shadow-[0_14px_34px_-18px_rgba(56,21,33,0.4)]">
                 <h2 className="inline-block rounded-full bg-blush-soft px-4 py-1 text-lg font-bold text-plum sm:text-xl">
                   {item.q}
                 </h2>
@@ -130,7 +130,7 @@ function FindYourPlae() {
               </div>
             ))}
 
-            <div className="rounded-3xl border border-plum/10 bg-cream p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.25)]">
+            <div className="rounded-3xl border border-plum/15 bg-cream p-6 shadow-[0_14px_34px_-18px_rgba(56,21,33,0.4)]">
               <h2 className="inline-block rounded-full bg-blush-soft px-4 py-1 text-lg font-bold text-plum sm:text-xl">
                 a letter to plaeyard.
               </h2>
