@@ -124,12 +124,18 @@ export function SiteHeader() {
               )}
             </div>
 
-            <div className="mt-4 flex justify-start">
+            <div className="mt-4 flex flex-wrap justify-start gap-3">
               <button
                 onClick={() => closeAndGo("/plae-me")}
                 className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
               >
                 PLAE ME?
+              </button>
+              <button
+                onClick={() => closeAndGo("/find-your-plae")}
+                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
+              >
+                FIND YOUR PLAE?
               </button>
             </div>
 
