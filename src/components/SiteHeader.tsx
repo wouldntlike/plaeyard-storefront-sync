@@ -251,7 +251,7 @@ function CommunityRow({ onGo }: { onGo: (to: string) => void }) {
         community
       </p>
       <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
-        upcoming community events
+        come plae with us, upcoming community events
       </p>
     </button>
   );
