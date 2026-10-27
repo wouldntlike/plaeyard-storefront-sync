@@ -14,6 +14,7 @@ const MENU_LINKS = [
 ];
 
 const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
+const COMMUNITY_HANDLE = "plae-short";
 
 
 export function SiteHeader() {
@@ -122,6 +123,8 @@ export function SiteHeader() {
                       product={product}
                       onGo={closeAndGo}
                     />
+                  ) : product.node.handle === COMMUNITY_HANDLE ? (
+                    <CommunityRow key={product.node.id} onGo={closeAndGo} />
                   ) : (
                     <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
                   ),
@@ -237,6 +240,27 @@ function ComingToPlaeRow({
   );
 }
 
+
+function CommunityRow({ onGo }: { onGo: (to: string) => void }) {
+  return (
+    <button
+      onClick={() => onGo("/community")}
+      className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
+    >
+      <div className="flex items-center gap-3">
+        <p className="label-caps min-w-0 flex-1 truncate text-[11px] text-plum group-hover:text-cream">
+          community
+        </p>
+        <span className="label-caps shrink-0 rounded-full bg-plum px-3 py-1 text-[9px] text-blush ring-1 ring-blush/40">
+          coming soon
+        </span>
+      </div>
+      <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
+        upcoming community events
+      </p>
+    </button>
+  );
+}
 
 function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
 
