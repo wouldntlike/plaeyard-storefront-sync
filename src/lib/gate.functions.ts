@@ -26,7 +26,7 @@ function isPreviewHost(hostname: string) {
   if (h === "localhost" || h === "127.0.0.1") return true;
   if (h.endsWith(".lovableproject.com") || h.endsWith(".lovableproject-dev.com")) return true;
   if (/^project--[^.]+-dev\.lovable\.app$/.test(h)) return true;
-  const first = h.split(".")[0];
+  const first = h.split(".")[0] ?? "";
   return (
     /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/.test(first) &&
     (h.endsWith(".lovable.app") || h.endsWith(".gpt-eng.com") || h.endsWith(".gptengineer.run"))
