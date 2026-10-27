@@ -44,7 +44,8 @@ export function PlaeSharedPopup({ open, onClose }: Props) {
           your plae has been shared.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-plum/80">
-          thank you for telling us what plae means to you.
+          thank you for letting us into your world. every answer helps us build
+          a plaeyard that feels a little more like you.
         </p>
         <p className="mt-2 text-sm text-plum/60">
           come as you are, see where it takes you.

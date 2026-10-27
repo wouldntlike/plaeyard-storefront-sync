@@ -6,3 +6,4 @@
 - [x] Community page: instagram button points to the link the user sent (https://www.instagram.com/plaeyard?obrf=cTRrZzNkejhvdGVo&utm_source=qr).
 - [x] "a letter to plaeyard." subtext: regular (non-italic) bubble body text.
 - [x] find your plae?: after submit, show a pop-up that says "your plae has been shared."
+- [x] pop-up body copy: "thank you for letting us into your world. every answer helps us build a plaeyard that feels a little more like you."
