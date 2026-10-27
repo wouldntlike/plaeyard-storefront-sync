@@ -104,7 +104,7 @@ function OrderSupport() {
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
           <h1 className="text-display text-4xl text-plum sm:text-5xl">order support</h1>
           <p className="mt-4 text-base text-plum/70 sm:text-lg">
-            quick answers about your order, Or a real person if you need one.
+            quick answers about your order, or a real person if you need one.
           </p>
 
           <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
@@ -118,7 +118,10 @@ function OrderSupport() {
             <Section>
               <Lead>still need a hand?</Lead>
               <p className="mt-6">
-                We're here. Email us any time and we'll get back to you within 1 to 2 business days.
+                We're here.&nbsp;
+                <br />
+                Email us any time and we'll get back to you within 1 to 2 business days.
+                <br />
               </p>
             </Section>
           </div>
