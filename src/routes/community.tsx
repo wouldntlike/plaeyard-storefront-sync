@@ -68,7 +68,7 @@ function Community() {
                 </div>
 
                 <div>
-                  <Lead>{"\n"}in the meantime.</Lead>
+                  <Lead>{"\n"}in the meantime...</Lead>
                   <p className="mt-2">
                     Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
