@@ -10,7 +10,7 @@ const TILES = [
   },
   {
     title: "water bottles",
-    copy: "made for your next plae.",
+    copy: "made for your next Plae.",
     to: "/collection/$handle" as const,
     params: { handle: "water-bottles" },
   },
