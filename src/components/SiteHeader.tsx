@@ -236,8 +236,7 @@ function ComingToPlaeRow({
     </button>
   );
 }
-  );
-}
+
 
 function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
 
