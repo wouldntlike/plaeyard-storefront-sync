@@ -10,7 +10,7 @@ export function SiteFooter() {
           <p className="mt-2 text-sm text-cream/65">come as you are, see where it takes you.</p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
+        <div className="mt-12 flex flex-col gap-10 sm:flex-row sm:justify-center sm:gap-20">
           <div>
             <p className="label-caps text-[10px] text-cream/50">explore</p>
             <ul className="mt-4 space-y-2 text-sm text-cream/80">
