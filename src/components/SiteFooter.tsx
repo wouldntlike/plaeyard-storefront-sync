@@ -4,8 +4,8 @@ import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 export function SiteFooter() {
   return (
     <footer id="site-footer" className="overflow-hidden bg-plum pt-16 text-cream">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-10 px-4 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-x-8 gap-y-10 px-4 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="md:col-span-1">
           <h3 className="text-display text-2xl text-cream">the world is your plaeyard.</h3>
           <p className="mt-2 text-sm text-cream/65">come as you are, see where it takes you.</p>
         </div>
