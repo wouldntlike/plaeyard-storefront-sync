@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Youtube, Music2 } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
-import { EmailCapture } from "./EmailCapture";
 
 export function SiteFooter() {
   return (
@@ -31,12 +30,7 @@ export function SiteFooter() {
           <p className="mt-2 text-sm text-cream/65">
             launch news, community events, and all things plae.
           </p>
-          <EmailCapture
-            tags={["notify-request"]}
-            buttonLabel="join"
-            tone="dark"
-            className="mt-5"
-          />
+
         </div>
 
         <div className="grid grid-cols-2 gap-8">
