@@ -102,7 +102,7 @@ function OurWorld() {
       <PhotoPlaceholder label="plaeyard lifestyle image" />
       <Bubble
         title="what plae means"
-        support="we are all learning how to plae."
+        support="we're all learning how to plae."
       >
         <p>
           Your version of movement may look completely different from mine. Maybe it's pilates.
