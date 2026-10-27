@@ -32,7 +32,7 @@ async function post(path: string, key: string, body: unknown): Promise<KlaviyoRe
   return { ok: true };
 }
 
-export async function sendToKlaviyo(email: string, tags: string[]): Promise<KlaviyoResult> {
+export async function sendToKlaviyo(email: string, tags: string[], extra: Record<string, unknown> = {}): Promise<KlaviyoResult> {
   const key = process.env["KLAVIYO_PRIVATE_API_KEY"] ?? "";
   if (!key) return { ok: false, error: "Klaviyo is not configured." };
 
@@ -47,6 +47,7 @@ export async function sendToKlaviyo(email: string, tags: string[]): Promise<Klav
         properties: {
           plaeyard_tags: tags,
           plaeyard_source: tags[0] ?? "site",
+          ...extra,
         },
       },
     },
