@@ -100,7 +100,7 @@ function PlaeMe() {
         {revealed && (
           <Link
             to="/shop"
-            className="mt-8 rounded-full bg-plum px-8 py-3 text-sm font-semibold text-cream"
+            className="mt-8 rounded-full bg-blush px-8 py-3 text-sm font-semibold text-plum"
           >
             find your next plae
           </Link>
