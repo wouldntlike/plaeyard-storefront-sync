@@ -37,11 +37,13 @@ type TabId = (typeof TABS)[number]["id"];
 function Bubble({
   title,
   support,
+  supportNowrap,
   children,
   dark,
 }: {
   title?: string;
   support?: ReactNode;
+  supportNowrap?: boolean;
   children: ReactNode;
   dark?: boolean;
 }) {
@@ -60,7 +62,15 @@ function Bubble({
         </h2>
       )}
       {support && (
-        <p className="mt-4 text-[16px] font-semibold italic leading-snug text-plum sm:text-[18px]">{support}</p>
+        <p
+          className={`mt-4 font-semibold italic leading-snug text-plum ${
+            supportNowrap
+              ? "text-nowrap text-[clamp(12.5px,4.1vw,16px)] sm:text-[18px]"
+              : "text-[16px] sm:text-[18px]"
+          }`}
+        >
+          {support}
+        </p>
       )}
       <div
         className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
@@ -110,7 +120,7 @@ function OurWorld() {
           for your body today.
         </p>
       </Bubble>
-      <Bubble title="what we create">
+      <Bubble title="what we create" support="you can always come back to your foundation.">
         <p>
           our mat is called <strong className="text-plum">The Foundation Mat</strong>, because
           every month, every season, and every version of you may bring a different kind of
@@ -124,19 +134,21 @@ function OurWorld() {
 function WhyWePlae() {
   return (
     <>
-      <Bubble title="we're all learning how to plae">
+      <Bubble
+        title="we're all learning how to plae"
+        support="there is no perfect way to move."
+      >
         <p>
           There is no perfect way to move. No perfect timeline. No finish line you have to reach
           before you belong here.
         </p>
       </Bubble>
-      <Bubble title="our approach to movement">
-        <p>a place to begin again.</p>
+      <Bubble title="our approach to movement" support="a place to begin again.">
         <p>a place to grow.</p>
         <p>a place to plae.</p>
       </Bubble>
       <PhotoPlaceholder label="movement / foundation mat image" />
-      <Bubble title="your foundation to plae">
+      <Bubble title="your foundation to plae" support="a place to come back to.">
         <p>
           every month, every season, and every version of you may bring a different kind of
           movement, but you can always come back to your foundation.
@@ -149,13 +161,16 @@ function WhyWePlae() {
 function TheCommunity() {
   return (
     <>
-      <Bubble title="who plaeyard is for">
+      <Bubble
+        title="who plaeyard is for"
+        support="whatever movement looks like for you today."
+      >
         <p>
           for anyone choosing to show up for their body — whatever movement looks like for you
           today. No finish line you have to reach before you belong here.
         </p>
       </Bubble>
-      <Bubble title="come as you are">
+      <Bubble title="come as you are" support="there's room for you at the plaeyard.">
         <p>
           As we grow through our own journeys, we get to share the fruit of what we've learned with
           the people around us. We want us to learn from one another and grow alongside one
@@ -163,7 +178,7 @@ function TheCommunity() {
         </p>
       </Bubble>
       <PhotoPlaceholder label="community event image" />
-      <Bubble title="get involved">
+      <Bubble title="get involved" support="stay close to the plaeyard.">
         <p>join the list for early drops, restocks, and community events.</p>
         <div className="pt-2">
           <PillButton asChild variant="primary">
@@ -179,7 +194,10 @@ function MeetTheFounder() {
   return (
     <>
       <PhotoPlaceholder label="portrait of alyssa" />
-      <Bubble title="hi, i'm alyssa">
+      <Bubble
+        title="hi, i'm alyssa"
+        support="something i was searching for myself."
+      >
         <p>
           Plaeyard started with something i was searching for myself, a place to belong while I
           was still becoming.
@@ -189,7 +207,10 @@ function MeetTheFounder() {
           process of figuring it out.
         </p>
       </Bubble>
-      <Bubble title="my connection to movement">
+      <Bubble
+        title="my connection to movement"
+        support="mistakes, pivots, and uncomfortable seasons."
+      >
         <p>
           Learning movement. Learning how to teach. Learning my body. Learning how to build
           something from an idea I couldn't stop thinking about. There were mistakes, pivots,
@@ -198,7 +219,7 @@ function MeetTheFounder() {
         </p>
         <p>and somewhere along the way, I realized that was the point.</p>
       </Bubble>
-      <Bubble title="why i started plaeyard">
+      <Bubble title="why i started plaeyard" support="i want to see how you plae.">
         <p>
           I created plaeyard to share what movement has given me, but i don't want this story to
           end with mine. I want to see how <em>you</em> plae. I want to know what <em>plae</em>{" "}
