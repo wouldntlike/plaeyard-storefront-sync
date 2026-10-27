@@ -72,9 +72,9 @@ function PlaeMe() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6">
             <p className="label-caps text-xs text-blush/60">your surprise</p>
             <p className="text-display text-2xl font-bold text-blush sm:text-3xl">
-              you're ready to plae.
+              something.
             </p>
-            <p className="text-sm text-blush/80">come as you are, see where it takes you.</p>
+            <p className="text-sm text-blush/80">you're ready to plae.</p>
           </div>
           <canvas
             ref={canvasRef}
