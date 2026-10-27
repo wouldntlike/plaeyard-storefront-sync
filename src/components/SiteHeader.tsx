@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
 import { fetchProducts, formatPrice, type ShopifyProduct } from "@/lib/shopify";
@@ -118,9 +118,12 @@ export function SiteHeader() {
 
             {/* products */}
             <div className="mt-4 flex flex-col gap-3">
-              {products.map((product) => (
-                <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
-              ))}
+              <ShopAllRow onGo={closeAndGo} />
+              {products
+                .filter((product) => product.node.handle !== "foundation-mat")
+                .map((product) => (
+                  <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
+                ))}
               {products.length === 0 && (
                 <div className="flex flex-col gap-3">
                   {[0, 1].map((i) => (
