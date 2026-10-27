@@ -34,21 +34,37 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
-function Bubble({ title, children, dark }: { title?: string; children: ReactNode; dark?: boolean }) {
+function Bubble({
+  title,
+  support,
+  children,
+  dark,
+}: {
+  title?: string;
+  support?: ReactNode;
+  children: ReactNode;
+  dark?: boolean;
+}) {
+  if (dark) {
+    return (
+      <section className="rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10">
+        {children}
+      </section>
+    );
+  }
   return (
-    <section
-      className={
-        dark
-          ? "rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10"
-          : "rounded-[28px] bg-cream p-6 text-plum/80 shadow-card sm:p-10"
-      }
-    >
+    <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
-        <h2 className={`text-display text-2xl sm:text-3xl ${dark ? "text-cream" : "text-plum"}`}>
+        <h2 className="inline-block w-fit max-w-full rounded-full bg-blush px-6 py-3 text-display text-[23px] font-bold leading-snug text-plum sm:px-8 sm:text-[28px]">
           {title}
         </h2>
       )}
-      <div className={`${title ? "mt-5" : ""} space-y-5 text-base leading-relaxed sm:text-lg`}>
+      {support && (
+        <p className="mt-4 text-[19px] italic leading-snug text-plum sm:text-[22px]">{support}</p>
+      )}
+      <div
+        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
+      >
         {children}
       </div>
     </section>
@@ -84,10 +100,10 @@ function OurWorld() {
         </p>
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
-      <Bubble title="what plae means">
-        <p className="w-fit max-w-full rounded-full border border-plum/10 bg-blush/25 px-6 py-3 text-xl font-bold italic leading-snug text-plum sm:text-2xl">
-          we're all learning how to plae. 
-        </p>
+      <Bubble
+        title="what plae means"
+        support="we're all learning how to plae."
+      >
         <p>
           Your version of movement may look completely different from mine. Maybe it's pilates.
           Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show up
