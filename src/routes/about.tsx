@@ -100,7 +100,7 @@ function OurWorld() {
     <>
       <Bubble
         title="your playground of movement "
-        support="come as you are, see where it takes you"
+        support="come as you are, see where it takes you."
         supportNowrap
       >
         <p>
