@@ -57,7 +57,6 @@ function Community() {
                   <p className="mt-6">
                     We're planning community events where you can move, meet people, and plae together. Pop-ups, group sessions, and moments built around your playground of movement.
                   </p>
-                  <p className="mt-6">{"\n"}</p>
                 </div>
 
                 <div>
