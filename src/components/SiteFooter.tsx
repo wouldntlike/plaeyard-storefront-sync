@@ -27,9 +27,9 @@ export function SiteFooter() {
         </div>
 
         <div className="lg:col-span-2">
-          <h3 className="text-display text-2xl text-cream">join the VIP list</h3>
+          <h3 className="text-display text-2xl text-cream">join the plaeyard</h3>
           <p className="mt-2 text-sm text-cream/65">
-            early drops, restocks, community events.
+            launch news, community events, and all things plae.
           </p>
           <EmailCapture
             tags={["notify-request"]}
