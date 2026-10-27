@@ -247,14 +247,9 @@ function CommunityRow({ onGo }: { onGo: (to: string) => void }) {
       onClick={() => onGo("/community")}
       className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
-      <div className="flex items-center gap-3">
-        <p className="label-caps min-w-0 flex-1 truncate text-[11px] text-plum group-hover:text-cream">
-          community
-        </p>
-        <span className="label-caps shrink-0 rounded-full bg-plum px-3 py-1 text-[9px] text-blush ring-1 ring-blush/40">
-          coming soon
-        </span>
-      </div>
+      <p className="label-caps truncate text-[11px] text-plum group-hover:text-cream">
+        community
+      </p>
       <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
         upcoming community events
       </p>
