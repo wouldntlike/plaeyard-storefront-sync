@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as OrderSupportRouteImport } from './routes/order-support'
+import { Route as PlaeMeRouteImport } from './routes/plae-me'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as CollectionHandleRouteImport } from './routes/collection.$handle'
@@ -30,6 +31,11 @@ const AboutRoute = AboutRouteImport.update({
 const OrderSupportRoute = OrderSupportRouteImport.update({
   id: '/order-support',
   path: '/order-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaeMeRoute = PlaeMeRouteImport.update({
+  id: '/plae-me',
+  path: '/plae-me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShippingReturnsRoute = ShippingReturnsRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/order-support': typeof OrderSupportRoute
+  '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop': typeof ShopRoute
   '/collection/$handle': typeof CollectionHandleRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/order-support': typeof OrderSupportRoute
+  '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop': typeof ShopRoute
   '/collection/$handle': typeof CollectionHandleRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/order-support': typeof OrderSupportRoute
+  '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/shop': typeof ShopRoute
   '/collection/$handle': typeof CollectionHandleRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/order-support'
+    | '/plae-me'
     | '/shipping-returns'
     | '/shop'
     | '/collection/$handle'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/order-support'
+    | '/plae-me'
     | '/shipping-returns'
     | '/shop'
     | '/collection/$handle'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/order-support'
+    | '/plae-me'
     | '/shipping-returns'
     | '/shop'
     | '/collection/$handle'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   OrderSupportRoute: typeof OrderSupportRoute
+  PlaeMeRoute: typeof PlaeMeRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
   ShopRoute: typeof ShopRoute
   CollectionHandleRoute: typeof CollectionHandleRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/order-support'
       fullPath: '/order-support'
       preLoaderRoute: typeof OrderSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plae-me': {
+      id: '/plae-me'
+      path: '/plae-me'
+      fullPath: '/plae-me'
+      preLoaderRoute: typeof PlaeMeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shipping-returns': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   OrderSupportRoute: OrderSupportRoute,
+  PlaeMeRoute: PlaeMeRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
   ShopRoute: ShopRoute,
   CollectionHandleRoute: CollectionHandleRoute,

@@ -107,17 +107,8 @@ export function SiteHeader() {
           }`}
         >
           <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6">
-            <div className="flex justify-start">
-              <button
-                onClick={() => closeAndGo("/shop")}
-                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
-              >
-                PLAE ME?
-              </button>
-            </div>
-
             {/* products */}
-            <div className="mt-4 flex flex-col gap-3">
+            <div className="flex flex-col gap-3">
               <ShopAllRow onGo={closeAndGo} />
               {products
                 .filter((product) => product.node.handle !== "foundation-mat")
@@ -131,6 +122,15 @@ export function SiteHeader() {
                   ))}
                 </div>
               )}
+            </div>
+
+            <div className="mt-4 flex justify-start">
+              <button
+                onClick={() => closeAndGo("/plae-me")}
+                className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
+              >
+                PLAE ME?
+              </button>
             </div>
 
             <div className="mt-6 border-t border-plum/10 pt-5">
