@@ -42,7 +42,7 @@ function Index() {
         <div className="hero-scrim absolute inset-0" />
         <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-start justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
           <div>
-            <h1 className="text-display whitespace-nowrap text-[clamp(1.2rem,4.6vw,3.6rem)] text-cream">
+            <h1 className="text-display whitespace-nowrap text-[clamp(1.15rem,4.05vw,3.2rem)] text-cream">
               your playground of movement.
             </h1>
             <p className="mt-1 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
