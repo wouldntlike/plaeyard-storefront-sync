@@ -94,7 +94,7 @@ export function WelcomePopup() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="email"
+                  placeholder="be the first to plae"
                   aria-label="Email address"
                   className="h-12 w-full rounded-full bg-background px-5 text-sm text-plum outline-none ring-1 ring-plum/15 transition-shadow placeholder:text-plum/50 focus:ring-2 focus:ring-blush"
                 />
