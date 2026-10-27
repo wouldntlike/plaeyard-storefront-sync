@@ -55,9 +55,7 @@ function Community() {
                 <div>
                   <Lead>events are on the way.</Lead>
                   <p className="mt-6">
-                    we're planning community events where you can move, meet people, and plae
-                    together — pop-ups, group sessions, and moments built around your playground of
-                    movement.
+                    We're planning community events where you can move, meet people, and plae together. Pop-ups, group sessions, and moments built around your playground of movement.
                   </p>
                   <p className="mt-6">{"\n"}</p>
                 </div>
@@ -65,40 +63,14 @@ function Community() {
                 <div>
                   <Lead>be the first to know.</Lead>
                   <p className="mt-6">
-                    join the email list below and you'll hear about every event the moment it's
-                    announced. that's where dates, locations, and sign-ups will land first.
+                    Join the email list below and you'll hear about every event the moment it's announced. That's where dates, locations, and sign-ups will be announced first.
                   </p>
                 </div>
 
                 <div>
                   <Lead>in the meantime.</Lead>
                   <p className="mt-6">
-                    follow along on{" "}
-                    <a
-                      href="https://www.instagram.com/plaeyard/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                    >
-                      instagram
-                    </a>{" "}
-                    and{" "}
-                    <a
-                      href="https://www.tiktok.com/@plaeyard"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                    >
-                      tiktok
-                    </a>{" "}
-                    for what we're up to, or{" "}
-                    <Link
-                      to="/shop"
-                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                    >
-                      shop the store
-                    </Link>{" "}
-                    while you wait.
+                    Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
                 </div>
               </div>
