@@ -49,55 +49,59 @@ function Community() {
             come plae with us.
           </p>
 
-          <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
+          <div className="mt-10">
             <Card>
-              <Lead>events are on the way.</Lead>
-              <p className="mt-6">
-                we're planning community events where you can move, meet people, and plae
-                together — pop-ups, group sessions, and moments built around your playground of
-                movement.
-              </p>
-              <p className="mt-6">nothing is on the calendar yet, but it's coming.</p>
-            </Card>
+              <div className="space-y-10 text-base leading-relaxed text-plum/80 sm:text-lg">
+                <div>
+                  <Lead>events are on the way.</Lead>
+                  <p className="mt-6">
+                    we're planning community events where you can move, meet people, and plae
+                    together — pop-ups, group sessions, and moments built around your playground of
+                    movement.
+                  </p>
+                  <p className="mt-6">nothing is on the calendar yet, but it's coming.</p>
+                </div>
 
-            <Card>
-              <Lead>be the first to know.</Lead>
-              <p className="mt-6">
-                join the email list below and you'll hear about every event the moment it's
-                announced. that's where dates, locations, and sign-ups will land first.
-              </p>
-            </Card>
+                <div>
+                  <Lead>be the first to know.</Lead>
+                  <p className="mt-6">
+                    join the email list below and you'll hear about every event the moment it's
+                    announced. that's where dates, locations, and sign-ups will land first.
+                  </p>
+                </div>
 
-            <Card>
-              <Lead>in the meantime.</Lead>
-              <p className="mt-6">
-                follow along on{" "}
-                <a
-                  href="https://www.instagram.com/plaeyard/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                >
-                  instagram
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://www.tiktok.com/@plaeyard"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                >
-                  tiktok
-                </a>{" "}
-                for what we're up to, or{" "}
-                <Link
-                  to="/shop"
-                  className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
-                >
-                  shop the store
-                </Link>{" "}
-                while you wait.
-              </p>
+                <div>
+                  <Lead>in the meantime.</Lead>
+                  <p className="mt-6">
+                    follow along on{" "}
+                    <a
+                      href="https://www.instagram.com/plaeyard/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
+                    >
+                      instagram
+                    </a>{" "}
+                    and{" "}
+                    <a
+                      href="https://www.tiktok.com/@plaeyard"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
+                    >
+                      tiktok
+                    </a>{" "}
+                    for what we're up to, or{" "}
+                    <Link
+                      to="/shop"
+                      className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
+                    >
+                      shop the store
+                    </Link>{" "}
+                    while you wait.
+                  </p>
+                </div>
+              </div>
             </Card>
           </div>
         </div>
