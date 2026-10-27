@@ -53,7 +53,7 @@ function About() {
     <SiteLayout>
       <div className="bg-[#f491a6]">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-        <h1 className="text-display text-4xl text-plum sm:text-5xl">about plaeyard</h1>
+        <h1 className="text-display text-4xl text-plum sm:text-5xl">About Plaeyard</h1>
         <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
           <Section>
             <Lead>
