@@ -98,15 +98,18 @@ function PhotoPlaceholder({ label }: { label: string }) {
 function OurWorld() {
   return (
     <>
-      <Bubble title="your playground of movement ">
+      <Bubble
+        title="your playground of movement "
+        support="come as you are, see where it takes you"
+        supportNowrap
+      >
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
           yourself permission to try, fall, grow, change, and keep going.
           <br /><br />
           We're creating a place to feel welcomed while you're still becoming. Somewhere to explore
           movement, connect with others and share what you learn along the way. 
-          <br /><br />
-          Come as you are. 
+
         </p>
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
