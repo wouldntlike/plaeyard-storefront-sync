@@ -16,9 +16,11 @@ function descriptor(description: string) {
 export function ProductCard({
   product,
   className,
+  hideDescription = false,
 }: {
   product: ShopifyProduct;
   className?: string;
+  hideDescription?: boolean;
 }) {
   const node = product.node;
   const image = node.images.edges[0]?.node;
@@ -80,7 +82,7 @@ export function ProductCard({
         <Link to="/product/$handle" params={{ handle: node.handle }}>
           <h3 className="text-display text-lg lowercase text-plum">{node.title}</h3>
         </Link>
-        {descriptor(node.description) && (
+        {!hideDescription && descriptor(node.description) && (
           <p className="line-clamp-1 text-sm text-plum/60">{descriptor(node.description)}</p>
         )}
         <p className="mt-1 text-sm font-bold text-plum">
