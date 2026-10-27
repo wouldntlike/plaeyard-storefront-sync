@@ -256,7 +256,7 @@ function About() {
     else if (e.key === "End") next = TABS.length - 1;
     if (next >= 0) {
       e.preventDefault();
-      select(TABS[next].id, true);
+      select(TABS[next]!.id, true);
     }
   };
 
