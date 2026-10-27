@@ -44,7 +44,7 @@ function FindYourPlae() {
   return (
     <SiteLayout>
       <section className="mx-auto max-w-2xl px-5 py-14 sm:py-20">
-        <p className="label-caps text-[11px] text-plum/60">the plaeyard journal</p>
+        <p className="label-caps text-[11px] text-plum/60">THE PLAEYARD BLOG</p>
         <h1 className="mt-2 text-3xl font-bold text-plum sm:text-5xl">find your plae?</h1>
         <p className="mt-3 text-base text-plum/80 sm:text-lg">
           a few questions about how you like to move. there are no wrong answers.
