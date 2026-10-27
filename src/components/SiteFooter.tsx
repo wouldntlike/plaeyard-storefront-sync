@@ -20,6 +20,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/about" className="hover:text-blush">
+                  about
+                </Link>
+              </li>
+              <li>
                 <Link
                   to="/product/$handle"
                   params={{ handle: "foundation-mat" }}
@@ -35,11 +40,6 @@ export function SiteFooter() {
                   className="hover:text-blush"
                 >
                   water bottles
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-blush">
-                  about
                 </Link>
               </li>
             </ul>
