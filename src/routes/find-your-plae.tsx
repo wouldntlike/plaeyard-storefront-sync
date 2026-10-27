@@ -68,6 +68,7 @@ function FindYourPlae() {
 
   return (
     <SiteLayout>
+      <div className="bg-blush">
       <section className="mx-auto max-w-2xl px-5 py-14 sm:py-20">
         <p className="label-caps text-[11px] text-plum/60">THE PLAEYARD JOURNAL</p>
         <h1 className="mt-2 text-3xl font-bold text-plum sm:text-5xl">find your plae?</h1>
@@ -171,6 +172,7 @@ function FindYourPlae() {
           </div>
         )}
       </section>
+      </div>
       <PlaeSharedPopup open={showPopup} onClose={() => setShowPopup(false)} />
     </SiteLayout>
   );
