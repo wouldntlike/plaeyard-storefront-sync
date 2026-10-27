@@ -26,7 +26,7 @@ const TILES: Tile[] = [
   },
   {
     title: "clothing",
-    copy: "get dressed to plae. ",
+    copy: "get dressed to Plae. ",
     to: "/collection/$handle" as const,
     params: { handle: "clothing" },
     tone: "blush",
