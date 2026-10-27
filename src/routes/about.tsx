@@ -27,7 +27,7 @@ export const Route = createFileRoute("/about")({
 });
 
 const TABS = [
-  { id: "our-world", label: "our world" },
+  { id: "our-world", label: "who we are" },
   { id: "why-we-plae", label: "why we plae" },
   { id: "the-community", label: "the community" },
   { id: "meet-the-founder", label: "meet the founder" },
