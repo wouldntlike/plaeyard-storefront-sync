@@ -53,15 +53,15 @@ function ShippingReturns() {
             <Section>
               <Lead>all sales are final.</Lead>
               <p className="mt-6">
-                Because our products are made in small batches and shipped straight to you, every
-                order is final once it's placed. We don't accept returns or offer refunds for
+                Every order is final once it's placed. We don't accept returns or offer refunds for
                 changed minds. So please double check your color, size, and shipping address before
                 you check out.
               </p>
               <p className="mt-6">
-                That said, we stand behind everything we make. If something arrives damaged or
-                defective, that's on us. See "damaged or defective items" below and we'll make it
-                right.
+                That said, we stand behind everything we make.&nbsp;
+                <br />
+                If something arrives damaged or defective, that's on us. See "damaged or defective items" below and we'll make it right.
+                <br />
               </p>
             </Section>
 
