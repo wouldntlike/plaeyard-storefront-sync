@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as FindYourPlaeRouteImport } from './routes/find-your-plae'
 import { Route as OrderSupportRouteImport } from './routes/order-support'
 import { Route as PlaeMeRouteImport } from './routes/plae-me'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindYourPlaeRoute = FindYourPlaeRouteImport.update({
+  id: '/find-your-plae',
+  path: '/find-your-plae',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderSupportRoute = OrderSupportRouteImport.update({
@@ -62,6 +68,7 @@ const ProductHandleRoute = ProductHandleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/find-your-plae': typeof FindYourPlaeRoute
   '/order-support': typeof OrderSupportRoute
   '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/find-your-plae': typeof FindYourPlaeRoute
   '/order-support': typeof OrderSupportRoute
   '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/find-your-plae': typeof FindYourPlaeRoute
   '/order-support': typeof OrderSupportRoute
   '/plae-me': typeof PlaeMeRoute
   '/shipping-returns': typeof ShippingReturnsRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/find-your-plae'
     | '/order-support'
     | '/plae-me'
     | '/shipping-returns'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/find-your-plae'
     | '/order-support'
     | '/plae-me'
     | '/shipping-returns'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/find-your-plae'
     | '/order-support'
     | '/plae-me'
     | '/shipping-returns'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  FindYourPlaeRoute: typeof FindYourPlaeRoute
   OrderSupportRoute: typeof OrderSupportRoute
   PlaeMeRoute: typeof PlaeMeRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-your-plae': {
+      id: '/find-your-plae'
+      path: '/find-your-plae'
+      fullPath: '/find-your-plae'
+      preLoaderRoute: typeof FindYourPlaeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order-support': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  FindYourPlaeRoute: FindYourPlaeRoute,
   OrderSupportRoute: OrderSupportRoute,
   PlaeMeRoute: PlaeMeRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
