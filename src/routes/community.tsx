@@ -61,7 +61,7 @@ function Community() {
                 </div>
 
                 <div>
-                  <Lead>be the first to know.</Lead>
+                  <Lead>{"be the first to know.\n"}</Lead>
                   <p className="mt-2">
                     Join the email list below and you'll hear about every event the moment it's announced. That's where dates, locations, and sign-ups will be announced first.
                   </p>
