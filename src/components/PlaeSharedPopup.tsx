@@ -41,14 +41,11 @@ export function PlaeSharedPopup({ open, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="text-3xl font-bold lowercase text-blush sm:text-5xl">
-          your plae has been shared.
+          your plae has been shared. ♡
         </h2>
         <p className="mt-6 text-lg leading-relaxed text-blush/90 sm:text-xl">
-          thank you for letting us into your world. every answer helps us build
-          a plaeyard that feels a little more like you.
-        </p>
-        <p className="mt-4 text-base text-blush/70 sm:text-lg">
-          come as you are, see where it takes you.
+          thank you for sharing a little piece of your world with us. we’re
+          building this plaeyard together.
         </p>
         <Link
           to="/shop"

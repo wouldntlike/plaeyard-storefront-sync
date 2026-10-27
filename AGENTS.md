@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Public storefront routes render the shared coming-soon gate; `?preview=store` enables the complete store for the current browser session so launch mode can be reversed without removing storefront code.
+- Find-your-plae questionnaire submissions are anonymous and stored in `public.plae_submissions` via `src/lib/quiz.functions.ts` (never Klaviyo — Klaviyo is newsletter-only). Admin reads go through `src/lib/admin.functions.ts`, which checks `has_role(auth.uid(), 'admin')`; the dashboard lives at `/admin` under `_authenticated/`. Admin access is granted by inserting into `public.user_roles`.

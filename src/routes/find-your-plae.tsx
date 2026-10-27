@@ -37,14 +37,12 @@ const QUESTIONS = [
 function FindYourPlae() {
   const [answers, setAnswers] = useState<Record<number, string[]>>({});
   const [plae, setPlae] = useState("");
-  const [email, setEmail] = useState("");
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [showPopup, setShowPopup] = useState(false);
   const send = useServerFn(submitQuiz);
-  const complete =
-    QUESTIONS.every((_, i) => (answers[i]?.length ?? 0) > 0) && /\S+@\S+\.\S+/.test(email.trim());
+  const complete = QUESTIONS.every((_, i) => (answers[i]?.length ?? 0) > 0);
   const toggle = (i: number, opt: string) =>
     setAnswers((a) => {
       const cur = a[i] ?? [];
@@ -56,7 +54,7 @@ function FindYourPlae() {
     try {
       const byQ: Record<string, string[]> = {};
       QUESTIONS.forEach((q, i) => (byQ[q.q] = answers[i] ?? []));
-      await send({ data: { email: email.trim(), answers: byQ, plae } });
+      await send({ data: { answers: byQ, plae } });
       setDone(true);
       setShowPopup(true);
     } catch {
@@ -91,7 +89,7 @@ function FindYourPlae() {
         {done ? (
 
           <div className="mt-10 rounded-3xl bg-plum p-8 text-center">
-            <h2 className="text-2xl font-bold text-blush">your plae has been shared.</h2>
+            <h2 className="text-2xl font-bold text-blush">your plae has been shared. ♡</h2>
             <p className="mt-3 text-cream/90">
               {Object.values(answers).flat().join(" · ")}
             </p>
@@ -148,26 +146,13 @@ function FindYourPlae() {
               />
             </div>
 
-            <div className="rounded-3xl bg-cream p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.25)]">
-              <h2 className="inline-block rounded-full bg-blush-soft px-4 py-1 text-lg font-bold text-plum sm:text-xl">
-                your email
-              </h2>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="email"
-                className="mt-4 w-full rounded-full border border-plum/20 bg-transparent px-5 py-3 text-plum placeholder:text-plum/40 focus:outline-none focus:ring-2 focus:ring-blush"
-              />
-            </div>
-
             {error && <p className="text-sm text-plum">{error}</p>}
             <button
               disabled={!complete || sending}
               onClick={onSubmit}
               className="label-caps self-start rounded-full bg-plum px-10 py-3 text-[11px] text-cream disabled:opacity-40"
             >
-              send to plaeyard
+              share my plae ↗
             </button>
           </div>
         )}

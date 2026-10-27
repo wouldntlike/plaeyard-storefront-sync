@@ -1,25 +1,38 @@
 import { createServerFn } from "@tanstack/react-start";
+import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import type { Database } from "@/integrations/supabase/types";
 
 export const submitQuiz = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) =>
     z
       .object({
-        email: z.string().trim().email().max(255),
         answers: z.record(z.string().max(200), z.array(z.string().max(100)).max(20)),
         plae: z.string().max(2000),
       })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const { sendToKlaviyo } = await import("./klaviyo.server");
-    const extra: Record<string, unknown> = {
-      find_your_plae_submitted_at: new Date().toISOString(),
-      find_your_plae_what_is_plae: data.plae,
-    };
-    for (const [q, opts] of Object.entries(data.answers)) {
-      extra[`find_your_plae: ${q}`] = opts.join(", ");
-    }
-    const res = await sendToKlaviyo(data.email, ["find-your-plae", "newsletter"], extra);
-    return { ok: res.ok };
+    // Anonymous insert: the plae_submissions table allows anyone to add a
+    // row, but only admins can read them (enforced by database policies).
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+    const supabase = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+      auth: { persistSession: false },
+      global: {
+        fetch: (input, init) => {
+          const h = new Headers(init?.headers);
+          if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) {
+            h.delete("Authorization");
+          }
+          h.set("apikey", key);
+          return fetch(input, { ...init, headers: h });
+        },
+      },
+    });
+    const { error } = await supabase.from("plae_submissions").insert({
+      answers: data.answers,
+      letter: data.plae,
+    });
+    if (error) throw new Error("could not save submission");
+    return { ok: true };
   });
