@@ -23,7 +23,7 @@ const QUESTIONS = [
   },
   {
     q: "what would you love to explore?",
-    options: ["pilates", "yoga", "run club", "strength training", "community events", "dancing"],
+    options: ["pilates", "run club", "strength training", "yoga", "community events", "dancing"],
   },
   {
     q: "what would you love to see in the plaeyard?",
