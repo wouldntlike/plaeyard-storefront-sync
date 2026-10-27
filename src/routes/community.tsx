@@ -59,7 +59,7 @@ function Community() {
                     together — pop-ups, group sessions, and moments built around your playground of
                     movement.
                   </p>
-                  <p className="mt-6">nothing is on the calendar yet, but it's coming.</p>
+                  <p className="mt-6">{"\n"}</p>
                 </div>
 
                 <div>
