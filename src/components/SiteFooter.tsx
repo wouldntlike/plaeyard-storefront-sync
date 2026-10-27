@@ -7,95 +7,98 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-8 gap-y-10 px-4 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
           <h3 className="text-display text-2xl text-cream">the world is your plaeyard.</h3>
-          <p className="mt-2 text-sm text-cream/65">
-            come as you are, see where it takes you.
-          </p>
+          <p className="mt-2 text-sm text-cream/65">come as you are, see where it takes you.</p>
         </div>
 
         <div>
-            <p className="label-caps text-[10px] text-cream/50">explore</p>
-            <ul className="mt-4 space-y-2 text-sm text-cream/80">
-              <li>
-                <Link to="/shop" className="hover:text-blush">
-                  shop all
-                </Link>
-              </li>
-              <li>
-                <Link to="/product/$handle" params={{ handle: "foundation-mat" }} className="hover:text-blush">
-                  mats
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/product/$handle"
-                  params={{ handle: "plae-bottle-1" }}
-                  className="hover:text-blush"
-                >
-                  water bottles
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-blush">
-                  about
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="label-caps text-[10px] text-cream/50">contact</p>
-            <ul className="mt-4 space-y-2 text-sm text-cream/80">
-              <li>
-                <a href="mailto:support@plaeyard.com" className="hover:text-blush">
-                  support@plaeyard.com
-                </a>
-              </li>
-              <li>
-                <Link to="/order-support" className="hover:text-blush">
-                  order support
-                </Link>
-              </li>
-              <li>
-                <Link to="/shipping-returns" className="hover:text-blush">
-                  shipping &amp; returns
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="label-caps text-[10px] text-cream/50">socials</p>
-            <ul className="mt-4 space-y-2 text-sm text-cream/80">
-              <li>
-                <a
-                  href="https://www.instagram.com/plaeyard/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-blush"
-                >
-                  instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.tiktok.com/@plaeyard?_r=1&_t=ZT-99p6jDty0Bp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-blush"
-                >
-                  tiktok
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-blush"
-                >
-                  youtube
-                </a>
-              </li>
-            </ul>
-          </div>
+          <p className="label-caps text-[10px] text-cream/50">explore</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/80">
+            <li>
+              <Link to="/shop" className="hover:text-blush">
+                shop all
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/product/$handle"
+                params={{ handle: "foundation-mat" }}
+                className="hover:text-blush"
+              >
+                mats
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/product/$handle"
+                params={{ handle: "plae-bottle-1" }}
+                className="hover:text-blush"
+              >
+                water bottles
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-blush">
+                about
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="label-caps text-[10px] text-cream/50">contact</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/80">
+            <li>
+              <a href="mailto:support@plaeyard.com" className="hover:text-blush">
+                support@plaeyard.com
+              </a>
+            </li>
+            <li>
+              <Link to="/order-support" className="hover:text-blush">
+                order support
+              </Link>
+            </li>
+            <li>
+              <Link to="/shipping-returns" className="hover:text-blush">
+                shipping &amp; returns
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="label-caps text-[10px] text-cream/50">socials</p>
+          <ul className="mt-4 space-y-2 text-sm text-cream/80">
+            <li>
+              <a
+                href="https://www.instagram.com/plaeyard/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blush"
+              >
+                instagram
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.tiktok.com/@plaeyard?_r=1&_t=ZT-99p6jDty0Bp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blush"
+              >
+                tiktok
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blush"
+              >
+                youtube
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
