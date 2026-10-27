@@ -60,14 +60,14 @@ function Community() {
                 </div>
 
                 <div>
-                  <Lead>be the first to know.</Lead>
+                  <Lead>{"\n"}be the first to know.</Lead>
                   <p className="mt-6">
                     Join the email list below and you'll hear about every event the moment it's announced. That's where dates, locations, and sign-ups will be announced first.
                   </p>
                 </div>
 
                 <div>
-                  <Lead>in the meantime.</Lead>
+                  <Lead>{"\n"}in the meantime.</Lead>
                   <p className="mt-6">
                     Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
