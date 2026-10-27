@@ -22,8 +22,8 @@ const QUESTIONS = [
     options: ["moving my body", "trying something new", "taking time for myself", "a little bit of everything "],
   },
   {
-    q: "what are you curious to try?",
-    options: ["pilates", "yoga", "run club", "something new every week"],
+    q: "what would you love to explore?",
+    options: ["pilates", "yoga", "run club", "strength training"],
   },
   {
     q: "when do you feel most like you?",
