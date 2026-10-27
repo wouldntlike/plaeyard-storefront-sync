@@ -78,7 +78,7 @@ function ShippingReturns() {
                   <br />You'll get a tracking link by email as soon as yours is on the way.
                 </li>
                 <li>
-                  We currently ship within the united states. international shipping isn't
+                  We currently ship within the united states. International shipping isn't
                   available yet. Join the vip list and you'll be the first to know when it is.
                 </li>
               </ul>
