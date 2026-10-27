@@ -109,7 +109,7 @@ export function SiteHeader() {
           <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6">
             <div className="flex justify-start">
               <button
-                onClick={() => closeAndGo("/shop")}
+                onClick={() => closeAndGo("/plae-me")}
                 className="label-caps rounded-full border border-plum/30 bg-transparent px-10 py-3 text-[11px] text-plum transition-colors hover:bg-plum hover:text-cream"
               >
                 PLAE ME?
