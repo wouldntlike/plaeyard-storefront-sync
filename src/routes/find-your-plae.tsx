@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteLayout } from "@/components/SiteLayout";
 import { submitQuiz } from "@/lib/quiz.functions";
+import { PlaeSharedPopup } from "@/components/PlaeSharedPopup";
 
 export const Route = createFileRoute("/find-your-plae")({
   head: () => ({
@@ -40,6 +41,7 @@ function FindYourPlae() {
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [showPopup, setShowPopup] = useState(false);
   const send = useServerFn(submitQuiz);
   const complete =
     QUESTIONS.every((_, i) => (answers[i]?.length ?? 0) > 0) && /\S+@\S+\.\S+/.test(email.trim());
@@ -56,6 +58,7 @@ function FindYourPlae() {
       QUESTIONS.forEach((q, i) => (byQ[q.q] = answers[i] ?? []));
       await send({ data: { email: email.trim(), answers: byQ, plae } });
       setDone(true);
+      setShowPopup(true);
     } catch {
       setError("something went wrong, please try again.");
     } finally {
@@ -168,6 +171,7 @@ function FindYourPlae() {
           </div>
         )}
       </section>
+      <PlaeSharedPopup open={showPopup} onClose={() => setShowPopup(false)} />
     </SiteLayout>
   );
 }

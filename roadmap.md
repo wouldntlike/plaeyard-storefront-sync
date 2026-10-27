@@ -5,3 +5,4 @@
 - [x] Scratch card: pink scratch coating, scratching reveals burgundy with pink text; "find your next plae" button in the same pink with burgundy text.
 - [x] Community page: instagram button points to the link the user sent (https://www.instagram.com/plaeyard?obrf=cTRrZzNkejhvdGVo&utm_source=qr).
 - [x] "a letter to plaeyard." subtext: regular (non-italic) bubble body text.
+- [x] find your plae?: after submit, show a pop-up that says "your plae has been shared."
