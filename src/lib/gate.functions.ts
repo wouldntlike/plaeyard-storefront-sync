@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { useSession } from "@tanstack/react-start/server";
+import { getRequestUrl, useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 type GateSession = { unlocked?: boolean };
@@ -20,7 +20,21 @@ function passwordMatches(input: string, expected: string) {
   return timingSafeEqual(a, b);
 }
 
+// Editor preview hosts skip the gate so the owner can edit; published domains stay gated.
+function isPreviewHost(hostname: string) {
+  const h = hostname.toLowerCase();
+  if (h === "localhost" || h === "127.0.0.1") return true;
+  if (h.endsWith(".lovableproject.com") || h.endsWith(".lovableproject-dev.com")) return true;
+  if (/^project--[^.]+-dev\.lovable\.app$/.test(h)) return true;
+  const first = h.split(".")[0] ?? "";
+  return (
+    /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/.test(first) &&
+    (h.endsWith(".lovable.app") || h.endsWith(".gpt-eng.com") || h.endsWith(".gptengineer.run"))
+  );
+}
+
 export const getGateStatus = createServerFn({ method: "GET" }).handler(async () => {
+  if (isPreviewHost(getRequestUrl().hostname)) return { unlocked: true };
   const session = await useSession<GateSession>(sessionConfig());
   return { unlocked: !!session.data.unlocked };
 });
