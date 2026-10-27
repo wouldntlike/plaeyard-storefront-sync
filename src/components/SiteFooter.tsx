@@ -5,9 +5,9 @@ export function SiteFooter() {
   return (
     <footer id="site-footer" className="overflow-hidden bg-plum pt-16 text-cream">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="max-w-md">
-          <h3 className="text-display text-2xl text-cream">the world is your plaeyard.</h3>
-          <p className="mt-2 text-sm text-cream/65">come as you are, see where it takes you.</p>
+        <div className="max-w-lg">
+          <h3 className="text-display text-3xl text-cream">the world is your plaeyard.</h3>
+          <p className="mt-2 text-base text-cream/65">come as you are, see where it takes you.</p>
         </div>
 
         <div className="mt-12 flex flex-col gap-10 sm:flex-row sm:justify-start sm:gap-20">
