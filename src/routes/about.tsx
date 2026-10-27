@@ -86,7 +86,7 @@ function OurWorld() {
       <PhotoPlaceholder label="plaeyard lifestyle image" />
       <Bubble title="what plae means">
         <p className="w-fit max-w-full rounded-full border border-plum/10 bg-blush/25 px-6 py-3 text-xl font-bold italic leading-snug text-plum sm:text-2xl">
-          we're all learning how to plae.0
+          we're all learning how to plae. 
         </p>
         <p>
           Your version of movement may look completely different from mine. Maybe it's pilates.
