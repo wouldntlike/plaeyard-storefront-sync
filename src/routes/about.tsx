@@ -79,18 +79,18 @@ function OurWorld() {
         </p>
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
-      <Bubble title="what we create">
-        <p>
-          our mat is called <strong className="text-plum">The Foundation Mat</strong>, because
-          every month, every season, and every version of you may bring a different kind of
-          movement, but you can always come back to your foundation.
-        </p>
-      </Bubble>
       <Bubble title="what plae means">
         <p>
           Your version of movement may look completely different from mine. Maybe it's pilates.
           Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show up
           for your body today.
+        </p>
+      </Bubble>
+      <Bubble title="what we create">
+        <p>
+          our mat is called <strong className="text-plum">The Foundation Mat</strong>, because
+          every month, every season, and every version of you may bring a different kind of
+          movement, but you can always come back to your foundation.
         </p>
       </Bubble>
     </>
