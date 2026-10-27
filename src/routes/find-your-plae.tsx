@@ -18,8 +18,8 @@ export const Route = createFileRoute("/find-your-plae")({
 
 const QUESTIONS = [
   {
-    q: "how do you like to move?",
-    options: ["slow & mindful", "strong & sweaty", "flowy & free", "outside, always"],
+    q: "how do you like to plae?",
+    options: ["moving my body", "trying something new", "taking time for myself", "a little bit of everything "],
   },
   {
     q: "what are you curious to try?",
