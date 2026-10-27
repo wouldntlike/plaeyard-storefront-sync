@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
+import heroAsset from "@/assets/plaeyard-hero-sketch.png.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
 import { CollectionRow } from "@/components/CollectionRow";
 import { CategoryTiles } from "@/components/CategoryTiles";
@@ -34,9 +34,9 @@ function Index() {
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
         <img
           src={heroAsset.url}
-          alt="Woman in white athletic wear carrying a rolled plum plaeyard yoga mat with a pink strap outdoors by the water"
-          width={1920}
-          height={1824}
+          alt="Hand-drawn sketch of a person in a plae pose standing on a plaeyard mat"
+          width={1536}
+          height={1024}
           className="absolute inset-0 size-full object-cover object-center"
         />
         <div className="hero-scrim absolute inset-0" />
