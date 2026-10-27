@@ -57,13 +57,13 @@ export function ProductCard({
       )}
     >
       <Link to="/product/$handle" params={{ handle: node.handle }} className="relative block">
-        <div className="aspect-[4/5] overflow-hidden bg-plum/5">
+        <div className="aspect-[4/5] isolate overflow-hidden bg-blush-wash">
           {image ? (
             <img
               src={image.url}
               alt={image.altText ?? node.title}
               loading="lazy"
-              className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="size-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex size-full items-center justify-center text-xs text-plum/40">
