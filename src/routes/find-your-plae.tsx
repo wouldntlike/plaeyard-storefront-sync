@@ -72,13 +72,13 @@ function FindYourPlae() {
           what does plae look like to you?
         </p>
 
-        <div className="mt-8 rounded-3xl bg-cream p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.25)] sm:p-8">
-          <p className="text-base leading-relaxed text-plum sm:text-lg">
+        <div className="mt-8 rounded-3xl bg-plum p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.45)] sm:p-8">
+          <p className="text-base leading-relaxed text-blush sm:text-lg">
             We believe movement looks different on everyone, and that's what makes it special.
             Maybe it's trying something new, finding your people, slowing down, or doing something
             that makes you feel like yourself again.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-plum sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-blush sm:text-lg">
             We want to get to know you. What you love, what you're curious about, and what makes
             you feel good.{"\u00a0\n\nbecause this plaeyard is yours, too.\u00a0\n"}
           </p>
