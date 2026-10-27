@@ -27,7 +27,7 @@ const QUESTIONS = [
   },
   {
     q: "what would you love to see in the plaeyard?",
-    options: ["community events", "at home flows", "plaelists", "workshops"],
+    options: ["community events", "at home flows", "plaelists", "workshops", "surprise me", "outdoor adventures"],
   },
 ];
 
