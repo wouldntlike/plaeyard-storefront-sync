@@ -55,7 +55,7 @@ function Bubble({
   return (
     <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
-        <h2 className="inline-block w-fit max-w-full rounded-full bg-blush-soft px-5 py-1.5 text-display text-[23px] font-bold leading-snug text-plum sm:px-7 sm:py-2 sm:text-[28px]">
+        <h2 className="inline-block w-fit max-w-full rounded-full bg-blush-soft px-4 py-1.5 text-display text-[clamp(12px,6.7vw_-_7.5px,23px)] font-bold leading-snug text-nowrap text-plum sm:px-7 sm:py-2 sm:text-[28px]">
           {title}
         </h2>
       )}
