@@ -26,9 +26,9 @@ export function SiteFooter() {
         </div>
 
         <div className="lg:col-span-2">
-          <h3 className="text-display text-2xl text-cream">join the plaeyard</h3>
+          <h3 className="text-display text-2xl text-cream">the world is your plaeyard.</h3>
           <p className="mt-2 text-sm text-cream/65">
-            launch news, community events, and all things plae.
+            come as you are, see where it takes you.
           </p>
 
         </div>
