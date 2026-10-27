@@ -54,21 +54,21 @@ function Community() {
               <div className="space-y-10 text-base leading-relaxed text-plum/80 sm:text-lg">
                 <div>
                   <Lead>events are on the way.</Lead>
-                  <p className="mt-6">
+                  <p className="mt-2">
                     We're planning community events where you can move, meet people, and plae together. Pop-ups, group sessions, and moments built around your playground of movement.
                   </p>
                 </div>
 
                 <div>
                   <Lead>{"\n"}be the first to know.</Lead>
-                  <p className="mt-6">
+                  <p className="mt-2">
                     Join the email list below and you'll hear about every event the moment it's announced. That's where dates, locations, and sign-ups will be announced first.
                   </p>
                 </div>
 
                 <div>
                   <Lead>{"\n"}in the meantime.</Lead>
-                  <p className="mt-6">
+                  <p className="mt-2">
                     Until we meet in person, come hang out with us on social media. Follow along for behind the scenes moments, little updates and everything we're building together.{"\u00a0"}
                   </p>
                 </div>
