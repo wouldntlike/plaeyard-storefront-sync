@@ -7,7 +7,7 @@ export function NewsletterBand() {
         <h2 className="text-display text-4xl text-blush sm:text-5xl">
           be the first to plae.
         </h2>
-        <p className="mt-3 max-w-md text-sm text-blush/70">
+        <p className="mt-3 max-w-md text-sm text-blush/85">
           sign up for launch news, community events, and all things plae
         </p>
         <EmailCapture tags={["newsletter"]} buttonLabel="subscribe" tone="dark" className="mt-7 justify-center" />
