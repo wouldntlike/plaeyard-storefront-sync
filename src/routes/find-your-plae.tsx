@@ -130,7 +130,7 @@ function FindYourPlae() {
 
             <div className="rounded-3xl bg-cream p-6 shadow-[0_10px_30px_-15px_rgba(56,21,33,0.25)]">
               <h2 className="inline-block rounded-full bg-blush-soft px-4 py-1 text-lg font-bold text-plum sm:text-xl">
-                what is plae to you?
+                a letter to plaeyard.
               </h2>
               <textarea
                 value={plae}
