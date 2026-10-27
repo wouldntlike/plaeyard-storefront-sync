@@ -85,7 +85,7 @@ function OurWorld() {
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
       <Bubble title="what plae means">
-        <p className="w-fit max-w-full rounded-full border border-plum/10 bg-blush/25 px-5 py-2.5 text-lg font-bold italic leading-snug text-plum sm:text-xl">
+        <p className="w-fit max-w-full rounded-full border border-plum/10 bg-blush/25 px-6 py-3 text-xl font-bold italic leading-snug text-plum sm:text-2xl">
           movement is personal.
         </p>
         <p>
