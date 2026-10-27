@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * scroll-linked "yoga mat unrolling" reveal.
- * as the section scrolls into view the content unrolls downward from a rolled
- * edge at the top, like a mat being rolled out on the floor.
+ * as the section scrolls into view the content unrolls downward from the top,
+ * like a mat being rolled out on the floor.
  */
 export function MatUnroll({ children }: { children: ReactNode }) {
   const wrapRef = useRef<HTMLDivElement>(null);
