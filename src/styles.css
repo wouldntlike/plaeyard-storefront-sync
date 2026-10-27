@@ -26,6 +26,7 @@
   --color-plum-deep: var(--plum-deep);
   --color-plum-soft: var(--plum-soft);
   --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
   --color-cream: var(--cream);
 
   --color-background: var(--background);
@@ -71,6 +72,7 @@
   --plum-deep: oklch(0.2144 0.0469 358.42);
   --plum-soft: oklch(0.313 0.0729 2.15);
   --blush: oklch(0.7525 0.096 5.4);
+  --blush-soft: oklch(0.8791 0.058 356.42);
   --cream: oklch(0.9787 0.0051 48.69);
 
   --background: oklch(0.9787 0.0051 48.69);

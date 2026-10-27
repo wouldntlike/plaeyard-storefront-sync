@@ -55,12 +55,12 @@ function Bubble({
   return (
     <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
-        <h2 className="inline-block w-fit max-w-full rounded-full bg-blush px-6 py-3 text-display text-[23px] font-bold leading-snug text-plum sm:px-8 sm:text-[28px]">
+        <h2 className="inline-block w-fit max-w-full rounded-full bg-blush-soft px-5 py-1.5 text-display text-[23px] font-bold leading-snug text-plum sm:px-7 sm:py-2 sm:text-[28px]">
           {title}
         </h2>
       )}
       {support && (
-        <p className="mt-4 text-[19px] italic leading-snug text-plum sm:text-[22px]">{support}</p>
+        <p className="mt-4 text-[16px] italic leading-snug text-plum sm:text-[18px]">{support}</p>
       )}
       <div
         className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
