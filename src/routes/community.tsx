@@ -44,7 +44,7 @@ function Community() {
     <SiteLayout>
       <div className="bg-[#f491a6]">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-          <h1 className="text-display text-4xl text-plum sm:text-5xl">community</h1>
+          <h1 className="text-display text-4xl text-plum sm:text-5xl">community events</h1>
           <p className="mt-4 text-base text-plum/70 sm:text-lg">
             upcoming community events, coming soon.
           </p>
