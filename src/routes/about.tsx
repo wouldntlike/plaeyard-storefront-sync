@@ -106,7 +106,7 @@ function OurWorld() {
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
           yourself permission to try, fall, grow, change, and keep going.
-          <br /><br />
+          <br />
           We're creating a place to feel welcomed while you're still becoming. Somewhere to explore
           movement, connect with others and share what you learn along the way. 
 
