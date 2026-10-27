@@ -60,7 +60,7 @@ function Bubble({
         </h2>
       )}
       {support && (
-        <p className="mt-4 text-[16px] italic leading-snug text-plum sm:text-[18px]">{support}</p>
+        <p className="mt-4 text-[16px] font-semibold italic leading-snug text-plum sm:text-[18px]">{support}</p>
       )}
       <div
         className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
@@ -102,7 +102,7 @@ function OurWorld() {
       <PhotoPlaceholder label="plaeyard lifestyle image" />
       <Bubble
         title="what plae means"
-        support="we're all learning how to plae."
+        support="we are all learning how to plae."
       >
         <p>
           Your version of movement may look completely different from mine. Maybe it's pilates.
