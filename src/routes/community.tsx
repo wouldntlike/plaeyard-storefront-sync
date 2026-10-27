@@ -52,7 +52,7 @@ function Community() {
 
           <div className="mt-10">
             <Card>
-              <div className="space-y-12 text-base leading-relaxed text-plum/80 sm:space-y-14 sm:text-lg">
+              <div className="space-y-20 text-base leading-relaxed text-plum/80 sm:space-y-24 sm:text-lg">
                 <div>
                   <Lead>events are on the way.</Lead>
                   <p className="mt-2">
