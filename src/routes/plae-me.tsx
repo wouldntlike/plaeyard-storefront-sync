@@ -32,9 +32,9 @@ function PlaeMe() {
     canvas.height = rect.height * dpr;
     ctx.scale(dpr, dpr);
     const styles = getComputedStyle(document.documentElement);
-    ctx.fillStyle = styles.getPropertyValue("--color-blush").trim() || "#E395A6";
+    ctx.fillStyle = styles.getPropertyValue("--color-cream").trim() || "#FBF7F5";
     ctx.fillRect(0, 0, rect.width, rect.height);
-    ctx.fillStyle = styles.getPropertyValue("--color-plum").trim() || "#381521";
+    ctx.fillStyle = styles.getPropertyValue("--color-blush").trim() || "#E395A6";
     ctx.font = "bold 22px Inter, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -68,13 +68,13 @@ function PlaeMe() {
         <h1 className="text-display text-3xl font-bold text-plum sm:text-4xl">plae me?</h1>
         <p className="mt-3 text-plum/70">scratch to reveal your surprise.</p>
 
-        <div className="relative mt-10 aspect-[3/2] w-full overflow-hidden rounded-[18px] bg-card shadow-card">
+        <div className="relative mt-10 aspect-[3/2] w-full overflow-hidden rounded-[18px] bg-plum shadow-card">
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6">
-            <p className="label-caps text-xs text-plum/60">your surprise</p>
-            <p className="text-display text-2xl font-bold text-plum sm:text-3xl">
+            <p className="label-caps text-xs text-blush/60">your surprise</p>
+            <p className="text-display text-2xl font-bold text-blush sm:text-3xl">
               you're ready to plae.
             </p>
-            <p className="text-sm text-plum/70">come as you are, see where it takes you.</p>
+            <p className="text-sm text-blush/80">come as you are, see where it takes you.</p>
           </div>
           <canvas
             ref={canvasRef}
