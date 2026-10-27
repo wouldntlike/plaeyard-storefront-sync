@@ -9,7 +9,8 @@ function sessionConfig() {
     password: process.env["SESSION_SECRET"]!,
     name: "plaeyard-gate",
     maxAge: 60 * 60 * 24 * 30,
-    cookie: { httpOnly: true, secure: true, sameSite: "lax" as const, path: "/" },
+    // "none" so the unlock cookie also works inside the editor preview frame.
+    cookie: { httpOnly: true, secure: true, sameSite: "none" as const, path: "/" },
   };
 }
 
@@ -25,9 +26,9 @@ export const getGateStatus = createServerFn({ method: "GET" }).handler(async () 
 });
 
 export const unlockSite = createServerFn({ method: "POST" })
-  .inputValidator((data: { password: string }) => ({ password: String(data?.password ?? "") }))
+  .inputValidator((data: { password: string }) => ({ password: String(data?.password ?? "").trim() }))
   .handler(async ({ data }) => {
-    const expected = process.env["SITE_PASSWORD"];
+    const expected = process.env["SITE_PASSWORD"]?.trim();
     if (!expected || !passwordMatches(data.password, expected)) return { ok: false as const };
     const session = await useSession<GateSession>(sessionConfig());
     await session.update({ unlocked: true });
