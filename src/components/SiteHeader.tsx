@@ -118,9 +118,12 @@ export function SiteHeader() {
 
             {/* products */}
             <div className="mt-4 flex flex-col gap-3">
-              {products.map((product) => (
-                <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
-              ))}
+              <ShopAllRow onGo={closeAndGo} />
+              {products
+                .filter((product) => product.node.handle !== "foundation-mat")
+                .map((product) => (
+                  <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
+                ))}
               {products.length === 0 && (
                 <div className="flex flex-col gap-3">
                   {[0, 1].map((i) => (
@@ -186,6 +189,18 @@ function MenuProductRow({
           coming soon
         </span>
       )}
+    </button>
+  );
+}
+
+function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
+  return (
+    <button
+      onClick={() => onGo("/shop")}
+      className="w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-shadow hover:shadow-md"
+    >
+      <p className="label-caps text-[11px] text-plum">shop all</p>
+      <p className="mt-1 truncate text-xs text-plum/70">find something for your next plae</p>
     </button>
   );
 }
