@@ -26,10 +26,6 @@ const QUESTIONS = [
     options: ["pilates", "yoga", "run club", "strength training", "community events", "dancing"],
   },
   {
-    q: "what brings you here?\n",
-    options: ["\n", "sunset sessions", "with my people", "alone with music"],
-  },
-  {
     q: "what would you enjoy most?",
     options: ["community events", "at-home flows", "outdoor meetups", "a little of everything"],
   },
