@@ -133,7 +133,7 @@ function FindYourPlae() {
                 a letter to plaeyard.
               </h2>
               <p className="mt-2 text-base leading-relaxed text-plum/80 sm:text-lg">
-                every answer helps create a plaeyard that feels a little more like you. thank you for being a part of what we're building.
+                We're all ears. Tell us what play means to you, something you've always wanted to try, or what you'd love to see us create.
               </p>
               <textarea
                 value={plae}
