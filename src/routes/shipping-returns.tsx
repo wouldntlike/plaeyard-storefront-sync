@@ -94,8 +94,8 @@ function ShippingReturns() {
                 >
                   support@plaeyard.com
                 </a>{" "}
-                within 14 days of delivery with your order number and a photo of the item. we'll
-                 We'll replace it or refund you, whichever works best for you.
+                within 14 days of delivery with your order number and a photo of the item. We'll
+                replace it or refund you, whichever works best for you.
               </p>
             </Section>
 
