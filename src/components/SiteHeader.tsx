@@ -13,6 +13,9 @@ const MENU_LINKS = [
   { label: "order support", to: "/order-support" },
 ];
 
+const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
+
+
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
   const setOpen = useCartStore((s) => s.setOpen);
@@ -112,9 +115,18 @@ export function SiteHeader() {
               <ShopAllRow onGo={closeAndGo} />
               {products
                 .filter((product) => product.node.handle !== "foundation-mat")
-                .map((product) => (
-                  <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
-                ))}
+                .map((product) =>
+                  product.node.handle === COMING_TO_PLAE_HANDLE ? (
+                    <ComingToPlaeRow
+                      key={product.node.id}
+                      product={product}
+                      onGo={closeAndGo}
+                    />
+                  ) : (
+                    <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
+                  ),
+                )}
+
               {products.length === 0 && (
                 <div className="flex flex-col gap-3">
                   {[0, 1].map((i) => (
@@ -199,7 +211,29 @@ function MenuProductRow({
   );
 }
 
+function ComingToPlaeRow({
+  product,
+  onGo,
+}: {
+  product: ShopifyProduct;
+  onGo: (to: string) => void;
+}) {
+  const node = product.node;
+  return (
+    <button
+      onClick={() => onGo(`/product/${node.handle}`)}
+      className="group w-full rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
+    >
+      <p className="label-caps text-[11px] text-plum group-hover:text-cream">coming to plae</p>
+      <p className="mt-1 truncate text-xs text-plum/70 group-hover:text-cream/80">
+        {node.title.toLowerCase()}, coming soon
+      </p>
+    </button>
+  );
+}
+
 function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
+
   return (
     <button
       onClick={() => onGo("/shop")}
