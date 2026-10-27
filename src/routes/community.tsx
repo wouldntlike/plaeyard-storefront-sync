@@ -28,7 +28,7 @@ export const Route = createFileRoute("/community")({
 
 function Card({ children }: { children: ReactNode }) {
   return (
-    <section className="rounded-[18px] bg-card p-6 text-plum/80 shadow-card sm:p-10">
+    <section className="rounded-[18px] bg-plum p-6 text-blush shadow-[0_14px_34px_-18px_rgba(56,21,33,0.45)] sm:p-10">
       {children}
     </section>
   );
@@ -36,14 +36,14 @@ function Card({ children }: { children: ReactNode }) {
 
 function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="text-display text-xl font-bold text-plum sm:text-2xl">{children}</p>
+    <p className="text-display text-xl font-bold text-blush sm:text-2xl">{children}</p>
   );
 }
 
 function Community() {
   return (
     <SiteLayout>
-      <div className="bg-blush">
+      <div className="bg-cream">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
           <h1 className="text-display text-4xl text-plum sm:text-5xl">community events</h1>
           <p className="mt-4 text-base text-plum/70 sm:text-lg">
@@ -52,7 +52,7 @@ function Community() {
 
           <div className="mt-10">
             <Card>
-              <div className="space-y-6 text-base leading-relaxed text-plum/80 sm:space-y-8 sm:text-lg">
+              <div className="space-y-6 text-base leading-relaxed text-blush/90 sm:space-y-8 sm:text-lg">
                 <div>
                   <Lead>events are on the way.</Lead>
                   <p className="mt-2">
