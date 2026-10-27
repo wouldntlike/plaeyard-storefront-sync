@@ -132,7 +132,7 @@ function FindYourPlae() {
               <h2 className="inline-block rounded-full bg-blush-soft px-4 py-1 text-lg font-bold text-plum sm:text-xl">
                 a letter to plaeyard.
               </h2>
-              <p className="mt-2 text-xs italic text-plum/60">
+              <p className="mt-2 text-base leading-relaxed text-plum/80 sm:text-lg">
                 every answer helps create a plaeyard that feels a little more like you. thank you for being a part of what we're building.
               </p>
               <textarea
