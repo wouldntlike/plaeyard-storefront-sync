@@ -192,3 +192,22 @@ function MenuProductRow({
     </button>
   );
 }
+
+function ShopAllRow({ onGo }: { onGo: (to: string) => void }) {
+  return (
+    <button
+      onClick={() => onGo("/shop")}
+      className="flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-shadow hover:shadow-md"
+    >
+      <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-blush/25 text-plum">
+        <ArrowRight className="size-5" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="label-caps text-[11px] text-plum">shop all</p>
+        <p className="mt-0.5 truncate text-xs text-plum/60">
+          find something for your next plae
+        </p>
+      </div>
+    </button>
+  );
+}
