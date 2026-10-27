@@ -1,39 +1,18 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Youtube, Music2 } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 
 export function SiteFooter() {
   return (
     <footer id="site-footer" className="overflow-hidden bg-plum pt-16 text-cream">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-4">
-        <div className="flex items-start gap-3">
-          {[
-            { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/plaeyard/" },
-            { icon: Music2, label: "TikTok", href: "https://www.tiktok.com/@plaeyard?_r=1&_t=ZT-99p6jDty0Bp" },
-            { icon: Youtube, label: "YouTube", href: "https://youtube.com" },
-          ].map(({ icon: Icon, label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="flex size-10 items-center justify-center rounded-full bg-cream/10 transition-colors hover:bg-cream/20"
-            >
-              <Icon className="size-[18px]" />
-            </a>
-          ))}
-        </div>
-
         <div className="lg:col-span-2">
           <h3 className="text-display text-2xl text-cream">the world is your plaeyard.</h3>
           <p className="mt-2 text-sm text-cream/65">
             come as you are, see where it takes you.
           </p>
-
         </div>
 
-        <div className="grid grid-cols-2 gap-8">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-2">
           <div>
             <p className="label-caps text-[10px] text-cream/50">explore</p>
             <ul className="mt-4 space-y-2 text-sm text-cream/80">
@@ -80,6 +59,41 @@ export function SiteFooter() {
                 <Link to="/shipping-returns" className="hover:text-blush">
                   shipping &amp; returns
                 </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <p className="label-caps text-[10px] text-cream/50">socials</p>
+            <ul className="mt-4 space-y-2 text-sm text-cream/80">
+              <li>
+                <a
+                  href="https://www.instagram.com/plaeyard/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blush"
+                >
+                  instagram
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.tiktok.com/@plaeyard?_r=1&_t=ZT-99p6jDty0Bp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blush"
+                >
+                  tiktok
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-blush"
+                >
+                  youtube
+                </a>
               </li>
             </ul>
           </div>
