@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ChevronRight, ImageIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
@@ -374,11 +374,6 @@ function About() {
             className="mt-10 space-y-8 focus-visible:outline-none animate-in fade-in duration-300"
           >
             <Panel />
-          </div>
-          <div className="mt-12">
-            <PillButton asChild variant="blush" size="lg">
-              <Link to="/shop">shop the collection</Link>
-            </PillButton>
           </div>
         </div>
       </div>
