@@ -35,7 +35,7 @@ const TILES: Tile[] = [
 
 const TONE = {
   blush: {
-    surface: "bg-blush hover:bg-plum",
+    surface: "bg-blush-soft hover:bg-plum",
     arrow: "text-plum group-hover:text-cream",
     title: "text-plum group-hover:text-cream",
     copy: "text-plum/70 group-hover:text-cream/80",
