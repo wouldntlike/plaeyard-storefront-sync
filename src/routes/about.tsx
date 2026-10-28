@@ -242,7 +242,7 @@ function MeetTheFounder() {
           <br />
           your foundation to plae.
         </p>
-        <p className="text-blush">— alyssa, founder of plaeyard</p>
+        <p className="text-blush">— Alyssa marie, founder of plaeyard</p>
       </Bubble>
     </>
   );
