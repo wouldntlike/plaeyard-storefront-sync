@@ -26,7 +26,7 @@ export const Route = createFileRoute("/order-support")({
 
 function Section({ children }: { children: ReactNode }) {
   return (
-    <section className="rounded-[18px] border-[3px] border-plum bg-card p-6 shadow-card sm:p-10">
+    <section className="rounded-[18px] border-2 border-plum bg-card p-6 shadow-card sm:p-10">
       {children}
     </section>
   );
@@ -129,7 +129,7 @@ function OrderSupport() {
             </Section>
           </div>
 
-          <div className="mt-10 rounded-[18px] border-[3px] border-plum bg-card p-6 text-center shadow-card sm:p-10">
+          <div className="mt-10 rounded-[18px] border-2 border-plum bg-card p-6 text-center shadow-card sm:p-10">
             <p className="text-display text-xl font-bold text-blush sm:text-2xl">contact us</p>
             <p className="mt-3 text-sm text-plum/70 sm:text-base">
               include your order number so we can help you faster.
