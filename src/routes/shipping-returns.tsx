@@ -133,11 +133,6 @@ function ShippingReturns() {
             </Section>
           </div>
 
-          <div className="mt-10">
-            <PillButton asChild variant="primary" size="lg">
-              <Link to="/shop">shop the collection</Link>
-            </PillButton>
-          </div>
         </div>
       </div>
     </SiteLayout>
