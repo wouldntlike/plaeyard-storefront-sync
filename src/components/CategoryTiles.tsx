@@ -41,10 +41,10 @@ const TONE = {
     copy: "text-plum/70 group-hover:text-cream/80",
   },
   plum: {
-    surface: "bg-plum",
-    arrow: "text-cream",
-    title: "text-cream",
-    copy: "text-cream/60",
+    surface: "bg-plum hover:bg-blush",
+    arrow: "text-cream group-hover:text-plum",
+    title: "text-cream group-hover:text-plum",
+    copy: "text-cream/60 group-hover:text-plum/70",
   },
 } as const;
 
