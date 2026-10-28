@@ -24,9 +24,15 @@ export const Route = createFileRoute("/order-support")({
   component: OrderSupport,
 });
 
-function Section({ children }: { children: ReactNode }) {
+type Tone = "pink" | "burgundy";
+
+function Section({ tone = "pink", children }: { tone?: Tone; children: ReactNode }) {
   return (
-    <section className="rounded-[18px] bg-card p-6 text-plum/80 shadow-card sm:p-10">
+    <section
+      className={`rounded-[18px] p-6 shadow-card sm:p-10 ${
+        tone === "pink" ? "bg-blush-soft text-plum" : "bg-plum text-cream"
+      }`}
+    >
       {children}
     </section>
   );
@@ -34,9 +40,10 @@ function Section({ children }: { children: ReactNode }) {
 
 function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="text-display text-xl font-bold text-plum sm:text-2xl">{children}</p>
+    <p className="text-display text-xl font-bold sm:text-2xl">{children}</p>
   );
 }
+
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -99,24 +106,26 @@ const faqs: { q: string; a: ReactNode }[] = [
 function OrderSupport() {
   return (
     <SiteLayout>
-      <div className="bg-plum">
+      <div className="bg-background">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-          <h1 className="text-display text-4xl text-cream sm:text-5xl">order support</h1>
-          <p className="mt-4 text-base text-blush sm:text-lg">
+          <h1 className="text-display text-4xl text-plum sm:text-5xl">order support</h1>
+          <p className="mt-4 text-base text-plum/70 sm:text-lg">
             quick answers about your order, or a real person if you need one.
           </p>
 
 
+
           <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
-            {faqs.map(({ q, a }) => (
-              <Section key={q}>
+            {faqs.map(({ q, a }, i) => (
+              <Section key={q} tone={i % 2 === 0 ? "pink" : "burgundy"}>
                 <Lead>{q}</Lead>
                 <p className="mt-6">{a}</p>
               </Section>
             ))}
 
-            <Section>
+            <Section tone="burgundy">
               <Lead>still need a hand?</Lead>
+
               <p className="mt-6">
                 We're here.&nbsp;
                 <br />
