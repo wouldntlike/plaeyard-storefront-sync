@@ -12,3 +12,4 @@
 - [x] About "our world" first bubble: pink title pill half size (then a tad bigger), italic subtitle a little smaller, bubble itself back to full size.
 - [x] About: every bubble on all four tabs uses the first bubble's style — small pink title pill, smaller italic subtitle, same body text.
 - [x] About page background: now the same pale pink as the bubble title pills.
+- [ ] About bubble titles: burgundy pill with pink text.
