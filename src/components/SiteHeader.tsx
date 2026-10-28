@@ -154,13 +154,13 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-plum px-5 py-6">
+            <div className="mt-6 rounded-2xl bg-card px-5 py-6 shadow-sm">
               <nav className="flex flex-col gap-4">
                 {MENU_LINKS.map((link) => (
                   <button
                     key={link.to}
                     onClick={() => closeAndGo(link.to)}
-                    className="label-caps text-left text-[11px] text-blush transition-opacity hover:opacity-70"
+                    className="label-caps text-left text-[11px] text-plum transition-opacity hover:opacity-70"
                   >
                     {link.label}
                   </button>
