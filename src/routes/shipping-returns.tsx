@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { PillButton } from "@/components/PillButton";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/shipping-returns")({
