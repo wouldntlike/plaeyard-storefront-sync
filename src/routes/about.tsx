@@ -40,14 +40,14 @@ function Bubble({
   supportNowrap,
   children,
   dark,
-  compact,
+  compactTitle,
 }: {
   title?: string;
   support?: ReactNode;
   supportNowrap?: boolean;
   children: ReactNode;
   dark?: boolean;
-  compact?: boolean;
+  compactTitle?: boolean;
 }) {
   if (dark) {
     return (
@@ -57,16 +57,12 @@ function Bubble({
     );
   }
   return (
-    <section
-      className={`bg-cream shadow-card ${
-        compact ? "rounded-[18px] p-3 sm:p-5" : "rounded-[28px] p-6 sm:p-10"
-      }`}
-    >
+    <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
         <h2
           className={`inline-block w-fit max-w-full rounded-full bg-blush-soft font-bold leading-snug text-nowrap text-plum ${
-            compact
-              ? "px-2 py-0.5 text-display text-[clamp(8px,3.35vw_-_4px,12px)] sm:px-3 sm:py-1 sm:text-[14px]"
+            compactTitle
+              ? "px-3 py-1 text-display text-[clamp(7px,3.35vw_-_4px,12px)] sm:px-3.5 sm:py-1 sm:text-[14px]"
               : "px-4 py-1.5 text-display text-[clamp(12px,6.7vw_-_7.5px,23px)] sm:px-7 sm:py-2 sm:text-[28px]"
           }`}
         >
@@ -75,27 +71,17 @@ function Bubble({
       )}
       {support && (
         <p
-          className={`font-semibold italic leading-snug text-plum ${
-            compact
-              ? supportNowrap
-                ? "mt-2 text-nowrap text-[clamp(7px,2.7vw_-_3px,9px)] sm:text-[10px]"
-                : "mt-2 text-[10px] sm:text-[11px]"
-              : `mt-4 ${
-                  supportNowrap
-                    ? "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
-                    : "text-[16px] sm:text-[18px]"
-                }`
+          className={`mt-4 font-semibold italic leading-snug text-plum ${
+            supportNowrap
+              ? "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
+              : "text-[16px] sm:text-[18px]"
           }`}
         >
           {support}
         </p>
       )}
       <div
-        className={`${
-          title || support ? (compact ? "mt-2" : "mt-5") : ""
-        } space-y-3 leading-relaxed text-plum/80 ${
-          compact ? "text-[10px] sm:text-[11px]" : "text-[16px] sm:text-[18px]"
-        }`}
+        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
       >
         {children}
       </div>
@@ -124,7 +110,7 @@ function OurWorld() {
         title="your playground of movement "
         support="come as you are, see where it takes you."
         supportNowrap
-        compact
+        compactTitle
       >
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
