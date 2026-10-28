@@ -124,6 +124,7 @@ function OurWorld() {
         title="your playground of movement "
         support="come as you are, see where it takes you."
         supportNowrap
+        compact
       >
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
