@@ -314,7 +314,7 @@ function About() {
 
   return (
     <SiteLayout>
-      <div ref={topRef} className="bg-blush-soft">
+      <div ref={topRef} className="bg-blush">
         <div
           className="sticky z-40 border-b border-blush/20 bg-plum/95 backdrop-blur-xl"
           style={{ top: headerH }}
