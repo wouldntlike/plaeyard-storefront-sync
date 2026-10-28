@@ -171,7 +171,7 @@ function TheCommunity() {
         support="whatever movement looks like for you today."
       >
         <p>
-          for anyone choosing to show up for their body — whatever movement looks like for you
+          for anyone choosing to show up for their body, whatever movement looks like for you
           today. No finish line you have to reach before you belong here.
         </p>
       </Bubble>
