@@ -40,14 +40,12 @@ function Bubble({
   supportNowrap,
   children,
   dark,
-  compactTitle,
 }: {
   title?: string;
   support?: ReactNode;
   supportNowrap?: boolean;
   children: ReactNode;
   dark?: boolean;
-  compactTitle?: boolean;
 }) {
   if (dark) {
     return (
@@ -60,11 +58,7 @@ function Bubble({
     <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
       {title && (
         <h2
-          className={`inline-block w-fit max-w-full rounded-full bg-blush-soft font-bold leading-snug text-nowrap text-plum ${
-            compactTitle
-              ? "px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] sm:px-4 sm:py-1.5 sm:text-[17px]"
-              : "px-4 py-1.5 text-display text-[clamp(12px,6.7vw_-_7.5px,23px)] sm:px-7 sm:py-2 sm:text-[28px]"
-          }`}
+          className="inline-block w-fit max-w-full rounded-full bg-blush-soft px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap text-plum sm:px-4 sm:py-1.5 sm:text-[17px]"
         >
           {title}
         </h2>
@@ -73,10 +67,8 @@ function Bubble({
         <p
           className={`mt-4 font-semibold italic leading-snug text-plum ${
             supportNowrap
-              ? compactTitle
-                ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
-                : "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
-              : "text-[16px] sm:text-[18px]"
+              ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
+              : "text-[13px] sm:text-[15px]"
           }`}
         >
           {support}
@@ -112,7 +104,6 @@ function OurWorld() {
         title="your playground of movement "
         support="come as you are, see where it takes you."
         supportNowrap
-        compactTitle
       >
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
@@ -323,7 +314,7 @@ function About() {
 
   return (
     <SiteLayout>
-      <div ref={topRef} className="bg-blush">
+      <div ref={topRef} className="bg-blush-soft">
         <div
           className="sticky z-40 border-b border-plum/10 bg-cream/95 backdrop-blur-xl"
           style={{ top: headerH }}
