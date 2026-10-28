@@ -99,12 +99,13 @@ const faqs: { q: string; a: ReactNode }[] = [
 function OrderSupport() {
   return (
     <SiteLayout>
-      <div className="bg-blush-soft">
+      <div className="bg-plum">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-          <h1 className="text-display text-4xl text-plum sm:text-5xl">order support</h1>
-          <p className="mt-4 text-base text-plum/70 sm:text-lg">
+          <h1 className="text-display text-4xl text-cream sm:text-5xl">order support</h1>
+          <p className="mt-4 text-base text-blush sm:text-lg">
             quick answers about your order, or a real person if you need one.
           </p>
+
 
           <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
             {faqs.map(({ q, a }) => (
@@ -125,15 +126,16 @@ function OrderSupport() {
             </Section>
           </div>
 
-          <div className="mt-10 rounded-[18px] bg-plum p-6 text-center text-cream shadow-card sm:p-10">
+          <div className="mt-10 rounded-[18px] bg-blush-soft p-6 text-center text-plum shadow-card sm:p-10">
             <p className="text-display text-xl font-bold sm:text-2xl">contact us</p>
-            <p className="mt-3 text-sm text-cream/70 sm:text-base">
+            <p className="mt-3 text-sm text-plum/70 sm:text-base">
               include your order number so we can help you faster.
             </p>
             <a
               href="mailto:support@plaeyard.com"
-              className="mt-5 inline-block rounded-full border border-blush px-6 py-2.5 text-sm font-semibold text-blush transition-colors hover:bg-blush hover:text-plum sm:text-base"
+              className="mt-5 inline-block rounded-full bg-plum px-6 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-plum-deep sm:text-base"
             >
+
               support@plaeyard.com
             </a>
           </div>
