@@ -46,7 +46,7 @@ function Community() {
       <div className="bg-plum">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
           <h1 className="text-display text-4xl text-blush sm:text-5xl">community events</h1>
-          <p className="mt-4 text-base text-blush/80 sm:text-lg">
+          <p className="mt-4 text-base text-blush sm:text-lg">
             come plae with us.
           </p>
 
