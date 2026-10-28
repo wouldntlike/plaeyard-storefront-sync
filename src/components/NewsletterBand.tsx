@@ -2,7 +2,7 @@ import { EmailCapture } from "./EmailCapture";
 
 export function NewsletterBand() {
   return (
-    <section className="border-t border-plum/15 bg-blush py-20 sm:py-24">
+    <section className="border-t border-plum/15 bg-blush-soft py-20 sm:py-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
         <h2 className="text-display text-4xl text-plum sm:text-5xl">
           be the first to plae.

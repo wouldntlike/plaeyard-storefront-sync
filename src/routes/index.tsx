@@ -31,7 +31,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <SiteLayout>
+      <div className="bg-blush-soft">
       <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
+
         <img
           src={heroAsset.url}
           alt="Woman in white athletic wear carrying a rolled plum plaeyard yoga mat with a pink strap outdoors by the water"
@@ -57,10 +59,12 @@ function Index() {
         </div>
       </section>
 
-      <CollectionRow />
-      <CategoryTiles />
-      <ValuesSection />
-      <NewsletterBand />
+        <CollectionRow />
+        <CategoryTiles />
+        <ValuesSection />
+        <NewsletterBand />
+      </div>
     </SiteLayout>
+
   );
 }
