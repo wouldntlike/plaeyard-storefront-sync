@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { PillButton } from "@/components/PillButton";
 import type { ReactNode } from "react";
 
 export const Route = createFileRoute("/shipping-returns")({
@@ -133,11 +132,6 @@ function ShippingReturns() {
             </Section>
           </div>
 
-          <div className="mt-10">
-            <PillButton asChild variant="primary" size="lg">
-              <Link to="/shop">shop the collection</Link>
-            </PillButton>
-          </div>
         </div>
       </div>
     </SiteLayout>
