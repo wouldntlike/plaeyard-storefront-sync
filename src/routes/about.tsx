@@ -148,7 +148,6 @@ function WhyWePlae() {
           before you belong here.
         </p>
       </Bubble>
-      <PhotoPlaceholder label="movement / foundation mat image" />
       <Bubble title="your foundation to plae" support="a place to come back to.">
         <p>
           every month, every season, and every version of you may bring a different kind of
@@ -159,6 +158,7 @@ function WhyWePlae() {
           <br />a place to plae.
         </p>
       </Bubble>
+      <PhotoPlaceholder label="movement / foundation mat image" />
     </>
   );
 }
