@@ -62,7 +62,7 @@ function Bubble({
         <h2
           className={`inline-block w-fit max-w-full rounded-full bg-blush-soft font-bold leading-snug text-nowrap text-plum ${
             compactTitle
-              ? "px-3 py-1 text-display text-[clamp(7px,3.35vw_-_4px,12px)] sm:px-3.5 sm:py-1 sm:text-[14px]"
+              ? "px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] sm:px-4 sm:py-1.5 sm:text-[17px]"
               : "px-4 py-1.5 text-display text-[clamp(12px,6.7vw_-_7.5px,23px)] sm:px-7 sm:py-2 sm:text-[28px]"
           }`}
         >
@@ -73,7 +73,9 @@ function Bubble({
         <p
           className={`mt-4 font-semibold italic leading-snug text-plum ${
             supportNowrap
-              ? "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
+              ? compactTitle
+                ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
+                : "text-nowrap text-[clamp(11px,5.35vw_-_5px,16px)] sm:text-[18px]"
               : "text-[16px] sm:text-[18px]"
           }`}
         >

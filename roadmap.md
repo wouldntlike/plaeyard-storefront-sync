@@ -9,3 +9,4 @@
 - [x] pop-up body copy: "thank you for letting us into your world. every answer helps us build a plaeyard that feels a little more like you."
 - [x] find your plae? page: blush background; submit pop-up fills the whole page in burgundy with pink text.
 - [x] community events page: close the gap between the three sections (halve it, then closer again).
+- [x] About "our world" first bubble: pink title pill half size (then a tad bigger), italic subtitle a little smaller, bubble itself back to full size.
