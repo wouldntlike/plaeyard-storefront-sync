@@ -148,10 +148,6 @@ function WhyWePlae() {
           before you belong here.
         </p>
       </Bubble>
-      <Bubble title="our approach to movement" support="a place to begin again.">
-        <p>a place to grow.</p>
-        <p>a place to plae.</p>
-      </Bubble>
       <PhotoPlaceholder label="movement / foundation mat image" />
       <Bubble title="your foundation to plae" support="a place to come back to.">
         <p>
