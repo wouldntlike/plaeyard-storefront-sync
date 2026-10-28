@@ -49,13 +49,13 @@ function Bubble({
 }) {
   if (dark) {
     return (
-      <section className="rounded-[28px] bg-plum p-6 text-cream shadow-card sm:p-10">
+      <section className="rounded-[28px] bg-blush p-6 text-plum shadow-card sm:p-10">
         {children}
       </section>
     );
   }
   return (
-    <section className="rounded-[28px] bg-cream p-6 shadow-card sm:p-10">
+    <section className="rounded-[28px] bg-blush-soft p-6 shadow-card sm:p-10">
       {title && (
         <h2
           className="inline-block w-fit max-w-full rounded-full bg-plum px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap text-blush sm:px-4 sm:py-1.5 sm:text-[17px]"
@@ -235,14 +235,14 @@ function MeetTheFounder() {
         </p>
       </Bubble>
       <Bubble dark>
-        <p className="text-display text-xl font-bold text-cream sm:text-2xl">
+        <p className="text-display text-xl font-bold text-plum sm:text-2xl">
           the world is your plaeyard.
           <br />
           come as you are.
           <br />
           your foundation to plae.
         </p>
-        <p className="text-cream/70">— alyssa, founder of plaeyard</p>
+        <p className="text-plum/70">— alyssa, founder of plaeyard</p>
       </Bubble>
     </>
   );
@@ -314,9 +314,9 @@ function About() {
 
   return (
     <SiteLayout>
-      <div ref={topRef} className="bg-blush">
+      <div ref={topRef} className="bg-plum">
         <div
-          className="sticky z-40 border-b border-blush/20 bg-plum/95 backdrop-blur-xl"
+          className="sticky z-40 border-b border-plum/10 bg-blush-soft/95 backdrop-blur-xl"
           style={{ top: headerH }}
         >
           <div className="relative mx-auto max-w-3xl">
@@ -343,8 +343,8 @@ function About() {
                     onClick={() => select(tab.id)}
                     className={`shrink-0 whitespace-nowrap border-b-[3px] py-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-t-md ${
                       selected
-                        ? "border-blush font-extrabold text-blush"
-                        : "border-transparent font-medium text-blush/60 hover:text-blush"
+                        ? "border-plum font-extrabold text-plum"
+                        : "border-transparent font-medium text-plum/60 hover:text-plum"
                     }`}
                   >
                     {tab.label}
@@ -355,16 +355,16 @@ function About() {
             {canScrollRight && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-plum to-transparent pr-2 sm:hidden"
+                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-blush-soft to-transparent pr-2 sm:hidden"
               >
-                <ChevronRight className="size-4 text-blush/70" />
+                <ChevronRight className="size-4 text-plum/70" />
               </div>
             )}
           </div>
         </div>
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
-          <h1 className="text-display text-4xl text-plum sm:text-5xl">About Plaeyard</h1>
+          <h1 className="text-display text-4xl text-blush sm:text-5xl">About Plaeyard</h1>
           <div
             key={active}
             role="tabpanel"
@@ -376,7 +376,7 @@ function About() {
             <Panel />
           </div>
           <div className="mt-12">
-            <PillButton asChild variant="primary" size="lg">
+            <PillButton asChild variant="blush" size="lg">
               <Link to="/shop">shop the collection</Link>
             </PillButton>
           </div>

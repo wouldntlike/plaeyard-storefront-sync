@@ -15,3 +15,4 @@
 - [x] About bubble titles: burgundy pill with pink text (all tabs, shared style).
 - [x] About tab strip: burgundy background with pink tab labels.
 - [x] About page background: reverted to the original blush pink.
+- [x] About look preview: burgundy page background, pink bubbles with burgundy text, pink tab strip (pending user reaction).
