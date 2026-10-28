@@ -19,4 +19,4 @@
 - [x] About page background: reverted to the original blush pink.
 - [x] About look preview: burgundy page background, pink bubbles with burgundy text, pink tab strip (pending user reaction).
 - [x] About page: removed the "shop the collection" button.
-- [x] Order support page: white background, pink contact box with burgundy button, bubble headers in burgundy.
+- [ ] Order support page: burgundy background, pink subheading, bubbles unchanged; title color pending user's answer (burgundy title would vanish on burgundy).
