@@ -13,3 +13,4 @@
 - [x] About: every bubble on all four tabs uses the first bubble's style — small pink title pill, smaller italic subtitle, same body text.
 - [x] About page background: now the same pale pink as the bubble title pills.
 - [x] About bubble titles: burgundy pill with pink text (all tabs, shared style).
+- [ ] About tab strip: burgundy background with pink tab labels.

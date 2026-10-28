@@ -316,7 +316,7 @@ function About() {
     <SiteLayout>
       <div ref={topRef} className="bg-blush-soft">
         <div
-          className="sticky z-40 border-b border-plum/10 bg-cream/95 backdrop-blur-xl"
+          className="sticky z-40 border-b border-blush/20 bg-plum/95 backdrop-blur-xl"
           style={{ top: headerH }}
         >
           <div className="relative mx-auto max-w-3xl">
@@ -343,8 +343,8 @@ function About() {
                     onClick={() => select(tab.id)}
                     className={`shrink-0 whitespace-nowrap border-b-[3px] py-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-t-md ${
                       selected
-                        ? "border-plum font-extrabold text-plum"
-                        : "border-transparent font-medium text-plum/60 hover:text-plum"
+                        ? "border-blush font-extrabold text-blush"
+                        : "border-transparent font-medium text-blush/60 hover:text-blush"
                     }`}
                   >
                     {tab.label}
@@ -355,9 +355,9 @@ function About() {
             {canScrollRight && (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-cream to-transparent pr-2 sm:hidden"
+                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-plum to-transparent pr-2 sm:hidden"
               >
-                <ChevronRight className="size-4 text-plum/70" />
+                <ChevronRight className="size-4 text-blush/70" />
               </div>
             )}
           </div>
