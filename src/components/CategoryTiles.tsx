@@ -15,21 +15,21 @@ const TILES: Tile[] = [
     copy: "your foundation to Plae",
     to: "/product/$handle" as const,
     params: { handle: "foundation-mat" },
-    tone: "plum",
+    tone: "blush",
   },
   {
     title: "water bottles",
     copy: "made for your next Plae.",
     to: "/collection/$handle" as const,
     params: { handle: "water-bottles" },
-    tone: "blush",
+    tone: "plum",
   },
   {
     title: "clothing",
     copy: "get dressed to Plae. ",
     to: "/collection/$handle" as const,
     params: { handle: "clothing" },
-    tone: "plum",
+    tone: "blush",
   },
 ];
 
