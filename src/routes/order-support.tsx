@@ -26,7 +26,7 @@ export const Route = createFileRoute("/order-support")({
 
 function Section({ children }: { children: ReactNode }) {
   return (
-    <section className="rounded-[18px] border-2 border-plum bg-card p-6 shadow-card sm:p-10">
+    <section className="rounded-[18px] bg-card p-6 text-plum/80 shadow-card sm:p-10">
       {children}
     </section>
   );
@@ -123,7 +123,14 @@ function OrderSupport() {
               <p className="mt-6">
                 We're here.&nbsp;
                 <br />
-                Email us any time and we'll get back to you within 1 to 2 business days.
+                Email us any time at{" "}
+                <a
+                  href="mailto:support@plaeyard.com"
+                  className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
+                >
+                  support@plaeyard.com
+                </a>
+                {" "}and we'll get back to you within 1 to 2 business days.
                 <br />
               </p>
             </Section>
