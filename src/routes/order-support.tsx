@@ -24,15 +24,9 @@ export const Route = createFileRoute("/order-support")({
   component: OrderSupport,
 });
 
-type Tone = "pink" | "burgundy";
-
-function Section({ tone = "pink", children }: { tone?: Tone; children: ReactNode }) {
+function Section({ children }: { children: ReactNode }) {
   return (
-    <section
-      className={`rounded-[18px] p-6 shadow-card sm:p-10 ${
-        tone === "pink" ? "bg-blush-soft text-plum" : "bg-plum text-cream"
-      }`}
-    >
+    <section className="rounded-[18px] border-2 border-plum bg-card p-6 shadow-card sm:p-10">
       {children}
     </section>
   );
@@ -40,7 +34,7 @@ function Section({ tone = "pink", children }: { tone?: Tone; children: ReactNode
 
 function Lead({ children }: { children: ReactNode }) {
   return (
-    <p className="text-display text-xl font-bold sm:text-2xl">{children}</p>
+    <p className="text-display text-xl font-bold text-blush sm:text-2xl">{children}</p>
   );
 }
 
@@ -106,9 +100,9 @@ const faqs: { q: string; a: ReactNode }[] = [
 function OrderSupport() {
   return (
     <SiteLayout>
-      <div className="bg-background">
+      <div className="bg-card">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
-          <h1 className="text-display text-4xl text-plum sm:text-5xl">order support</h1>
+          <h1 className="text-display text-4xl text-blush sm:text-5xl">order support</h1>
           <p className="mt-4 text-base text-plum/70 sm:text-lg">
             quick answers about your order, or a real person if you need one.
           </p>
@@ -116,14 +110,14 @@ function OrderSupport() {
 
 
           <div className="mt-10 space-y-6 text-base leading-relaxed text-plum/80 sm:text-lg">
-            {faqs.map(({ q, a }, i) => (
-              <Section key={q} tone={i % 2 === 0 ? "pink" : "burgundy"}>
+            {faqs.map(({ q, a }) => (
+              <Section key={q}>
                 <Lead>{q}</Lead>
                 <p className="mt-6">{a}</p>
               </Section>
             ))}
 
-            <Section tone="burgundy">
+            <Section>
               <Lead>still need a hand?</Lead>
 
               <p className="mt-6">
@@ -135,8 +129,8 @@ function OrderSupport() {
             </Section>
           </div>
 
-          <div className="mt-10 rounded-[18px] bg-blush-soft p-6 text-center text-plum shadow-card sm:p-10">
-            <p className="text-display text-xl font-bold sm:text-2xl">contact us</p>
+          <div className="mt-10 rounded-[18px] border-2 border-plum bg-card p-6 text-center shadow-card sm:p-10">
+            <p className="text-display text-xl font-bold text-blush sm:text-2xl">contact us</p>
             <p className="mt-3 text-sm text-plum/70 sm:text-base">
               include your order number so we can help you faster.
             </p>
