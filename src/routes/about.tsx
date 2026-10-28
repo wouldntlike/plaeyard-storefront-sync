@@ -49,7 +49,7 @@ function Bubble({
 }) {
   if (dark) {
     return (
-      <section className="rounded-[28px] bg-blush p-6 text-plum shadow-card sm:p-10">
+      <section className="rounded-[28px] border-2 border-blush bg-plum p-6 text-blush shadow-card sm:p-10">
         {children}
       </section>
     );
@@ -235,14 +235,14 @@ function MeetTheFounder() {
         </p>
       </Bubble>
       <Bubble dark>
-        <p className="text-display text-xl font-bold text-plum sm:text-2xl">
+        <p className="text-display text-xl font-bold text-blush sm:text-2xl">
           the world is your plaeyard.
           <br />
           come as you are.
           <br />
           your foundation to plae.
         </p>
-        <p className="text-plum/70">— alyssa, founder of plaeyard</p>
+        <p className="text-blush">— alyssa, founder of plaeyard</p>
       </Bubble>
     </>
   );
