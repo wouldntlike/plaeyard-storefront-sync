@@ -42,7 +42,7 @@ function Lead({ children }: { children: ReactNode }) {
 function ShippingReturns() {
   return (
     <SiteLayout>
-      <div className="bg-[#f491a6]">
+      <div className="bg-blush">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
           <h1 className="text-display text-4xl text-plum sm:text-5xl">shipping &amp; returns</h1>
           <p className="mt-4 text-base text-plum/70 sm:text-lg">
