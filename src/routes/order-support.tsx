@@ -131,7 +131,7 @@ function OrderSupport() {
 
           <div className="mt-10 rounded-[18px] bg-plum p-6 text-center shadow-card sm:p-10">
             <p className="text-display text-xl font-bold text-blush sm:text-2xl">contact us</p>
-            <p className="mt-3 text-sm text-blush/80 sm:text-base">
+            <p className="mt-3 text-sm text-blush sm:text-base">
               include your order number so we can help you faster.
             </p>
             <a
