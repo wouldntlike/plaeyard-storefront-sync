@@ -153,10 +153,10 @@ function WhyWePlae() {
         <p>
           every month, every season, and every version of you may bring a different kind of
           movement, but you can always come back to your foundation.
-          a place to begin again.
-          a place to grow.
-
-          a place to plae.
+          <br />
+          <br />a place to begin again.
+          <br />a place to grow.
+          <br />a place to plae.
         </p>
       </Bubble>
     </>
