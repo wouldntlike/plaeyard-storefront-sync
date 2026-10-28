@@ -65,7 +65,9 @@ function PlaeMe() {
   return (
     <SiteLayout>
       <section className="mx-auto flex max-w-xl flex-col items-center px-4 py-16 text-center sm:py-24">
-        <h1 className="text-display text-3xl font-bold text-plum sm:text-4xl">plae me?</h1>
+        <h1 className="inline-block rounded-full bg-plum px-8 py-4 text-display text-3xl font-bold text-blush shadow-card sm:px-12 sm:text-4xl">
+          plae me?
+        </h1>
         <p className="mt-3 text-plum/70">scratch to reveal your surprise.</p>
 
         <div className="relative mt-10 aspect-[3/2] w-full overflow-hidden rounded-[18px] bg-plum shadow-card">
