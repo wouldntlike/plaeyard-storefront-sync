@@ -11,4 +11,4 @@
 - [x] community events page: close the gap between the three sections (halve it, then closer again).
 - [x] About "our world" first bubble: pink title pill half size (then a tad bigger), italic subtitle a little smaller, bubble itself back to full size.
 - [x] About: every bubble on all four tabs uses the first bubble's style — small pink title pill, smaller italic subtitle, same body text.
-- [ ] About page background: change from cream to the same pale pink as the bubble title pills.
+- [x] About page background: now the same pale pink as the bubble title pills.
