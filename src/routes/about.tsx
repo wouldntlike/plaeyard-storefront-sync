@@ -108,11 +108,13 @@ function OurWorld() {
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
           <br />
-          We're creating a place to explore movement, find something you love and meet your people along the way. As plaeyard grows the things we create, and they experiences we share we carry the same attention, giving you a foundation to begin in room to keep becoming.
+          We're creating a place to explore movement, find something you want to keep coming back to. Where you can feel welcome while you're still figuring things out, your way of moving may change with your life, it all starts in the now. a place where you can be proud of who you are while giving yourself a chance to keep becoming.&nbsp;
           <br />
           <br />
           <br />
-          trying new format // fix 
+          Where your story and your way of moving become part of ours
+          <br />
+          Bring your own way to plae.&nbsp;
           <br />
           <br />
         </p>
