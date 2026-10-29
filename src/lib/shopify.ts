@@ -150,6 +150,7 @@ export async function fetchProduct(handle: string): Promise<ShopifyProduct | nul
 // Curated collection pages: the Shopify store has no collections set up yet,
 // so each category tile shows exactly these products, in this order.
 const COLLECTION_FALLBACKS: Record<string, string[]> = {
+  mats: ["foundation-mat"],
   "water-bottles": ["plae-bottle-1", "plae-bottle-plae-berry", "plae-bottle-cream"],
 };
 
