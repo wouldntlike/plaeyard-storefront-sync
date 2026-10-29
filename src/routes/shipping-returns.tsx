@@ -60,7 +60,9 @@ function ShippingReturns() {
               <p className="mt-6">
                 That said, we stand behind everything we make.&nbsp;
                 <br />
-                If something arrives damaged or defective, that's on us. See "damaged or defective items" below and we'll make it right.
+                If something arrives damaged or defective, that's on us.&nbsp;
+                <br />
+                See "damaged or defective items" below and we'll make it right.
                 <br />
               </p>
             </Section>
