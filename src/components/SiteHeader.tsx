@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
+import { fetchProducts } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
 
 const MENU_LINKS = [
