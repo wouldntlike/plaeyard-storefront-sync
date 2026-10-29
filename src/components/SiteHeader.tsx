@@ -183,7 +183,7 @@ function ComingToPlaeRow({
   const node = product.node;
   return (
     <button
-      onClick={() => onGo(`/product/${node.handle}`)}
+      onClick={() => onGo("/collection/coming-soon")}
       className="group flex w-full items-center gap-4 rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
       <div className="min-w-0 flex-1">
