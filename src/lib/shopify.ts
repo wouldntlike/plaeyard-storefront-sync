@@ -152,6 +152,7 @@ export async function fetchProduct(handle: string): Promise<ShopifyProduct | nul
 const COLLECTION_FALLBACKS: Record<string, string[]> = {
   mats: ["foundation-mat"],
   "water-bottles": ["plae-bottle-1", "plae-bottle-plae-berry", "plae-bottle-cream"],
+  clothing: ["plae-short", "plae-sweatshirt"],
 };
 
 export async function fetchCollection(handle: string): Promise<{
