@@ -147,11 +147,26 @@ export async function fetchProduct(handle: string): Promise<ShopifyProduct | nul
   return product ? { node: product } : null;
 }
 
+// Curated collection pages: the Shopify store has no collections set up yet,
+// so each category tile shows exactly these products, in this order.
+const COLLECTION_FALLBACKS: Record<string, string[]> = {
+  "water-bottles": ["plae-bottle-1", "plae-bottle-plae-berry", "plae-bottle-cream"],
+};
+
 export async function fetchCollection(handle: string): Promise<{
   title: string;
   description: string;
   products: ShopifyProduct[];
 } | null> {
+  const fallback = COLLECTION_FALLBACKS[handle];
+  if (fallback) {
+    const all = await fetchProducts(50);
+    const picked = fallback
+      .map((h) => all.find((p) => p.node.handle === h))
+      .filter((p): p is ShopifyProduct => Boolean(p));
+    return { title: handle.replace(/-/g, " "), description: "", products: picked };
+  }
+
   const data = await storefrontApiRequest(COLLECTION_QUERY, { handle, first: 50 });
   const collection = data?.data?.collection;
   if (!collection) return null;
