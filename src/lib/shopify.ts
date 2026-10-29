@@ -114,9 +114,31 @@ export async function storefrontApiRequest(query: string, variables: Record<stri
   return data;
 }
 
+// Display order set by the user: foundation mat, three bottles, band, tote,
+// shorts, then coming-soon items. Anything not listed keeps its store order.
+const PRODUCT_ORDER = [
+  "foundation-mat",
+  "plae-bottle-1",
+  "plae-bottle-plae-berry",
+  "plae-bottle-cream",
+  "resistance-band",
+  "plae-tote",
+  "plae-short",
+  "plae-sweatshirt",
+  "plae-mat-towel",
+];
+
+function applyProductOrder<T extends { node: { handle: string } }>(products: T[]): T[] {
+  return [...products].sort(
+    (a, b) =>
+      (PRODUCT_ORDER.indexOf(a.node.handle) + 1 || Infinity) -
+      (PRODUCT_ORDER.indexOf(b.node.handle) + 1 || Infinity),
+  );
+}
+
 export async function fetchProducts(first = 50, query?: string): Promise<ShopifyProduct[]> {
   const data = await storefrontApiRequest(STOREFRONT_QUERY, { first, query: query ?? null });
-  return data?.data?.products?.edges ?? [];
+  return applyProductOrder(data?.data?.products?.edges ?? []);
 }
 
 export async function fetchProduct(handle: string): Promise<ShopifyProduct | null> {
@@ -136,7 +158,7 @@ export async function fetchCollection(handle: string): Promise<{
   return {
     title: collection.title,
     description: collection.description,
-    products: collection.products?.edges ?? [],
+    products: applyProductOrder(collection.products?.edges ?? []),
   };
 }
 
