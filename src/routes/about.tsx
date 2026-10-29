@@ -358,14 +358,14 @@ function About() {
                 );
               })}
             </div>
-            {canScrollRight && (
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-blush-soft to-transparent pr-2 sm:hidden"
-              >
-                <ChevronRight className="size-4 text-plum/70" />
-              </div>
-            )}
+            <div
+              aria-hidden
+              className={`pointer-events-none absolute inset-y-0 right-0 w-14 items-center justify-end bg-gradient-to-l from-blush-soft to-transparent pr-2 sm:hidden ${
+                canScrollRight ? "flex" : "hidden"
+              }`}
+            >
+              <ChevronRight className="size-4 text-plum/70" />
+            </div>
           </div>
         </div>
 
