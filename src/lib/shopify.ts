@@ -184,8 +184,8 @@ export async function fetchCollection(handle: string): Promise<{
   return {
     title: collection.title,
     description: collection.description,
-    products: applyProductOrder(collection.products?.edges ?? []).filter(
-      (p) => p.node.availableForSale,
+    products: applyProductOrder(
+      (collection.products?.edges ?? []).filter((p) => p.node.availableForSale),
     ),
   };
 }
