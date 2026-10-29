@@ -112,7 +112,7 @@ function OurWorld() {
           <br />
           <br />
           <br />
-          Your way of moving will change with the seasons of your life. Give yourself room to enjoy it explore and find what feels right for you. This is your playground to learn about yourself and grow through every season. You're in as you find your way you get to discover more than just movement you find confidence, new possibilities, and people who support you and cheer you on.
+          Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
           <br />
           <br />
           The foundation to keep becoming with people to share it with.&nbsp;
