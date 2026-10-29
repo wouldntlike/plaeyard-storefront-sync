@@ -8,7 +8,7 @@ export function CollectionRow() {
     queryFn: () => fetchProducts(50),
   });
 
-  const products = data ?? [];
+  const products = (data ?? []).filter((product) => product.node.availableForSale);
 
   return (
     <section className="py-16 sm:py-20">
