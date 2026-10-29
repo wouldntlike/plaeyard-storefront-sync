@@ -133,6 +133,19 @@ function ShippingReturns() {
             </Section>
           </div>
 
+          <div className="mt-10 rounded-[18px] bg-blush-soft p-6 text-center shadow-card sm:p-10">
+            <p className="text-display text-xl font-bold text-plum sm:text-2xl">contact us</p>
+            <p className="mt-3 text-sm text-plum/70 sm:text-base">
+              include your order number so we can help you faster.
+            </p>
+            <a
+              href="mailto:support@plaeyard.com"
+              className="mt-5 inline-block rounded-full bg-plum px-6 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-plum-deep sm:text-base"
+            >
+              support@plaeyard.com
+            </a>
+          </div>
+
         </div>
       </div>
     </SiteLayout>
