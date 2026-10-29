@@ -160,6 +160,15 @@ export async function fetchCollection(handle: string): Promise<{
   description: string;
   products: ShopifyProduct[];
 } | null> {
+  if (handle === "coming-soon") {
+    const all = await fetchProducts(50);
+    return {
+      title: "coming soon",
+      description: "",
+      products: all.filter((p) => !p.node.availableForSale),
+    };
+  }
+
   const fallback = COLLECTION_FALLBACKS[handle];
   if (fallback) {
     const all = await fetchProducts(50);

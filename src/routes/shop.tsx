@@ -28,7 +28,8 @@ function Shop() {
     queryFn: () => fetchProducts(50),
   });
 
-  const products = data ?? [];
+  // coming-soon items live on their own page, so shop all shows only what's buyable
+  const products = (data ?? []).filter((product) => product.node.availableForSale);
 
   return (
     <SiteLayout>

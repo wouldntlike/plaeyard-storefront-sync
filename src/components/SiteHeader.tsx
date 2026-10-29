@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
+import { fetchProducts } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
 
 const MENU_LINKS = [
@@ -119,11 +119,7 @@ export function SiteHeader() {
               <ShopAllRow onGo={closeAndGo} />
               {products.map((product) =>
                 product.node.handle === COMING_TO_PLAE_HANDLE ? (
-                  <ComingToPlaeRow
-                    key={product.node.id}
-                    product={product}
-                    onGo={closeAndGo}
-                  />
+                  <ComingToPlaeRow key={product.node.id} onGo={closeAndGo} />
                 ) : (
                   <CommunityRow key={product.node.id} onGo={closeAndGo} />
                 ),
@@ -173,17 +169,10 @@ export function SiteHeader() {
   );
 }
 
-function ComingToPlaeRow({
-  product,
-  onGo,
-}: {
-  product: ShopifyProduct;
-  onGo: (to: string) => void;
-}) {
-  const node = product.node;
+function ComingToPlaeRow({ onGo }: { onGo: (to: string) => void }) {
   return (
     <button
-      onClick={() => onGo(`/product/${node.handle}`)}
+      onClick={() => onGo("/collection/coming-soon")}
       className="group flex w-full items-center gap-4 rounded-2xl bg-blush-soft px-4 py-4 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
     >
       <div className="min-w-0 flex-1">
