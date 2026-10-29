@@ -21,3 +21,4 @@
 - [x] About page: removed the "shop the collection" button.
 - [x] Order support page: burgundy background, white title, pink subheading, bubbles unchanged.
 - [x] Menu: show only shop all, coming to plae, and community events — no product bubbles.
+- [ ] Product order everywhere: foundation mat, three water bottles, resistance band, tote, shorts, then coming-soon items.
