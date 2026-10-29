@@ -33,7 +33,9 @@ export function SiteHeader() {
     queryKey: ["products", "all"],
     queryFn: () => fetchProducts(10),
   });
-  const products = (data ?? []).slice(0, 4);
+  const products = (data ?? [])
+    .filter((product) => !HIDDEN_MENU_HANDLES.has(product.node.handle))
+    .slice(0, 4);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -118,7 +120,6 @@ export function SiteHeader() {
             <div className="flex flex-col gap-3">
               <ShopAllRow onGo={closeAndGo} />
               {products
-                .filter((product) => product.node.handle !== "foundation-mat")
                 .map((product) =>
                   product.node.handle === COMING_TO_PLAE_HANDLE ? (
                     <ComingToPlaeRow
