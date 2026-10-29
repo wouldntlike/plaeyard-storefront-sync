@@ -174,7 +174,7 @@ export async function fetchCollection(handle: string): Promise<{
     const all = await fetchProducts(50);
     const picked = fallback
       .map((h) => all.find((p) => p.node.handle === h))
-      .filter((p): p is ShopifyProduct => Boolean(p) && p.node.availableForSale);
+      .filter((p): p is ShopifyProduct => !!p && p.node.availableForSale);
     return { title: handle.replace(/-/g, " "), description: "", products: picked };
   }
 
@@ -185,7 +185,9 @@ export async function fetchCollection(handle: string): Promise<{
     title: collection.title,
     description: collection.description,
     products: applyProductOrder(
-      (collection.products?.edges ?? []).filter((p) => p.node.availableForSale),
+      ((collection.products?.edges ?? []) as ShopifyProduct[]).filter(
+        (p) => p.node.availableForSale,
+      ),
     ),
   };
 }
