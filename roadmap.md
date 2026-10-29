@@ -23,4 +23,5 @@
 - [x] Menu: show only shop all, coming to plae, and community events — no product bubbles.
 - [x] Product order everywhere: foundation mat, three water bottles, resistance band, tote, shorts, then coming-soon items.
 - [x] Water bottles tile: link to a page with only the three water bottles (pink, plae berry, cream).
+- [x] Mats tile: opens a mats page showing the foundation mat, instead of going straight to the product.
 - [ ] Plae Berry and Plae Cream bottles show $0 in the store — their Shopify price is 0. Ask the user for the real prices; needs the Shopify connection refreshed before updating.

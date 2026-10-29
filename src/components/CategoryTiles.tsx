@@ -13,8 +13,8 @@ const TILES: Tile[] = [
   {
     title: "mats",
     copy: "your foundation to Plae",
-    to: "/product/$handle" as const,
-    params: { handle: "foundation-mat" },
+    to: "/collection/$handle" as const,
+    params: { handle: "mats" },
     tone: "blush",
   },
   {
