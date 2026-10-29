@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProducts, formatPrice, type ShopifyProduct } from "@/lib/shopify";
+import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
 
 const MENU_LINKS = [
@@ -15,6 +15,9 @@ const MENU_LINKS = [
 
 const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
 const COMMUNITY_HANDLE = "plae-short";
+
+// the only rows shown in the menu, under shop all: coming to plae, community events
+const MENU_HANDLES = [COMING_TO_PLAE_HANDLE, COMMUNITY_HANDLE];
 
 
 export function SiteHeader() {
@@ -30,7 +33,7 @@ export function SiteHeader() {
     queryKey: ["products", "all"],
     queryFn: () => fetchProducts(10),
   });
-  const products = (data ?? []).slice(0, 4);
+  const products = (data ?? []).filter((product) => MENU_HANDLES.includes(product.node.handle));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -114,21 +117,17 @@ export function SiteHeader() {
             {/* products */}
             <div className="flex flex-col gap-3">
               <ShopAllRow onGo={closeAndGo} />
-              {products
-                .filter((product) => product.node.handle !== "foundation-mat")
-                .map((product) =>
-                  product.node.handle === COMING_TO_PLAE_HANDLE ? (
-                    <ComingToPlaeRow
-                      key={product.node.id}
-                      product={product}
-                      onGo={closeAndGo}
-                    />
-                  ) : product.node.handle === COMMUNITY_HANDLE ? (
-                    <CommunityRow key={product.node.id} onGo={closeAndGo} />
-                  ) : (
-                    <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
-                  ),
-                )}
+              {products.map((product) =>
+                product.node.handle === COMING_TO_PLAE_HANDLE ? (
+                  <ComingToPlaeRow
+                    key={product.node.id}
+                    product={product}
+                    onGo={closeAndGo}
+                  />
+                ) : (
+                  <CommunityRow key={product.node.id} onGo={closeAndGo} />
+                ),
+              )}
 
               {products.length === 0 && (
                 <div className="flex flex-col gap-3">
@@ -171,46 +170,6 @@ export function SiteHeader() {
         </div>
       </header>
     </div>
-  );
-}
-
-function MenuProductRow({
-  product,
-  onGo,
-}: {
-  product: ShopifyProduct;
-  onGo: (to: string) => void;
-}) {
-  const node = product.node;
-  const image = node.images.edges[0]?.node.url;
-  const soldOut = !node.availableForSale;
-  const price = formatPrice(
-    node.priceRange.minVariantPrice.amount,
-    node.priceRange.minVariantPrice.currencyCode,
-  );
-
-  return (
-    <button
-      onClick={() => onGo(`/product/${node.handle}`)}
-      className="group flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
-    >
-      <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream">
-        {image ? (
-          <img src={image} alt={node.title} className="size-full object-cover" loading="lazy" />
-        ) : null}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="label-caps text-[11px] text-plum group-hover:text-cream">{node.title.toLowerCase()}</p>
-        <p className="mt-0.5 truncate text-xs text-plum/60 group-hover:text-cream/70">
-          {soldOut ? "coming soon" : price}
-        </p>
-      </div>
-      {soldOut && (
-        <span className="label-caps shrink-0 rounded-full bg-blush px-3 py-1 text-[9px] text-plum">
-          coming soon
-        </span>
-      )}
-    </button>
   );
 }
 

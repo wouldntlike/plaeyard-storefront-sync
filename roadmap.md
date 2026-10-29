@@ -20,3 +20,4 @@
 - [x] About look preview: burgundy page background, pink bubbles with burgundy text, pink tab strip (pending user reaction).
 - [x] About page: removed the "shop the collection" button.
 - [x] Order support page: burgundy background, white title, pink subheading, bubbles unchanged.
+- [x] Menu: show only shop all, coming to plae, and community events — no product bubbles.
