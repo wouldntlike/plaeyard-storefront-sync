@@ -106,12 +106,15 @@ function OurWorld() {
         supportNowrap
       >
         <p>
-          Plaeyard is a community built around discovering what <em>plae</em> means to you.  Giving
-          yourself permission to try, fall, grow, change, and keep going.
+          Plaeyard is a community built around discovering what <em>plae</em> means to you.
           <br />
-          We're creating a place to feel welcomed while you're still becoming. Somewhere to explore
-          movement, connect with others and share what you learn along the way. 
-
+          We're creating a place to explore movement, find something you love and meet your people along the way. As plaeyard grows the things we create, and they experiences we share we carry the same attention, giving you a foundation to begin in room to keep becoming.
+          <br />
+          <br />
+          <br />
+          trying new format // fix 
+          <br />
+          <br />
         </p>
       </Bubble>
       <PhotoPlaceholder label="plaeyard lifestyle image" />
