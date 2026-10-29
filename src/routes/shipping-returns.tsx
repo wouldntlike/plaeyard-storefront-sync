@@ -120,19 +120,19 @@ function ShippingReturns() {
               </p>
             </Section>
 
-            <Section>
-              <Lead>questions?</Lead>
+            <section className="rounded-[18px] border-2 border-blush bg-plum p-6 text-blush shadow-card sm:p-10">
+              <p className="text-display text-xl font-bold text-blush sm:text-2xl">questions?</p>
               <p className="mt-6">
                  We're here. Reach us any time at{" "}
                 <a
                   href="mailto:support@plaeyard.com"
-                  className="font-medium text-plum underline decoration-blush decoration-2 underline-offset-2"
+                  className="font-medium text-blush underline decoration-blush decoration-2 underline-offset-2"
                 >
                   support@plaeyard.com
                 </a>
                 .
               </p>
-            </Section>
+            </section>
           </div>
 
           <div className="mt-10 rounded-[18px] bg-blush-soft p-6 text-center shadow-card sm:p-10">
