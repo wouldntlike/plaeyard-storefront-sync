@@ -153,14 +153,13 @@ function WhyWePlae() {
           before you belong here.
         </p>
       </Bubble>
-      <Bubble title="your foundation to plae" support="a place to come back to.">
+      <Bubble title="your foundation to plae" support="a foundation to come back to.">
         <p>
-          every month, every season, and every version of you may bring a different kind of
-          movement, but you can always come back to your foundation.
+          Movement has looked different for me in different seasons. Sometimes I've wanted to feel
+          stronger. Sometimes I've needed to slow down reconnect with my body or let myself be a
+          beginner again.
           <br />
-          <br />a place to begin again.
-          <br />a place to grow.
-          <br />a place to plae.
+          <br />
         </p>
       </Bubble>
       <PhotoPlaceholder label="movement / foundation mat image" />
