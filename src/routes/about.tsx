@@ -127,9 +127,21 @@ function OurWorld() {
         support="we're all learning how to plae."
       >
         <p>
-          Your version of movement may look completely different from mine. Maybe it's pilates.
-          Maybe it's lifting, running, stretching, dancing, walking, or simply choosing to show up
-          for your body today.
+          Plae means giving yourself room to explore.&nbsp;Your version of movement may look
+          completely different from others.&nbsp;
+          <br />
+          <br />
+          <br />
+          Plae means giving yourself room to try things and make them your own. In movement and in
+          life, you learn what works for you by plaeying with it. Continuing to explore, adjusting
+          and trying again. As you grow into the person you want to be, what works for you may
+          change, too.&nbsp;&nbsp;
+          <br />
+          Give yourself permission to keep discovering it.&nbsp;
+          <br />
+          <br />
+          <br />
+          The world is your plaeyard, plae with it, find your way.
         </p>
       </Bubble>
       <Bubble title="what we create" support="you can always come back to your foundation.">
