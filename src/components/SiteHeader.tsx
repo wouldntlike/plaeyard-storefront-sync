@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProducts, formatPrice, type ShopifyProduct } from "@/lib/shopify";
+import { fetchProducts, type ShopifyProduct } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
 
 const MENU_LINKS = [
@@ -16,8 +16,8 @@ const MENU_LINKS = [
 const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
 const COMMUNITY_HANDLE = "plae-short";
 
-// products kept out of the hamburger menu list
-const HIDDEN_MENU_HANDLES = new Set(["foundation-mat", "resistance-band"]);
+// the only rows shown in the menu, under shop all: coming to plae, community events
+const MENU_HANDLES = [COMING_TO_PLAE_HANDLE, COMMUNITY_HANDLE];
 
 
 export function SiteHeader() {
@@ -33,9 +33,7 @@ export function SiteHeader() {
     queryKey: ["products", "all"],
     queryFn: () => fetchProducts(10),
   });
-  const products = (data ?? [])
-    .filter((product) => !HIDDEN_MENU_HANDLES.has(product.node.handle))
-    .slice(0, 4);
+  const products = (data ?? []).filter((product) => MENU_HANDLES.includes(product.node.handle));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -119,20 +117,17 @@ export function SiteHeader() {
             {/* products */}
             <div className="flex flex-col gap-3">
               <ShopAllRow onGo={closeAndGo} />
-              {products
-                .map((product) =>
-                  product.node.handle === COMING_TO_PLAE_HANDLE ? (
-                    <ComingToPlaeRow
-                      key={product.node.id}
-                      product={product}
-                      onGo={closeAndGo}
-                    />
-                  ) : product.node.handle === COMMUNITY_HANDLE ? (
-                    <CommunityRow key={product.node.id} onGo={closeAndGo} />
-                  ) : (
-                    <MenuProductRow key={product.node.id} product={product} onGo={closeAndGo} />
-                  ),
-                )}
+              {products.map((product) =>
+                product.node.handle === COMING_TO_PLAE_HANDLE ? (
+                  <ComingToPlaeRow
+                    key={product.node.id}
+                    product={product}
+                    onGo={closeAndGo}
+                  />
+                ) : (
+                  <CommunityRow key={product.node.id} onGo={closeAndGo} />
+                ),
+              )}
 
               {products.length === 0 && (
                 <div className="flex flex-col gap-3">
