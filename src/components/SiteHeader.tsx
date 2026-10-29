@@ -173,46 +173,6 @@ export function SiteHeader() {
   );
 }
 
-function MenuProductRow({
-  product,
-  onGo,
-}: {
-  product: ShopifyProduct;
-  onGo: (to: string) => void;
-}) {
-  const node = product.node;
-  const image = node.images.edges[0]?.node.url;
-  const soldOut = !node.availableForSale;
-  const price = formatPrice(
-    node.priceRange.minVariantPrice.amount,
-    node.priceRange.minVariantPrice.currencyCode,
-  );
-
-  return (
-    <button
-      onClick={() => onGo(`/product/${node.handle}`)}
-      className="group flex w-full items-center gap-4 rounded-2xl bg-white/80 p-3 text-left shadow-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-plum hover:shadow-md"
-    >
-      <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-cream">
-        {image ? (
-          <img src={image} alt={node.title} className="size-full object-cover" loading="lazy" />
-        ) : null}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="label-caps text-[11px] text-plum group-hover:text-cream">{node.title.toLowerCase()}</p>
-        <p className="mt-0.5 truncate text-xs text-plum/60 group-hover:text-cream/70">
-          {soldOut ? "coming soon" : price}
-        </p>
-      </div>
-      {soldOut && (
-        <span className="label-caps shrink-0 rounded-full bg-blush px-3 py-1 text-[9px] text-plum">
-          coming soon
-        </span>
-      )}
-    </button>
-  );
-}
-
 function ComingToPlaeRow({
   product,
   onGo,
