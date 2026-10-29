@@ -180,7 +180,6 @@ function ComingToPlaeRow({
   product: ShopifyProduct;
   onGo: (to: string) => void;
 }) {
-  const node = product.node;
   return (
     <button
       onClick={() => onGo("/collection/coming-soon")}
