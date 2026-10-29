@@ -16,6 +16,9 @@ const MENU_LINKS = [
 const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
 const COMMUNITY_HANDLE = "plae-short";
 
+// products kept out of the hamburger menu list
+const HIDDEN_MENU_HANDLES = new Set(["foundation-mat", "resistance-band"]);
+
 
 export function SiteHeader() {
   const items = useCartStore((s) => s.items);
