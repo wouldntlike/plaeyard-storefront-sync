@@ -119,11 +119,7 @@ export function SiteHeader() {
               <ShopAllRow onGo={closeAndGo} />
               {products.map((product) =>
                 product.node.handle === COMING_TO_PLAE_HANDLE ? (
-                  <ComingToPlaeRow
-                    key={product.node.id}
-                    product={product}
-                    onGo={closeAndGo}
-                  />
+                  <ComingToPlaeRow key={product.node.id} onGo={closeAndGo} />
                 ) : (
                   <CommunityRow key={product.node.id} onGo={closeAndGo} />
                 ),
@@ -173,13 +169,7 @@ export function SiteHeader() {
   );
 }
 
-function ComingToPlaeRow({
-  product,
-  onGo,
-}: {
-  product: ShopifyProduct;
-  onGo: (to: string) => void;
-}) {
+function ComingToPlaeRow({ onGo }: { onGo: (to: string) => void }) {
   return (
     <button
       onClick={() => onGo("/collection/coming-soon")}
