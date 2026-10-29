@@ -122,7 +122,6 @@ function OurWorld() {
           <br />
         </p>
       </Bubble>
-      <PhotoPlaceholder label="plaeyard lifestyle image" />
       <Bubble
         title="what plae means"
         support="we're all learning how to plae."
