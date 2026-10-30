@@ -190,14 +190,14 @@ function MeetTheFounder() {
       </Bubble>
       <Bubble
         title="my connection to movement"
-        support="Learning as I go.\u00a0"
+        support={"Learning as I go.\u00a0"}
       >
         <p className="whitespace-pre-wrap">
           {"Movement has looked different for me in different seasons. Sometimes I wanted to feel stronger. Sometimes I've needed to slow down reconnect with my body or let myself be a beginner again.\n\nLearning how to move and how to teach has meant trying, making mistakes and finding my own way. Through the pivots and uncomfortable seasons, my faith has helped me trust that God was using what I was learning for something bigger than me.\u00a0\n\nThat experience continues to shape what I'm building with plaeyard.\u00a0\n\n"}
         </p>
         <p>{"\n"}</p>
         <div className="whitespace-pre-wrap">
-          {"Learning how to move and how to teach has meant trying, making mistakes and finding my own way. Through the pivots and uncomfortable seasons, my faith has helped me trust that God was using what I was learning for something bigger than me.\u00a0\n\nAlong the way, I learned how to plae with it. To find different things, make adjustments and find something positive and what each experience was teaching me. I began finding joy in the process, even while I was still figuring things out.\n"}
+          {"Along the way, I learned how to plae with it. To find different things, make adjustments and find something positive and what each experience was teaching me. I began finding joy in the process, even while I was still figuring things out.\n"}
         </div>
       </Bubble>
       <Bubble title="why i started plaeyard" support="i want to see how you plae.">
