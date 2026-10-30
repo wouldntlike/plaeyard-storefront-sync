@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
-import founderPhoto from "@/assets/plaeyard-founder.jpg.asset.json";
+import founderPhoto from "@/assets/plaeyard-founder-mirror.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -205,7 +205,7 @@ function MeetTheFounder() {
         <img
           src={founderPhoto.url}
           alt="Alyssa, founder of plaeyard, crouching with the plaeyard foundation mat"
-          className="aspect-[4/5] w-full object-cover object-center"
+          className="block h-auto w-full object-cover"
           loading="lazy"
           decoding="async"
         />
