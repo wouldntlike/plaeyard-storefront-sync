@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { ChevronRight, ImageIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
@@ -81,20 +81,6 @@ function Bubble({
         {children}
       </div>
     </section>
-  );
-}
-
-function PhotoPlaceholder({ label }: { label: string }) {
-  return (
-    <div
-      role="img"
-      aria-label={`photo placeholder: ${label}`}
-      className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-plum/30 bg-cream/50 text-plum/60"
-    >
-      <ImageIcon className="size-7" aria-hidden />
-      <p className="label-caps text-[10px]">photo placeholder</p>
-      <p className="text-xs">{label}</p>
-    </div>
   );
 }
 
