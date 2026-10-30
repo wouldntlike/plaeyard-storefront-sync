@@ -156,10 +156,10 @@ function TheCommunity() {
       <Bubble title="come as you are" support="there's room for you at the plaeyard.">
         <p className="whitespace-pre-wrap">{"Everyone brings something different. A way of moving, an experience, a perspective or a little encouragement when someone needs it. \n\nAs we grow through our own journeys, we get to share the fruit of what we've learned. We're building a community where we learn from one another, celebrate each other's progress and grow alongside each other.\n\nYou have something to bring, too. \n"}</p>
       </Bubble>
-      <Bubble title="get involved" support="stay close to the plaeyard." outline>
+      <Bubble title="get involved" support="stay close to the plaeyard.">
         <p className="whitespace-pre-wrap">{"Join our email list for upcoming pop-ups, community events, and new things to plae with. \n\nWe'd love to see you at our next plae day. \n"}</p>
         <div className="pt-2">
-          <PillButton asChild variant="blush">
+          <PillButton asChild>
             <a href="#newsletter">join the list</a>
           </PillButton>
         </div>
