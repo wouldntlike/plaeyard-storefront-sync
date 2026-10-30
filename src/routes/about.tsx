@@ -66,7 +66,7 @@ function Bubble({
       {title && (
         <h2
           className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${
-            outline ? "border-2 border-blush bg-transparent text-blush" : "bg-plum text-blush"
+            outline ? "bg-blush text-plum" : "bg-plum text-blush"
           }`}
         >
           {title}
@@ -156,10 +156,10 @@ function TheCommunity() {
       <Bubble title="come as you are" support="there's room for you at the plaeyard.">
         <p className="whitespace-pre-wrap">{"Everyone brings something different. A way of moving, an experience, a perspective or a little encouragement when someone needs it. \n\nAs we grow through our own journeys, we get to share the fruit of what we've learned. We're building a community where we learn from one another, celebrate each other's progress and grow alongside each other.\n\nYou have something to bring, too. \n"}</p>
       </Bubble>
-      <Bubble title="get involved" support="stay close to the plaeyard.">
+      <Bubble title="get involved" support="stay close to the plaeyard." outline>
         <p className="whitespace-pre-wrap">{"Join our email list for upcoming pop-ups, community events, and new things to plae with. \n\nWe'd love to see you at our next plae day. \n"}</p>
         <div className="pt-2">
-          <PillButton asChild>
+          <PillButton asChild variant="blush">
             <a href="#newsletter">join the list</a>
           </PillButton>
         </div>
