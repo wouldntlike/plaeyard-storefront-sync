@@ -121,19 +121,12 @@ function WhyWePlae() {
     <>
       <Bubble
         title="we're all learning how to plae"
-        support="there is no perfect way to move."
+        support="You can begin exactly where you are. "
       >
-        <p>
-          There is no perfect way to move. No perfect timeline. No finish line you have to reach
-          before you belong here.
-        </p>
+        <p className="whitespace-pre-wrap">{"We believe movement is something you can enjoy while you're still learning.\nThere is no perfect way to move or perfect timeline to follow. You can begin where you are, ask questions, make mistakes and feel proud of showing up.\n\nThat's why we plae. \nTo make trying feel welcoming, find joy and getting better and cheer each other on as we figure things out.\n"}</p>
       </Bubble>
       <Bubble title="your foundation to plae" support="a foundation to come back to.">
-        <p>
-          Movement has looked different for me in different seasons. Sometimes I've wanted to feel
-          stronger. Sometimes I've needed to slow down reconnect with my body or let myself be a
-          beginner again.
-        </p>
+        <p className="whitespace-pre-wrap">{"We believe finding movement you connect with can help you build trust in yourself. You learn to challenge yourself, when to slow down and what makes you want to keep showing up. \n\nThat's the foundation we want to help you build. Through the  experiences we share in the essentials we create, we're here to support a way of moving that feels like yours.\n"}</p>
       </Bubble>
     </>
   );
