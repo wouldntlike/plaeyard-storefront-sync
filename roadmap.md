@@ -30,3 +30,4 @@
 - [x] About "meet the founder": use the uploaded photo (Tezza-2240.jpg) instead of the portrait placeholder box.
 - [x] About "the community": remove the "community event image" placeholder box.
 - [x] About founder photo: crop it so the full body shows, centered in the frame.
+- [x] About founder photo: shift the crop so more of the mirror shows and less of the floor.
