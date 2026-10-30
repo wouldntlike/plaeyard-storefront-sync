@@ -102,12 +102,12 @@ function OurWorld() {
         support="we're all learning how to plae."
       >
         <p className="whitespace-pre-wrap">
-          {"To us, plae means giving yourself room to figure things out.\u00a0Trying, adjusting, starting again and making something your own.\u00a0 In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's. And as you grow into the person you want to be, what works for you may change, too.\u00a0 \nGive yourself permission to explore, enjoy the process and\u00a0 keep learning about yourself along the way. Movement should feel like plae. Your playground to explore movement and challenge yourself in your own way.\u00a0 \nThe world is your plaeyard, plae with it, find your way.\u00a0 \n"}
+          {"To us, plae means giving yourself room to figure things out.\u00a0Trying, adjusting, starting again and making something your own.\u00a0 In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's. And as you grow into the person you want to be, what works for you may change, too.\u00a0\u00a0\n\nGive yourself permission to explore, enjoy the process and\u00a0 keep learning about yourself along the way. Movement should feel like plae. Your playground to explore movement and challenge yourself in your own way.\u00a0\n \nThe world is your plaeyard, plae with it, find your way.\u00a0 \n"}
         </p>
       </Bubble>
       <Bubble title="what we create" support="you can always come back to your foundation.">
         <p className="whitespace-pre-wrap">
-          {'\n Our '}
+          {'We create movement essentials you can make part of your everyday life. Pieces to reach for as you try something new, return to what you love or find a different way to move.\u00a0\n\n Our '}
           <strong className="text-plum">Foundation Mat</strong>
           {' brings that idea to life. A place to begin and grow, whatever your way to plae. As your movement changes with the seasons of your life, you can always come back to your foundation.\n'}
         </p>
