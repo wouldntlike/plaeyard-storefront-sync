@@ -74,7 +74,7 @@ function PlaeMe() {
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-6">
             <p className="label-caps text-xs text-blush/60">your surprise</p>
             <p className="text-display text-2xl font-bold text-blush sm:text-3xl">
-              something.
+              {`take 10% off your order\n"plae10"\n`}
             </p>
             <p className="text-sm text-blush/80">you're ready to plae.</p>
           </div>
