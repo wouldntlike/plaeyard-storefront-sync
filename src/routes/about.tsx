@@ -95,11 +95,7 @@ function OurWorld() {
         <p>
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
           <br />
-          We're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcome while you're still figuring things out, celebrate where you are, and build your foundation to keep becoming.&nbsp;
-          <br />
-          <br />
-          <br />
-          Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
+          We're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
           <br />
           <br />
           The foundation to keep becoming with people to share it with.&nbsp;
@@ -111,11 +107,12 @@ function OurWorld() {
       </Bubble>
       <Bubble
         title="what plae means"
-        support="we're all learning how to plae."
+        support="we're all learning how to plae.&nbsp;"
       >
         <p>
           Plae means giving yourself room to explore.&nbsp;Your version of movement may look
           completely different from others.&nbsp;
+          <br />
           <br />
           <br />
           <br />
@@ -125,6 +122,7 @@ function OurWorld() {
           change, too.&nbsp;&nbsp;
           <br />
           Give yourself permission to keep discovering it.&nbsp;
+          <br />
           <br />
           <br />
           <br />
