@@ -201,11 +201,11 @@ function TheCommunity() {
 function MeetTheFounder() {
   return (
     <>
-      <div className="overflow-hidden rounded-[28px] border-2 border-blush bg-cream shadow-card">
+      <div className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border-2 border-blush bg-cream shadow-card">
         <img
           src={founderPhoto.url}
           alt="Alyssa, founder of plaeyard, crouching with the plaeyard foundation mat"
-          className="mx-auto aspect-[4/5] w-full max-w-md object-cover object-top"
+          className="aspect-[4/5] w-full object-cover object-top"
           loading="lazy"
           decoding="async"
         />
