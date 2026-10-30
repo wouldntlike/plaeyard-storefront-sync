@@ -93,11 +93,8 @@ function OurWorld() {
         supportNowrap
       >
         <p>
-          Plaeyard&nbsp; as a community built around discovering what play means to you
-          <br />
-          <br />
-          <br />
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
+          <br />
           <br />
           We're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
           <br />
@@ -114,20 +111,14 @@ function OurWorld() {
         support="we're all learning how to plae."
       >
         <p>
-          Plae means giving yourself room to explore.&nbsp;Your version of movement may look
-          completely different from others.&nbsp;
+          To us, plae means giving yourself room to figure things out. Trying, adjusting, starting
+          again and making something your own.&nbsp;In movement and in life, you discover what
+          works for you by plaeying with it. Your way may look different from someone else's, and
+          it may change with the seasons of your life. Give yourself permission to explore, enjoy
+          the process, and keep learning about yourself along the way.&nbsp;As you grow into the
+          person you want to be, what works for you may change, too. &nbsp;
           <br />
-          <br />
-          <br />
-          <br />
-          Plae means giving yourself room to try things and make them your own. In movement and in
-          life, you learn what works for you by plaeying with it. Continuing to explore, adjusting
-          and trying again. As you grow into the person you want to be, what works for you may
-          change, too.&nbsp;&nbsp;
-          <br />
-          Give yourself permission to keep discovering it.&nbsp;
-          <br />
-          <br />
+          Give yourself permission to keep discovering it.
           <br />
           <br />
           The world is your plaeyard, plae with it, find your way.
