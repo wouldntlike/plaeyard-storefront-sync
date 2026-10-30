@@ -107,7 +107,7 @@ function OurWorld() {
       </Bubble>
       <Bubble title="what we create" support="you can always come back to your foundation.">
         <p className="whitespace-pre-wrap">
-          {'\n Our '}
+          {'We create movement essentials you can make part of your everyday life. Pieces to reach for as you try something new, return to what you love or find a different way to move. Our '}
           <strong className="text-plum">Foundation Mat</strong>
           {' brings that idea to life. A place to begin and grow, whatever your way to plae. As your movement changes with the seasons of your life, you can always come back to your foundation.\n'}
         </p>
