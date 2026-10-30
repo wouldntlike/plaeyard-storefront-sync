@@ -177,7 +177,6 @@ function WhyWePlae() {
           <br />
         </p>
       </Bubble>
-      <PhotoPlaceholder label="movement / foundation mat image" />
     </>
   );
 }
