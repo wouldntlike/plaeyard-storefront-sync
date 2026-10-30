@@ -41,12 +41,14 @@ function Bubble({
   supportNowrap,
   children,
   dark,
+  outline,
 }: {
   title?: string;
   support?: ReactNode;
   supportNowrap?: boolean;
   children: ReactNode;
   dark?: boolean;
+  outline?: boolean;
 }) {
   if (dark) {
     return (
@@ -56,17 +58,25 @@ function Bubble({
     );
   }
   return (
-    <section className="rounded-[28px] bg-blush-soft p-6 shadow-card sm:p-10">
+    <section
+      className={`rounded-[28px] p-6 shadow-card sm:p-10 ${
+        outline ? "border-2 border-blush bg-transparent" : "bg-blush-soft"
+      }`}
+    >
       {title && (
         <h2
-          className="inline-block w-fit max-w-full rounded-full bg-plum px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap text-blush sm:px-4 sm:py-1.5 sm:text-[17px]"
+          className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${
+            outline ? "border-2 border-blush bg-transparent text-blush" : "bg-plum text-blush"
+          }`}
         >
           {title}
         </h2>
       )}
       {support && (
         <p
-          className={`mt-4 font-semibold italic leading-snug text-plum ${
+          className={`mt-4 font-semibold italic leading-snug ${
+            outline ? "text-blush" : "text-plum"
+          } ${
             supportNowrap
               ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
               : "text-[13px] sm:text-[15px]"
@@ -76,7 +86,9 @@ function Bubble({
         </p>
       )}
       <div
-        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed text-plum/80 sm:text-[18px]`}
+        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed sm:text-[18px] ${
+          outline ? "text-blush" : "text-plum/80"
+        }`}
       >
         {children}
       </div>
@@ -144,7 +156,7 @@ function TheCommunity() {
       <Bubble title="come as you are" support="there's room for you at the plaeyard.">
         <p className="whitespace-pre-wrap">{"Everyone brings something different. A way of moving, and experience, a perspective or a little encouragement when someone needs it. \n\nAs we grow through our own journeys, we get to share the fruit of what we've learned. We're building a community where we learn from one another celebrate each other's progress and grow alongside each other.\n\nYou have something to bring, too. \n"}</p>
       </Bubble>
-      <Bubble title="get involved" support="stay close to the plaeyard.">
+      <Bubble title="get involved" support="stay close to the plaeyard." outline>
         <p className="whitespace-pre-wrap">{"Join our email list for upcoming pop-ups, community events, and new things to plae with. \n\nWe'd love to see you at our next plae day. \n"}</p>
         <div className="pt-2">
           <PillButton asChild variant="primary">
