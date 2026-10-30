@@ -159,7 +159,7 @@ function TheCommunity() {
       <Bubble title="get involved" support="stay close to the plaeyard." outline>
         <p className="whitespace-pre-wrap">{"Join our email list for upcoming pop-ups, community events, and new things to plae with. \n\nWe'd love to see you at our next plae day. \n"}</p>
         <div className="pt-2">
-          <PillButton asChild variant="primary">
+          <PillButton asChild variant="blush">
             <a href="#newsletter">join the list</a>
           </PillButton>
         </div>
