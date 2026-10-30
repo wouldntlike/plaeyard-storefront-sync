@@ -185,13 +185,9 @@ function MeetTheFounder() {
         support="something i was searching for myself."
       >
         <p>
-          Plaeyard started with something i was searching for myself, a place to belong while I
-          was still becoming.
+          {"I'm Alyssa, the founder of plaeyard and movement instructor based in Miami.\u00a0\n\nPlaeyard started with something i was searching for myself. A place to belong while I was still becoming.\u00a0\n\nIt grew as I learned to teach, explored my own relationship with movement and began turning my ideas and designs to life. Something I couldn't stop thinking became something I could share\n\n"}
         </p>
-        <p>
-          I didn't create this because I had everything figured out. I created it through the
-          process of figuring it out.
-        </p>
+        <p>{"\n"}</p>
       </Bubble>
       <Bubble
         title="my connection to movement"
