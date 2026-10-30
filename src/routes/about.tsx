@@ -107,7 +107,7 @@ function OurWorld() {
       </Bubble>
       <Bubble
         title="what plae means"
-        support="we're all learning how to plae.&nbsp;"
+        support="we're all learning how to plae."
       >
         <p>
           Plae means giving yourself room to explore.&nbsp;Your version of movement may look
@@ -319,7 +319,6 @@ function About() {
     }
   };
 
-  const Panel = PANELS[active];
 
   return (
     <SiteLayout>
@@ -374,16 +373,23 @@ function About() {
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
           <h1 className="text-display text-4xl text-blush sm:text-5xl">About Plaeyard</h1>
-          <div
-            key={active}
-            role="tabpanel"
-            id={`panel-${active}`}
-            aria-labelledby={`tab-${active}`}
-            tabIndex={0}
-            className="mt-10 space-y-8 focus-visible:outline-none animate-in fade-in duration-300"
-          >
-            <Panel />
-          </div>
+          {TABS.map((tab) => {
+            const P = PANELS[tab.id];
+            const isActive = tab.id === active;
+            return (
+              <div
+                key={tab.id}
+                role="tabpanel"
+                id={`panel-${tab.id}`}
+                aria-labelledby={`tab-${tab.id}`}
+                tabIndex={0}
+                hidden={!isActive}
+                className={`mt-10 space-y-8 focus-visible:outline-none ${isActive ? "animate-in fade-in duration-300" : ""}`}
+              >
+                <P />
+              </div>
+            );
+          })}
         </div>
       </div>
       <ValuesSection />
