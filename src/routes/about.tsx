@@ -139,20 +139,13 @@ function TheCommunity() {
         title="who plaeyard is for"
         support="whatever movement looks like for you today."
       >
-        <p>
-          for anyone choosing to show up for their body, whatever movement looks like for you
-          today. No finish line you have to reach before you belong here.
-        </p>
+        <p className="whitespace-pre-wrap">{"For the curious beginner, the person finding their way back and the one who already knows what they love. For anyone looking to show up for themselves, move their bodies, meet people and just plae. \n\nCome on your own or bring a friend. There's someone here to plae with. \n"}</p>
       </Bubble>
       <Bubble title="come as you are" support="there's room for you at the plaeyard.">
-        <p>
-          As we grow through our own journeys, we get to share the fruit of what we've learned with
-          the people around us. We want us to learn from one another and grow alongside one
-          another.
-        </p>
+        <p className="whitespace-pre-wrap">{"Everyone brings something different. A way of moving, and experience, a perspective or a little encouragement when someone needs it. \n\nAs we grow through our own journeys, we get to share the fruit of what we've learned. We're building a community where we learn from one another celebrate each other's progress and grow alongside each other.\n\nYou have something to bring, too. \n"}</p>
       </Bubble>
       <Bubble title="get involved" support="stay close to the plaeyard.">
-        <p>join the list for early drops, restocks, and community events.</p>
+        <p className="whitespace-pre-wrap">{"join our email list for upcoming pop-ups, community events, and new things to plae with. \n\nWe'd love to see you at our next plae day. \n\n"}</p>
         <div className="pt-2">
           <PillButton asChild variant="primary">
             <a href="#newsletter">join the list</a>
