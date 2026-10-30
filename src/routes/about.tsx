@@ -201,7 +201,6 @@ function TheCommunity() {
           another.
         </p>
       </Bubble>
-      <PhotoPlaceholder label="community event image" />
       <Bubble title="get involved" support="stay close to the plaeyard.">
         <p>join the list for early drops, restocks, and community events.</p>
         <div className="pt-2">
