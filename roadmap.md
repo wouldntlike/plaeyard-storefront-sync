@@ -32,3 +32,4 @@
 - [x] About founder photo: crop it so the full body shows, centered in the frame.
 - [x] About founder photo: shift the crop so more of the mirror shows and less of the floor.
 - [x] About "what we create" bubble: removed the italic line that repeated the paragraph's closing sentence, so "you can always come back to your foundation." shows once.
+- [x] About "get involved" bubble: burgundy background with pink border; "get involved" title and "join the list" button both pink pills with burgundy text.

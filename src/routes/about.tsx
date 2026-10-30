@@ -66,7 +66,7 @@ function Bubble({
       {title && (
         <h2
           className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${
-            outline ? "border-2 border-blush bg-transparent text-blush" : "bg-plum text-blush"
+            outline ? "bg-blush text-plum" : "bg-plum text-blush"
           }`}
         >
           {title}
