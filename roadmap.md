@@ -29,3 +29,4 @@
 - [x] Shop all page: hide the two coming-soon products (plae sweatshort, plae mat towel) so only buyable items show.
 - [x] About "meet the founder": use the uploaded photo (Tezza-2240.jpg) instead of the portrait placeholder box.
 - [x] About "the community": remove the "community event image" placeholder box.
+- [x] About founder photo: crop it so the full body shows, centered in the frame.
