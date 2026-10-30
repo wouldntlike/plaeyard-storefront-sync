@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { ChevronRight, ImageIcon } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
+import founderPhoto from "@/assets/tezza-2240.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -80,20 +81,6 @@ function Bubble({
         {children}
       </div>
     </section>
-  );
-}
-
-function PhotoPlaceholder({ label }: { label: string }) {
-  return (
-    <div
-      role="img"
-      aria-label={`photo placeholder: ${label}`}
-      className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-plum/30 bg-cream/50 text-plum/60"
-    >
-      <ImageIcon className="size-7" aria-hidden />
-      <p className="label-caps text-[10px]">photo placeholder</p>
-      <p className="text-xs">{label}</p>
-    </div>
   );
 }
 
@@ -176,7 +163,6 @@ function WhyWePlae() {
           <br />
         </p>
       </Bubble>
-      <PhotoPlaceholder label="movement / foundation mat image" />
     </>
   );
 }
@@ -200,7 +186,6 @@ function TheCommunity() {
           another.
         </p>
       </Bubble>
-      <PhotoPlaceholder label="community event image" />
       <Bubble title="get involved" support="stay close to the plaeyard.">
         <p>join the list for early drops, restocks, and community events.</p>
         <div className="pt-2">
@@ -216,7 +201,15 @@ function TheCommunity() {
 function MeetTheFounder() {
   return (
     <>
-      <PhotoPlaceholder label="portrait of alyssa" />
+      <div className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] border-2 border-blush bg-cream shadow-card">
+        <img
+          src={founderPhoto.url}
+          alt="Alyssa, founder of plaeyard, crouching with the plaeyard foundation mat"
+          className="aspect-[4/5] w-full object-cover object-top"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <Bubble
         title="hi, i'm alyssa"
         support="something i was searching for myself."
