@@ -102,7 +102,7 @@ function OurWorld() {
         support="we're all learning how to plae."
       >
         <p className="whitespace-pre-line">
-          {"To us, plae means giving yourself room to figure things out. Trying, adjusting, starting again and making something your own.\u00a0In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's, and it may change with the seasons of your life. Give yourself permission to explore, enjoy the process, and keep learning about yourself along the way.\u00a0As you grow into the person you want to be, what works for you may change, too. \u00a0\nGive yourself permission to keep discovering it.\n\nThe world is your plaeyard, plae with it, find your way."}
+          {"To us, plae means giving yourself room to figure things out.\u00a0Trying, adjusting, starting again and making something your own.\u00a0\n\nIn movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's. And as you grow into the person you want to be what works for you may change, too.\u00a0\nGive yourself permission to explore, enjoy the process and\u00a0 keep learning about yourself along the way\n\nThe world is your plaeyard, plae with it, find your way.\n"}
         </p>
       </Bubble>
       <Bubble title="what we create" support="you can always come back to your foundation.">
