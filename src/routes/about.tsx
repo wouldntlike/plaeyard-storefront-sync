@@ -92,36 +92,17 @@ function OurWorld() {
         support="come as you are, see where it takes you."
         supportNowrap
       >
-        <p>
+        <p className="whitespace-pre-line">
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
-          <br />
-          <br />
-          We're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
-          <br />
-          <br />
-          The foundation to keep becoming with people to share it with.&nbsp;
-          <br />
-          Bring your own way to plae.&nbsp;
-          <br />
-          <br />
+          {"\n\nWe're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.\u00a0\n\nThe foundation to keep becoming with people to share it with.\u00a0\nBring your own way to plae.\u00a0\n\n"}
         </p>
       </Bubble>
       <Bubble
         title="what plae means"
         support="we're all learning how to plae."
       >
-        <p>
-          To us, plae means giving yourself room to figure things out. Trying, adjusting, starting
-          again and making something your own.&nbsp;In movement and in life, you discover what
-          works for you by plaeying with it. Your way may look different from someone else's, and
-          it may change with the seasons of your life. Give yourself permission to explore, enjoy
-          the process, and keep learning about yourself along the way.&nbsp;As you grow into the
-          person you want to be, what works for you may change, too. &nbsp;
-          <br />
-          Give yourself permission to keep discovering it.
-          <br />
-          <br />
-          The world is your plaeyard, plae with it, find your way.
+        <p className="whitespace-pre-line">
+          {"To us, plae means giving yourself room to figure things out. Trying, adjusting, starting again and making something your own.\u00a0In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's, and it may change with the seasons of your life. Give yourself permission to explore, enjoy the process, and keep learning about yourself along the way.\u00a0As you grow into the person you want to be, what works for you may change, too. \u00a0\nGive yourself permission to keep discovering it.\n\nThe world is your plaeyard, plae with it, find your way."}
         </p>
       </Bubble>
       <Bubble title="what we create" support="you can always come back to your foundation.">
@@ -152,8 +133,6 @@ function WhyWePlae() {
           Movement has looked different for me in different seasons. Sometimes I've wanted to feel
           stronger. Sometimes I've needed to slow down reconnect with my body or let myself be a
           beginner again.
-          <br />
-          <br />
         </p>
       </Bubble>
     </>
@@ -239,12 +218,8 @@ function MeetTheFounder() {
         </p>
       </Bubble>
       <Bubble dark>
-        <p className="text-display text-xl font-bold text-blush sm:text-2xl">
-          the world is your plaeyard.
-          <br />
-          come as you are.
-          <br />
-          your foundation to plae.
+        <p className="text-display whitespace-pre-line text-xl font-bold text-blush sm:text-2xl">
+          {"the world is your plaeyard.\ncome as you are.\nyour foundation to plae."}
         </p>
         <p className="text-blush">{"— Alyssa marie, founder of plaeyard\n"}</p>
       </Bubble>
