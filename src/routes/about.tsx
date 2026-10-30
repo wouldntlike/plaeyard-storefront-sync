@@ -4,6 +4,7 @@ import { ChevronRight, ImageIcon } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
+import founderPhoto from "@/assets/tezza-2240.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -216,7 +217,15 @@ function TheCommunity() {
 function MeetTheFounder() {
   return (
     <>
-      <PhotoPlaceholder label="portrait of alyssa" />
+      <div className="overflow-hidden rounded-[28px] border-2 border-blush bg-cream shadow-card">
+        <img
+          src={founderPhoto.url}
+          alt="Alyssa, founder of plaeyard, crouching with the plaeyard foundation mat"
+          className="mx-auto aspect-[4/5] w-full max-w-md object-cover object-top"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <Bubble
         title="hi, i'm alyssa"
         support="something i was searching for myself."
