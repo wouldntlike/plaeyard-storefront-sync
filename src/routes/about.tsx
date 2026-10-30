@@ -197,7 +197,7 @@ function MeetTheFounder() {
         </p>
         <p>{"\n"}</p>
         <div className="whitespace-pre-wrap">
-          {"Along the way, I learned how to plae with it. To try different things, make adjustments and find something positive in what each experience was teaching me. I began finding joy in the process, even while I was still figuring things out.\n\nThat experience continues to shape what I'm building with plaeyard.\n"}
+          {"Along the way, I learned how to plae with it. Trying different things, making adjustments and finding something positive in what each experience was teaching me. I began finding joy in the process, even while I was still figuring things out.\n\nThat experience continues to shape what I'm building with plaeyard.\n"}
         </div>
       </Bubble>
       <Bubble title="why i started plaeyard" support="i want to see how you plae.">
