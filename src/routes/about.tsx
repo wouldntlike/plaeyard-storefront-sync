@@ -93,6 +93,10 @@ function OurWorld() {
         supportNowrap
       >
         <p>
+          Plaeyard&nbsp; as a community built around discovering what play means to you
+          <br />
+          <br />
+          <br />
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
           <br />
           We're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.&nbsp;
