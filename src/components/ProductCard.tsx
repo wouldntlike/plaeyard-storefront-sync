@@ -2,14 +2,17 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { colorSlug, formatPrice, type ShopifyProduct } from "@/lib/shopify";
+import { colorSlug, formatPrice, splitDescription, type ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { PillButton } from "./PillButton";
 import { EmailCapture } from "./EmailCapture";
 import { cn } from "@/lib/utils";
 
 function descriptor(description: string) {
-  const first = description.split(/[.\n]/).map((s) => s.trim()).find(Boolean);
+  const first = splitDescription(description)
+    .tagline.split(/[.\n]/)
+    .map((s) => s.trim())
+    .find(Boolean);
   return first ? first.toLowerCase() : "";
 }
 

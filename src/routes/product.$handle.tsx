@@ -1,12 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, Minus, Plus } from "lucide-react";
+import { ChevronDown, Loader2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PillButton } from "@/components/PillButton";
 import { EmailCapture } from "@/components/EmailCapture";
-import { colorLabel, colorSlug, fetchProduct, formatPrice } from "@/lib/shopify";
+import {
+  colorLabel,
+  colorSlug,
+  fetchProduct,
+  formatPrice,
+  splitDescription,
+} from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
 
@@ -56,8 +62,13 @@ function ProductPage() {
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const node = data?.node;
+  const { tagline, details } = useMemo(
+    () => splitDescription(node?.description ?? ""),
+    [node?.description],
+  );
   const variants = useMemo(() => node?.variants.edges.map((e) => e.node) ?? [], [node]);
   const variant =
     variants.find((v) => v.id === selectedVariantId) ??
@@ -183,8 +194,35 @@ function ProductPage() {
                   )}
             </p>
 
-            {node.description && (
-              <p className="mt-6 text-sm leading-relaxed text-plum/70">{node.description}</p>
+            {tagline && (
+              <p className="mt-6 text-sm leading-relaxed text-plum/70">{tagline}</p>
+            )}
+
+            {details && (
+              <div className="mt-5 border-t border-plum/10 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setDetailsOpen((v) => !v)}
+                  aria-expanded={detailsOpen}
+                  aria-controls="product-details"
+                  className="label-caps flex w-full items-center justify-between gap-3 text-[10px] text-plum/60 transition-colors hover:text-plum"
+                >
+                  <span>{detailsOpen ? "hide details" : "details"}</span>
+                  <ChevronDown
+                    className={cn(
+                      "size-4 shrink-0 transition-transform",
+                      detailsOpen && "rotate-180",
+                    )}
+                  />
+                </button>
+                <p
+                  id="product-details"
+                  hidden={!detailsOpen}
+                  className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-plum/70"
+                >
+                  {details}
+                </p>
+              </div>
             )}
 
             {useDots ? (
