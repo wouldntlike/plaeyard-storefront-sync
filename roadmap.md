@@ -37,3 +37,4 @@
 - [x] Shop cards: the shorts card line should read only "get dressed to plae".
 - [x] Product details: keep the bullet formatting typed in Shopify — the site now shows the description's bullets and paragraph breaks as written in the admin.
 - [x] Tote: "finished with our burgundy plaeyard logo on pink" moved to the top of the details panel; only "take your plae with you." stays under the product name. Same rule now applies to every product: first paragraph shows, the rest sits behind "details".
+- [ ] Footer "explore" links: "about" goes to the about us page, "mats" goes to the mats page, "water bottles" goes to the water bottles page, "shop all" goes to the shop all page.
