@@ -205,7 +205,7 @@ export async function fetchCollection(handle: string): Promise<{
     const all = await fetchProducts(50);
     const picked = fallback
       .map((h) => all.find((p) => p.node.handle === h))
-      .filter((p): p is ShopifyProduct => !!p && p.node.availableForSale);
+      .filter((p): p is ShopifyProduct => !!p);
     return { title: handle.replace(/-/g, " "), description: "", products: expandColorCards(picked) };
   }
 
