@@ -10,6 +10,7 @@ export interface ShopifyProduct {
     id: string;
     title: string;
     description: string;
+    descriptionHtml: string;
     handle: string;
     availableForSale: boolean;
     priceRange: {
@@ -40,6 +41,7 @@ const PRODUCT_FIELDS = `
   id
   title
   description
+  descriptionHtml
   handle
   availableForSale
   priceRange { minVariantPrice { amount currencyCode } }
