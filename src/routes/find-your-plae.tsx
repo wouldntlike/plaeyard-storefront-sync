@@ -82,7 +82,7 @@ function FindYourPlae() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-blush sm:text-lg">
             We want to get to know you. What you love, what you're curious about, and what makes
-            you feel good.{"\u00a0\u00a0\n\n\u00a0because this plaeyard is yours, too.\u00a0\n"}
+            you feel good.{"\u00a0\u00a0\u00a0\nbecause this plaeyard is yours, too.\u00a0\n"}
           </p>
         </div>
 
