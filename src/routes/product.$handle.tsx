@@ -216,7 +216,7 @@ function ProductPage() {
                 </div>
               </div>
             ) : (
-              {colorOption && colorOption.values.length > 1 && (
+              colorOption && colorOption.values.length > 1 && (
                 <div className="mt-8">
                   <p className="label-caps text-[10px] text-plum/50">{colorOption.name}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -237,7 +237,7 @@ function ProductPage() {
                     ))}
                   </div>
                 </div>
-              )}
+              )
             )}
 
             <div className="mt-8">
