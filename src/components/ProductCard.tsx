@@ -8,11 +8,12 @@ import { PillButton } from "./PillButton";
 import { EmailCapture } from "./EmailCapture";
 import { cn } from "@/lib/utils";
 
+// Card line: the opening hook of the tagline — cut at the first sentence end,
+// or at a new sentence that lost its period ("get dressed to plae Heavyweight…").
 function descriptor(description: string) {
-  const first = splitDescription(description)
-    .tagline.split(/[.\n]/)
-    .map((s) => s.trim())
-    .find(Boolean);
+  const { tagline } = splitDescription(description);
+  const cut = tagline.search(/[.](?=\s*[A-Z])|(?<=[a-z]) (?=[A-Z])/);
+  const first = (cut > 0 ? tagline.slice(0, cut) : tagline).trim();
   return first ? first.toLowerCase() : "";
 }
 
