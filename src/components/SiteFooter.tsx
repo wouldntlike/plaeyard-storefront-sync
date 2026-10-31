@@ -89,16 +89,6 @@ export function SiteFooter() {
                   tiktok
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-blush"
-                >
-                  youtube
-                </a>
-              </li>
             </ul>
           </div>
         </div>
