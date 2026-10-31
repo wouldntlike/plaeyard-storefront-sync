@@ -118,6 +118,33 @@ export async function storefrontApiRequest(query: string, variables: Record<stri
   return data;
 }
 
+// Store descriptions carry both a tagline and a run of specs (dimensions,
+// weight, materials). The product page shows the tagline and keeps the specs
+// behind a click, so size details don't sit under the price.
+const SPEC_MARKER =
+  /(dimensions?\s*:|approx(?:\.|imately)?\s|\d+(?:\.\d+)?\s*(?:cm|mm|kg|oz|ml|cc|lbs?|inches?|in)\b|\d+(?:\.\d+)?\s*[×x]\s*\d+|\d+(?:\.\d+)?\s*[”"'])/i;
+
+export function splitDescription(description: string) {
+  const text = description ?? "";
+  const marker = text.search(SPEC_MARKER);
+  if (marker < 0) return { tagline: text.trim(), details: "" };
+
+  // Start the specs at the beginning of the sentence that holds them, so a
+  // line like "100% cotton · heavyweight 13 oz bull denim" stays whole.
+  let start = 0;
+  const boundary = /\.\s+/g;
+  let match: RegExpExecArray | null;
+  while ((match = boundary.exec(text.slice(0, marker))) !== null) {
+    start = match.index + match[0].length;
+  }
+  if (start === 0) start = marker;
+
+  return {
+    tagline: text.slice(0, start).trim(),
+    details: text.slice(start).trim(),
+  };
+}
+
 // Display order set by the user: foundation mat, three bottles, band, tote,
 // shorts, then coming-soon items. Anything not listed keeps its store order.
 const PRODUCT_ORDER = [
