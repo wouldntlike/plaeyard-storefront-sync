@@ -42,7 +42,7 @@ export function SiteSearch({ onOpen }: { onOpen: () => void }) {
           {!hasQuery ? (
             <nav className="grid gap-1">
               {SEARCH_PAGES.slice(0, 5).map((page) => (
-                <Link key={page.to} to={page.to} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-3 py-3 text-sm hover:bg-blush/20">{page.title}<ArrowUpRight className="size-4" /></Link>
+                <SearchPageLink key={page.to} page={page} onSelect={() => setOpen(false)} />
               ))}
             </nav>
           ) : (
@@ -62,7 +62,7 @@ export function SiteSearch({ onOpen }: { onOpen: () => void }) {
               {isLoading && <p className="py-3 text-sm text-plum/60">searching products…</p>}
               {isError && <div className="py-3 text-sm"><p>couldn't load products right now.</p><Button variant="link" onClick={() => refetch()}>try again</Button></div>}
               {pages.length > 0 && <h2 className="mt-4 mb-2 text-sm font-bold">pages</h2>}
-              {pages.map((page) => <Link key={page.to} to={page.to} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-3 py-3 text-sm hover:bg-blush/20">{page.title}<ArrowUpRight className="size-4" /></Link>)}
+              {pages.map((page) => <SearchPageLink key={page.to} page={page} onSelect={() => setOpen(false)} />)}
               {!isLoading && !isError && products.length === 0 && pages.length === 0 && <p className="py-4 text-sm text-plum/60">no matches found for “{query}”.</p>}
             </>
           )}
@@ -70,4 +70,18 @@ export function SiteSearch({ onOpen }: { onOpen: () => void }) {
       </DialogContent>
     </Dialog>
   );
+}
+
+function SearchPageLink({ page, onSelect }: { page: (typeof SEARCH_PAGES)[number]; onSelect: () => void }) {
+  const className = "flex items-center justify-between rounded-lg px-3 py-3 text-sm hover:bg-blush/20";
+  const children = <>{page.title}<ArrowUpRight className="size-4" /></>;
+  switch (page.to) {
+    case "/collection/mats":
+    case "/collection/water-bottles":
+    case "/collection/clothing":
+    case "/collection/coming-soon":
+      return <Link to="/collection/$handle" params={{ handle: page.to.split("/").at(-1) ?? "" }} onClick={onSelect} className={className}>{children}</Link>;
+    default:
+      return <Link to={page.to} onClick={onSelect} className={className}>{children}</Link>;
+  }
 }
