@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
-import { fetchProducts } from "@/lib/shopify";
 import { MarqueeBar } from "./MarqueeBar";
 
 const MENU_LINKS = [
@@ -12,12 +10,6 @@ const MENU_LINKS = [
   { label: "shipping & returns", to: "/shipping-returns" },
   { label: "order support", to: "/order-support" },
 ];
-
-const COMING_TO_PLAE_HANDLE = "plae-bottle-1";
-const COMMUNITY_HANDLE = "plae-short";
-
-// the only rows shown in the menu, under shop all: coming to plae, community events
-const MENU_HANDLES = [COMING_TO_PLAE_HANDLE, COMMUNITY_HANDLE];
 
 
 export function SiteHeader() {
@@ -29,11 +21,6 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const { data } = useQuery({
-    queryKey: ["products", "all"],
-    queryFn: () => fetchProducts(10),
-  });
-  const products = (data ?? []).filter((product) => MENU_HANDLES.includes(product.node.handle));
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -114,24 +101,11 @@ export function SiteHeader() {
           }`}
         >
           <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6">
-            {/* products */}
+            {/* menu rows: always shown, no product lookup needed */}
             <div className="flex flex-col gap-3">
               <ShopAllRow onGo={closeAndGo} />
-              {products.map((product) =>
-                product.node.handle === COMING_TO_PLAE_HANDLE ? (
-                  <ComingToPlaeRow key={product.node.id} onGo={closeAndGo} />
-                ) : (
-                  <CommunityRow key={product.node.id} onGo={closeAndGo} />
-                ),
-              )}
-
-              {products.length === 0 && (
-                <div className="flex flex-col gap-3">
-                  {[0, 1].map((i) => (
-                    <div key={i} className="h-20 animate-pulse rounded-2xl bg-plum/5" />
-                  ))}
-                </div>
-              )}
+              <ComingToPlaeRow onGo={closeAndGo} />
+              <CommunityRow onGo={closeAndGo} />
             </div>
 
             <div className="mt-4 flex flex-wrap justify-start gap-3">
