@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductCard } from "@/components/ProductCard";
-import { fetchProducts } from "@/lib/shopify";
+import { expandColorCards, fetchProducts } from "@/lib/shopify";
 
 export const Route = createFileRoute("/shop")({
   head: () => ({
@@ -29,7 +29,9 @@ function Shop() {
   });
 
   // coming-soon items live on their own page, so shop all shows only what's buyable
-  const products = (data ?? []).filter((product) => product.node.availableForSale);
+  const products = expandColorCards(
+    (data ?? []).filter((product) => product.node.availableForSale),
+  );
 
   return (
     <SiteLayout>
