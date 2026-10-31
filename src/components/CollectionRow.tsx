@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchProducts } from "@/lib/shopify";
+import { expandColorCards, fetchProducts } from "@/lib/shopify";
 import { ProductCard } from "./ProductCard";
 
 export function CollectionRow() {
@@ -8,7 +8,9 @@ export function CollectionRow() {
     queryFn: () => fetchProducts(50),
   });
 
-  const products = (data ?? []).filter((product) => product.node.availableForSale);
+  const products = expandColorCards(
+    (data ?? []).filter((product) => product.node.availableForSale),
+  );
 
   return (
     <section className="py-16 sm:py-20">
