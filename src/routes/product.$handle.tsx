@@ -18,7 +18,7 @@ const SWATCH_CLASS: Record<string, string> = {
 
 export const Route = createFileRoute("/product/$handle")({
   validateSearch: (search: Record<string, unknown>): { color?: string } =>
-    typeof search.color === "string" ? { color: search.color } : {},
+    typeof search["color"] === "string" ? { color: search["color"] } : {},
   head: ({ params }) => {
     const title = params.handle.replace(/-/g, " ");
     return {
