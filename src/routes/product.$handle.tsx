@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, Minus, Plus } from "lucide-react";
@@ -6,11 +6,20 @@ import { toast } from "sonner";
 import { SiteLayout } from "@/components/SiteLayout";
 import { PillButton } from "@/components/PillButton";
 import { EmailCapture } from "@/components/EmailCapture";
-import { fetchProduct, formatPrice } from "@/lib/shopify";
+import { colorLabel, colorSlug, fetchProduct, formatPrice } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
 
+const DOT_ORDER = ["pink", "burgundy", "cream"];
+const SWATCH_CLASS: Record<string, string> = {
+  pink: "bg-blush",
+  burgundy: "bg-plum",
+  cream: "bg-cream",
+};
+
 export const Route = createFileRoute("/product/$handle")({
+  validateSearch: (search: Record<string, unknown>): { color?: string } =>
+    typeof search["color"] === "string" ? { color: search["color"] } : {},
   head: ({ params }) => {
     const title = params.handle.replace(/-/g, " ");
     return {
@@ -32,6 +41,8 @@ export const Route = createFileRoute("/product/$handle")({
 
 function ProductPage() {
   const { handle } = Route.useParams();
+  const { color } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const { data, isLoading } = useQuery({
     queryKey: ["product", handle],
     queryFn: () => fetchProduct(handle),
@@ -47,8 +58,26 @@ function ProductPage() {
 
   const node = data?.node;
   const variants = useMemo(() => node?.variants.edges.map((e) => e.node) ?? [], [node]);
-  const variant = variants.find((v) => v.id === selectedVariantId) ?? variants[0];
-  const images = node?.images.edges.map((e) => e.node) ?? [];
+  const variant =
+    variants.find((v) => v.id === selectedVariantId) ??
+    (color ? variants.find((v) => colorSlug(v.title) === color) : undefined) ??
+    variants[0];
+  const images = useMemo(() => {
+    const all = node?.images.edges.map((e) => e.node) ?? [];
+    const own = variant?.image;
+    if (!own) return all;
+    return [own, ...all.filter((i) => i.url !== own.url)];
+  }, [node, variant]);
+  useEffect(() => setActiveImage(0), [variant?.id]);
+  const useDots = variants.length > 1 && handle.startsWith("plae-bottle");
+
+  const selectVariant = (id: string) => {
+    setSelectedVariantId(id);
+    const v = variants.find((x) => x.id === id);
+    if (useDots && v) {
+      navigate({ search: { color: colorSlug(v.title) }, replace: true, resetScroll: false });
+    }
+  };
   const soldOut = !variant?.availableForSale;
 
   const handleAdd = async () => {
@@ -157,27 +186,65 @@ function ProductPage() {
               <p className="mt-6 text-sm leading-relaxed text-plum/70">{node.description}</p>
             )}
 
-            {colorOption && colorOption.values.length > 1 && (
+            {useDots ? (
               <div className="mt-8">
-                <p className="label-caps text-[10px] text-plum/50">{colorOption.name}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {variants.map((v) => (
-                    <button
-                      key={v.id}
-                      onClick={() => setSelectedVariantId(v.id)}
-                      className={cn(
-                        "label-caps rounded-full px-4 py-2 text-[10px] transition-colors",
-                        v.id === variant?.id
-                          ? "bg-plum text-cream"
-                          : "bg-plum/5 text-plum hover:bg-plum/10",
-                        !v.availableForSale && "opacity-45",
-                      )}
-                    >
-                      {v.title}
-                    </button>
-                  ))}
+                <p className="label-caps text-[10px] text-plum/50">
+                  color — {variant ? colorLabel(variant.title) : ""}
+                  {soldOut ? " (coming soon)" : ""}
+                </p>
+                <div className="mt-3 flex gap-3" role="radiogroup" aria-label="color">
+                  {[...variants]
+                    .sort(
+                      (a, b) =>
+                        (DOT_ORDER.indexOf(colorLabel(a.title)) + 1 || 99) -
+                        (DOT_ORDER.indexOf(colorLabel(b.title)) + 1 || 99),
+                    )
+                    .map((v) => {
+                    const label = colorLabel(v.title);
+                    const active = v.id === variant?.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        aria-label={label}
+                        title={label}
+                        onClick={() => selectVariant(v.id)}
+                        className={cn(
+                          "size-9 rounded-full border border-plum/20 ring-offset-2 ring-offset-background transition-all",
+                          SWATCH_CLASS[label] ?? "bg-plum/20",
+                          active ? "ring-2 ring-plum" : "hover:ring-1 hover:ring-plum/40",
+                          !v.availableForSale && "opacity-45",
+                        )}
+                      />
+                    );
+                  })}
                 </div>
               </div>
+            ) : (
+              colorOption && colorOption.values.length > 1 && (
+                <div className="mt-8">
+                  <p className="label-caps text-[10px] text-plum/50">{colorOption.name}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {variants.map((v) => (
+                      <button
+                        key={v.id}
+                        onClick={() => selectVariant(v.id)}
+                        className={cn(
+                          "label-caps rounded-full px-4 py-2 text-[10px] transition-colors",
+                          v.id === variant?.id
+                            ? "bg-plum text-cream"
+                            : "bg-plum/5 text-plum hover:bg-plum/10",
+                          !v.availableForSale && "opacity-45",
+                        )}
+                      >
+                        {v.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )
             )}
 
             <div className="mt-8">

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { formatPrice, type ShopifyProduct } from "@/lib/shopify";
+import { colorSlug, formatPrice, type ShopifyProduct } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { PillButton } from "./PillButton";
 import { EmailCapture } from "./EmailCapture";
@@ -24,7 +24,11 @@ export function ProductCard({
 }) {
   const node = product.node;
   const image = node.images.edges[0]?.node;
-  const variant = node.variants.edges.find((v) => v.node.availableForSale)?.node
+  const cardVariant = product.cardVariantId
+    ? node.variants.edges.find((v) => v.node.id === product.cardVariantId)?.node
+    : undefined;
+  const linkSearch = cardVariant ? { color: colorSlug(cardVariant.title) } : {};
+  const variant = cardVariant ?? node.variants.edges.find((v) => v.node.availableForSale)?.node
     ?? node.variants.edges[0]?.node;
   const soldOut = !node.availableForSale;
 
@@ -56,7 +60,7 @@ export function ProductCard({
         className,
       )}
     >
-      <Link to="/product/$handle" params={{ handle: node.handle }} className="relative block">
+      <Link to="/product/$handle" params={{ handle: node.handle }} search={linkSearch} className="relative block">
         <div className="aspect-[4/5] overflow-hidden bg-plum/5">
           {image ? (
             <img
@@ -79,7 +83,7 @@ export function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col gap-1 p-5">
-        <Link to="/product/$handle" params={{ handle: node.handle }}>
+        <Link to="/product/$handle" params={{ handle: node.handle }} search={linkSearch}>
           <h3 className="text-display text-lg lowercase text-plum">{node.title}</h3>
         </Link>
         {!hideDescription && descriptor(node.description) && (

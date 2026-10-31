@@ -26,11 +26,14 @@ export interface ShopifyProduct {
           price: { amount: string; currencyCode: string };
           availableForSale: boolean;
           selectedOptions: Array<{ name: string; value: string }>;
+          image?: { url: string; altText: string | null } | null;
         };
       }>;
     };
     options: Array<{ name: string; values: string[] }>;
   };
+  /** set when this card represents one color of a multi-color product */
+  cardVariantId?: string;
 }
 
 const PRODUCT_FIELDS = `
@@ -49,6 +52,7 @@ const PRODUCT_FIELDS = `
         price { amount currencyCode }
         availableForSale
         selectedOptions { name value }
+        image { url altText }
       }
     }
   }
@@ -175,7 +179,7 @@ export async function fetchCollection(handle: string): Promise<{
     const picked = fallback
       .map((h) => all.find((p) => p.node.handle === h))
       .filter((p): p is ShopifyProduct => !!p && p.node.availableForSale);
-    return { title: handle.replace(/-/g, " "), description: "", products: picked };
+    return { title: handle.replace(/-/g, " "), description: "", products: expandColorCards(picked) };
   }
 
   const data = await storefrontApiRequest(COLLECTION_QUERY, { handle, first: 50 });
@@ -184,12 +188,59 @@ export async function fetchCollection(handle: string): Promise<{
   return {
     title: collection.title,
     description: collection.description,
-    products: applyProductOrder(
-      ((collection.products?.edges ?? []) as ShopifyProduct[]).filter(
-        (p) => p.node.availableForSale,
+    products: expandColorCards(
+      applyProductOrder(
+        ((collection.products?.edges ?? []) as ShopifyProduct[]).filter(
+          (p) => p.node.availableForSale,
+        ),
       ),
     ),
   };
+}
+
+// Customer-facing color names for variant titles stored in Shopify.
+const COLOR_LABELS: Record<string, string> = {
+  "plae berry": "burgundy",
+  beige: "cream",
+  pink: "pink",
+};
+export function colorLabel(variantTitle: string) {
+  const key = variantTitle.trim().toLowerCase();
+  return COLOR_LABELS[key] ?? key;
+}
+export function colorSlug(variantTitle: string) {
+  return colorLabel(variantTitle).replace(/\s+/g, "-");
+}
+
+// Products whose colors each get their own card on listing pages.
+const SPLIT_BY_COLOR = (handle: string) => handle.startsWith("plae-bottle");
+const SPLIT_ORDER = ["pink", "burgundy", "cream"];
+
+export function expandColorCards(products: ShopifyProduct[]): ShopifyProduct[] {
+  return products.flatMap((p) => {
+    const variants = p.node.variants.edges.map((e) => e.node);
+    if (!SPLIT_BY_COLOR(p.node.handle) || variants.length < 2) return [p];
+    return [...variants]
+      .sort(
+        (a, b) =>
+          (SPLIT_ORDER.indexOf(colorLabel(a.title)) + 1 || 99) -
+          (SPLIT_ORDER.indexOf(colorLabel(b.title)) + 1 || 99),
+      )
+      .map((v) => {
+        const rest = p.node.images.edges.filter((e) => e.node.url !== v.image?.url);
+        return {
+          cardVariantId: v.id,
+          node: {
+            ...p.node,
+            id: `${p.node.id}:${v.id}`,
+            title: `${p.node.title} — ${colorLabel(v.title)}`,
+            availableForSale: v.availableForSale,
+            priceRange: { minVariantPrice: v.price },
+            images: { edges: v.image ? [{ node: v.image }, ...rest] : p.node.images.edges },
+          },
+        };
+      });
+  });
 }
 
 export function formatPrice(amount: string, currencyCode: string) {
