@@ -35,3 +35,4 @@
 - [x] About "get involved" bubble: burgundy background with pink border; "get involved" title and "join the list" button both pink pills with burgundy text.
 - [x] Product pages: show only the tagline (e.g. "add resistance to your plae"); dimensions and other specs hidden until "details" is clicked.
 - [x] Shop cards: the shorts card line should read only "get dressed to plae".
+- [x] Product details: keep the bullet formatting typed in Shopify — the site now shows the description's bullets and paragraph breaks as written in the admin.

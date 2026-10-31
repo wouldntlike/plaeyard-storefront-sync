@@ -10,6 +10,7 @@ export interface ShopifyProduct {
     id: string;
     title: string;
     description: string;
+    descriptionHtml: string;
     handle: string;
     availableForSale: boolean;
     priceRange: {
@@ -40,6 +41,7 @@ const PRODUCT_FIELDS = `
   id
   title
   description
+  descriptionHtml
   handle
   availableForSale
   priceRange { minVariantPrice { amount currencyCode } }
@@ -142,6 +144,131 @@ export function splitDescription(description: string) {
   return {
     tagline: text.slice(0, start).trim(),
     details: text.slice(start).trim(),
+  };
+}
+
+// Shopify stores descriptions as HTML: paragraphs plus the bullet lists typed
+// in the admin. The plain `description` field flattens all of that into one
+// run of text, so the product page reads the HTML and keeps the bullets.
+const ALLOWED_TAGS = new Set([
+  "p",
+  "br",
+  "ul",
+  "ol",
+  "li",
+  "strong",
+  "b",
+  "em",
+  "i",
+  "u",
+  "span",
+  "h3",
+  "h4",
+]);
+
+export function sanitizeHtml(html: string) {
+  return (html ?? "")
+    .replace(/<\s*(script|style)\b[\s\S]*?<\/\s*\1\s*>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<\/?\s*([a-zA-Z0-9]+)[^>]*>/g, (tag: string, name: string) => {
+      const clean = name.toLowerCase();
+      if (!ALLOWED_TAGS.has(clean)) return "";
+      return tag.startsWith("</") ? `</${clean}>` : `<${clean}>`;
+    });
+}
+
+type DescBlock = { tag: "p" | "ul" | "ol"; html: string };
+
+function toBlocks(html: string): DescBlock[] {
+  const clean = sanitizeHtml(html);
+  const blocks: DescBlock[] = [];
+  const re = /<(p|ul|ol)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  let match: RegExpExecArray | null;
+  let last = 0;
+  while ((match = re.exec(clean)) !== null) {
+    const stray = clean.slice(last, match.index).replace(/<[^>]*>/g, "").trim();
+    if (stray) blocks.push({ tag: "p", html: stray });
+    blocks.push({ tag: (match[1] ?? "p").toLowerCase() as DescBlock["tag"], html: match[2] ?? "" });
+    last = match.index + match[0].length;
+  }
+  const tail = clean.slice(last).replace(/<[^>]*>/g, "").trim();
+  if (tail) blocks.push({ tag: "p", html: tail });
+  return blocks;
+}
+
+function decodeEntities(text: string) {
+  return text
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&times;/gi, "×")
+    .replace(/&#(\d+);/g, (_m, n: string) => String.fromCharCode(Number(n)))
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&amp;/gi, "&");
+}
+
+function blockText(html: string) {
+  return decodeEntities(html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]*>/g, " "));
+}
+
+// Whitespace and letter case never matter when matching a block back to the
+// plain-text tagline, so both are dropped before comparing.
+function key(text: string) {
+  return text.replace(/\s+/g, "").toLowerCase();
+}
+
+function escapeHtml(text: string) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function toParagraphs(text: string) {
+  return text
+    .split(/\n+/)
+    .filter((line) => line.trim())
+    .map((line) => `<p>${escapeHtml(line.trim())}</p>`)
+    .join("");
+}
+
+export function splitDescriptionRich(
+  descriptionHtml: string | undefined,
+  description: string,
+) {
+  const plain = splitDescription(description ?? "");
+  const blocks = toBlocks(descriptionHtml ?? "");
+
+  if (!blocks.length) {
+    return {
+      ...plain,
+      taglineHtml: toParagraphs(plain.tagline),
+      detailsHtml: toParagraphs(plain.details),
+    };
+  }
+
+  // Walk blocks while their text still makes up the plain-text tagline; the
+  // first block that doesn't is where the specs (and the bullets) begin.
+  const target = key(plain.tagline);
+  let consumed = "";
+  let split = 0;
+  let index = 0;
+  for (const block of blocks) {
+    index += 1;
+    const text = key(blockText(block.html));
+    if (!text) continue;
+    if (!target.startsWith(consumed + text)) break;
+    consumed += text;
+    split = index;
+  }
+
+  const hasText = (block: DescBlock) => key(blockText(block.html)) !== "";
+  const render = (list: DescBlock[]) =>
+    list.map((block) => `<${block.tag}>${block.html}</${block.tag}>`).join("");
+
+  return {
+    tagline: plain.tagline,
+    details: plain.details,
+    taglineHtml: render(blocks.slice(0, split).filter(hasText)),
+    detailsHtml: render(blocks.slice(split).filter(hasText)),
   };
 }
 

@@ -11,7 +11,7 @@ import {
   colorSlug,
   fetchProduct,
   formatPrice,
-  splitDescription,
+  splitDescriptionRich,
 } from "@/lib/shopify";
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
@@ -65,9 +65,9 @@ function ProductPage() {
   const [detailsOpen, setDetailsOpen] = useState(false);
 
   const node = data?.node;
-  const { tagline, details } = useMemo(
-    () => splitDescription(node?.description ?? ""),
-    [node?.description],
+  const { taglineHtml, detailsHtml } = useMemo(
+    () => splitDescriptionRich(node?.descriptionHtml, node?.description ?? ""),
+    [node?.descriptionHtml, node?.description],
   );
   const variants = useMemo(() => node?.variants.edges.map((e) => e.node) ?? [], [node]);
   const variant =
@@ -194,11 +194,14 @@ function ProductPage() {
                   )}
             </p>
 
-            {tagline && (
-              <p className="mt-6 text-sm leading-relaxed text-plum/70">{tagline}</p>
+            {taglineHtml && (
+              <div
+                className="mt-6 text-sm leading-relaxed text-plum/70 [&_p+p]:mt-3"
+                dangerouslySetInnerHTML={{ __html: taglineHtml }}
+              />
             )}
 
-            {details && (
+            {detailsHtml && (
               <div className="mt-5 border-t border-plum/10 pt-4">
                 <button
                   type="button"
@@ -215,13 +218,12 @@ function ProductPage() {
                     )}
                   />
                 </button>
-                <p
+                <div
                   id="product-details"
                   hidden={!detailsOpen}
-                  className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-plum/70"
-                >
-                  {details}
-                </p>
+                  className="mt-3 text-sm leading-relaxed text-plum/70 [&_li]:marker:text-plum/40 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul>li+li]:mt-1"
+                  dangerouslySetInnerHTML={{ __html: detailsHtml }}
+                />
               </div>
             )}
 
