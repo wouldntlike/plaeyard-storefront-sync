@@ -10,6 +10,7 @@ import { colorLabel, colorSlug, fetchProduct, formatPrice } from "@/lib/shopify"
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
 
+const DOT_ORDER = ["pink", "burgundy", "cream"];
 const SWATCH_CLASS: Record<string, string> = {
   pink: "bg-blush",
   burgundy: "bg-plum",
@@ -192,7 +193,13 @@ function ProductPage() {
                   {soldOut ? " (coming soon)" : ""}
                 </p>
                 <div className="mt-3 flex gap-3" role="radiogroup" aria-label="color">
-                  {variants.map((v) => {
+                  {[...variants]
+                    .sort(
+                      (a, b) =>
+                        (DOT_ORDER.indexOf(colorLabel(a.title)) + 1 || 99) -
+                        (DOT_ORDER.indexOf(colorLabel(b.title)) + 1 || 99),
+                    )
+                    .map((v) => {
                     const label = colorLabel(v.title);
                     const active = v.id === variant?.id;
                     return (
