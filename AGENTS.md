@@ -10,4 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Public storefront routes render the shared coming-soon gate; `?preview=store` enables the complete store for the current browser session so launch mode can be reversed without removing storefront code.
+- Header search uses live Shopify products and a public-page keyword index in `src/lib/site-search.ts`; keep matching logic separate from the dialog so search can be tested without rendering and no product catalog is hardcoded.
 - Find-your-plae questionnaire submissions are anonymous and stored in `public.plae_submissions` via `src/lib/quiz.functions.ts` (never Klaviyo — Klaviyo is newsletter-only). Admin reads go through `src/lib/admin.functions.ts`, which checks `has_role(auth.uid(), 'admin')`; the dashboard lives at `/admin` under `_authenticated/`. Admin access is granted by inserting into `public.user_roles`.

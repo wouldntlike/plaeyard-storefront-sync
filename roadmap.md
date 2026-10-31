@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Header search: type keywords to find live products, selected bottle colors, and public site pages.
+
 - [x] plae me? bubble: burgundy with pink text, flips to pink with burgundy text on hover.
 
 - [ ] Give the plae sweatshort photo the same background color as the mat and bottle photos (target color from user's uploaded IMG_9565.jpg), then save it to the Shopify product.
