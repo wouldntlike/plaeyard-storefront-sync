@@ -10,9 +10,10 @@ import { colorLabel, colorSlug, fetchProduct, formatPrice } from "@/lib/shopify"
 import { useCartStore } from "@/stores/cartStore";
 import { cn } from "@/lib/utils";
 
-const DOT_ORDER = ["pink", "burgundy", "cream"];
+const DOT_ORDER = ["pink", "raspberry", "cream"];
 const SWATCH_CLASS: Record<string, string> = {
   pink: "bg-blush",
+  raspberry: "bg-plum",
   burgundy: "bg-plum",
   cream: "bg-cream",
 };
@@ -223,9 +224,11 @@ function ProductPage() {
                 </div>
               </div>
             ) : (
-              colorOption && colorOption.values.length > 1 && (
+              colorOption && colorOption.values.length > 0 && (
                 <div className="mt-8">
-                  <p className="label-caps text-[10px] text-plum/50">{colorOption.name}</p>
+                  <p className="label-caps text-[10px] text-plum/50">
+                    {colorLabel(colorOption.name)}
+                  </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {variants.map((v) => (
                       <button
@@ -239,7 +242,7 @@ function ProductPage() {
                           !v.availableForSale && "opacity-45",
                         )}
                       >
-                        {v.title}
+                        {colorLabel(v.title)}
                       </button>
                     ))}
                   </div>
