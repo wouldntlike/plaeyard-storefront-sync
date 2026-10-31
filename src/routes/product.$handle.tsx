@@ -242,7 +242,7 @@ function ProductPage() {
                           !v.availableForSale && "opacity-45",
                         )}
                       >
-                        {v.title}
+                        {colorLabel(v.title)}
                       </button>
                     ))}
                   </div>
