@@ -201,14 +201,10 @@ function MeetTheFounder() {
         </div>
       </Bubble>
       <Bubble title="why i started plaeyard" support="i want to see how you plae.">
-        <p>
-          I created plaeyard to share what movement has given me, but i don't want this story to
-          end with mine. I want to see how <em>you</em> plae. I want to know what <em>plae</em>{" "}
-          means to you.
+        <p className="whitespace-pre-wrap">
+          {"I created plaeyard to share what movement has given me, but I don't want this story to end with mine. I want to see how you plae and hear what it means to you.\u00a0\n\nI want to know what you love, what you're curious about and what you find when you give yourself room to try. My hope is that you find something here that becomes part of your own story, whether that's a way to move, people to grow with or the encouragement to begin.\u00a0\n\nThat's the playground I want to build. Somewhere we can learn from each other and find something positive in the process. Somewhere we can have Faith, find joy, and keep plaeying, even while we're still figuring things out.\u00a0\n\n"}
         </p>
-        <p>
-          even through the process, we're allowed to have faith, find joy, and keep playing.
-        </p>
+        <p>{"\n"}</p>
       </Bubble>
       <Bubble dark>
         <p className="text-display whitespace-pre-wrap text-xl font-bold text-blush sm:text-2xl">
