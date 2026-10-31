@@ -118,7 +118,7 @@ function OurWorld() {
       >
         <p className="whitespace-pre-wrap">
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
-          {"\n\nWe're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.\u00a0\n\nThe foundation to keep becoming with people to share it with.\u00a0\nBring your own way to plae.\u00a0\n"}
+          {"\n\nWe're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. This is your playground to learn about yourself and grow through every season you're in.\u00a0\n\nThe foundation to keep becoming with people to share it with.\u00a0\nBring your own way to plae.\u00a0\n"}
         </p>
       </Bubble>
       <Bubble title="what we create">
