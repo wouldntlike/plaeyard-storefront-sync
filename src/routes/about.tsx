@@ -35,6 +35,10 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
+// Changes every time this file reloads during editing, so the panels are
+// rebuilt from scratch instead of patching text the editor already touched.
+const CONTENT_VERSION = Date.now();
+
 function Bubble({
   title,
   support,
@@ -337,7 +341,7 @@ function About() {
             const isActive = tab.id === active;
             return (
               <div
-                key={tab.id}
+                key={`${tab.id}-${CONTENT_VERSION}`}
                 role="tabpanel"
                 id={`panel-${tab.id}`}
                 aria-labelledby={`tab-${tab.id}`}
