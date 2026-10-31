@@ -245,19 +245,16 @@ export function splitDescriptionRich(
     };
   }
 
-  // Walk blocks while their text still makes up the plain-text tagline; the
-  // first block that doesn't is where the specs (and the bullets) begin.
-  const target = key(plain.tagline);
-  let consumed = "";
+  // The tagline is the first paragraph the user wrote; everything after it —
+  // a second paragraph, the bullet lists, a care note — sits behind "details".
   let split = 0;
   let index = 0;
   for (const block of blocks) {
     index += 1;
-    const text = key(blockText(block.html));
-    if (!text) continue;
-    if (!target.startsWith(consumed + text)) break;
-    consumed += text;
-    split = index;
+    if (block.tag === "p" && key(blockText(block.html)) !== "") {
+      split = index;
+      break;
+    }
   }
 
   const hasText = (block: DescBlock) => key(blockText(block.html)) !== "";
