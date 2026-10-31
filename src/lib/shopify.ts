@@ -200,7 +200,8 @@ export async function fetchCollection(handle: string): Promise<{
 
 // Customer-facing color names for variant titles stored in Shopify.
 const COLOR_LABELS: Record<string, string> = {
-  "plae berry": "burgundy",
+  "plae berry": "raspberry",
+  burgundy: "raspberry",
   beige: "cream",
   pink: "pink",
 };
@@ -214,7 +215,7 @@ export function colorSlug(variantTitle: string) {
 
 // Products whose colors each get their own card on listing pages.
 const SPLIT_BY_COLOR = (handle: string) => handle.startsWith("plae-bottle");
-const SPLIT_ORDER = ["pink", "burgundy", "cream"];
+const SPLIT_ORDER = ["pink", "raspberry", "cream"];
 
 export function expandColorCards(products: ShopifyProduct[]): ShopifyProduct[] {
   return products.flatMap((p) => {
