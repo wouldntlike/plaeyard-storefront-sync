@@ -104,6 +104,14 @@ function OurWorld() {
   return (
     <>
       <Bubble
+        title="what plae means"
+        support="we're all learning how to plae."
+      >
+        <p className="whitespace-pre-wrap">
+          {"To us, plae means giving yourself room to figure things out.\u00a0Trying, adjusting, starting again and making something your own.\u00a0 In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's. And as you grow into the person you want to be, what works for you may change, too.\u00a0\u00a0\n\nGive yourself permission to explore, enjoy the process and\u00a0 keep learning about yourself along the way. Movement should feel like plae. Your playground to explore movement and challenge yourself in your own way.\u00a0\n \nThe world is your plaeyard. Plae with it. Find your way.\u00a0 \n"}
+        </p>
+      </Bubble>
+      <Bubble
         title="your playground of movement "
         support="come as you are, see where it takes you."
         supportNowrap
@@ -111,14 +119,6 @@ function OurWorld() {
         <p className="whitespace-pre-wrap">
           Plaeyard is a community built around discovering what <em>plae</em> means to you.
           {"\n\nWe're creating a place to explore movement and find something you want to keep coming back to. Somewhere where you can feel welcomed while you're still becoming, appreciate where you are, and be proud of where you're headed. Your way of moving will change with the seasons of your life. This is your playground to learn about yourself and grow through every season you're in.\u00a0\n\nThe foundation to keep becoming with people to share it with.\u00a0\nBring your own way to plae.\u00a0\n"}
-        </p>
-      </Bubble>
-      <Bubble
-        title="what plae means"
-        support="we're all learning how to plae."
-      >
-        <p className="whitespace-pre-wrap">
-          {"To us, plae means giving yourself room to figure things out.\u00a0Trying, adjusting, starting again and making something your own.\u00a0 In movement and in life, you discover what works for you by plaeying with it. Your way may look different from someone else's. And as you grow into the person you want to be, what works for you may change, too.\u00a0\u00a0\n\nGive yourself permission to explore, enjoy the process and\u00a0 keep learning about yourself along the way. Movement should feel like plae. Your playground to explore movement and challenge yourself in your own way.\u00a0\n \nThe world is your plaeyard. Plae with it. Find your way.\u00a0 \n"}
         </p>
       </Bubble>
       <Bubble title="what we create">
