@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
 import { useCartStore } from "@/stores/cartStore";
 import { MarqueeBar } from "./MarqueeBar";
+import { SiteSearch } from "./SiteSearch";
 
 const MENU_LINKS = [
   { label: "about", to: "/about" },
@@ -72,13 +73,7 @@ export function SiteHeader() {
           </Link>
 
           <div className="flex flex-1 items-center justify-end gap-1">
-            <Link
-              to="/shop"
-              aria-label="Search"
-              className="flex size-10 items-center justify-center rounded-full text-plum transition-colors hover:bg-plum/5"
-            >
-              <Search className="size-[18px]" />
-            </Link>
+            <SiteSearch onOpen={() => setMenuOpen(false)} />
             <button
               onClick={() => setOpen(true)}
               aria-label="Open cart"
