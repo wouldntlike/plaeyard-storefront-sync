@@ -36,3 +36,4 @@
 - [x] Product pages: show only the tagline (e.g. "add resistance to your plae"); dimensions and other specs hidden until "details" is clicked.
 - [x] Shop cards: the shorts card line should read only "get dressed to plae".
 - [x] Product details: keep the bullet formatting typed in Shopify — the site now shows the description's bullets and paragraph breaks as written in the admin.
+- [x] Tote: "finished with our burgundy plaeyard logo on pink" moved to the top of the details panel; only "take your plae with you." stays under the product name. Same rule now applies to every product: first paragraph shows, the rest sits behind "details".
