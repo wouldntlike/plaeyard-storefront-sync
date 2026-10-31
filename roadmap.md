@@ -33,3 +33,5 @@
 - [x] About founder photo: shift the crop so more of the mirror shows and less of the floor.
 - [x] About "what we create" bubble: removed the italic line that repeated the paragraph's closing sentence, so "you can always come back to your foundation." shows once.
 - [x] About "get involved" bubble: burgundy background with pink border; "get involved" title and "join the list" button both pink pills with burgundy text.
+- [x] Product pages: show only the tagline (e.g. "add resistance to your plae"); dimensions and other specs hidden until "details" is clicked.
+- [x] Shop cards: the shorts card line should read only "get dressed to plae".
