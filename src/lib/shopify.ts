@@ -234,7 +234,7 @@ export function expandColorCards(products: ShopifyProduct[]): ShopifyProduct[] {
           node: {
             ...p.node,
             id: `${p.node.id}:${v.id}`,
-            title: `${p.node.title} — ${colorLabel(v.title)}`,
+            title: colorLabel(v.title) === "pink" ? "plae bottle" : "plae bottle\u00a0",
             availableForSale: v.availableForSale,
             priceRange: { minVariantPrice: v.price },
             images: { edges: v.image ? [{ node: v.image }, ...rest] : p.node.images.edges },
