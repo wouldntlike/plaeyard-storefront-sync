@@ -1,11 +1,14 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { SHOPIFY_STORE_PERMANENT_DOMAIN, storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import {
+  SHOPIFY_STORE_PERMANENT_DOMAIN,
+  storefrontApiRequest,
+  type ShopifyProduct,
+} from "@/lib/shopify";
 
 export interface CartItem {
   lineId: string | null;
   product: ShopifyProduct;
-  j;
   variantId: string;
   variantTitle: string;
   price: { amount: string; currencyCode: string };
@@ -79,7 +82,9 @@ type UserError = { field: string[] | null; message: string };
 
 function isCartNotFoundError(userErrors: UserError[]): boolean {
   return userErrors.some(
-    (e) => e.message.toLowerCase().includes("cart not found") || e.message.toLowerCase().includes("does not exist"),
+    (e) =>
+      e.message.toLowerCase().includes("cart not found") ||
+      e.message.toLowerCase().includes("does not exist"),
   );
 }
 
@@ -122,7 +127,8 @@ async function addLineToShopifyCart(
 
   const lines = data?.data?.cartLinesAdd?.cart?.lines?.edges || [];
   const newLine = lines.find(
-    (l: { node: { id: string; merchandise: { id: string } } }) => l.node.merchandise.id === item.variantId,
+    (l: { node: { id: string; merchandise: { id: string } } }) =>
+      l.node.merchandise.id === item.variantId,
   );
   return { success: true, lineId: newLine?.node?.id };
 }
@@ -214,7 +220,9 @@ export const useCartStore = create<CartStore>()(
             if (result.success) {
               const currentItems = get().items;
               set({
-                items: currentItems.map((i) => (i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i)),
+                items: currentItems.map((i) =>
+                  i.variantId === item.variantId ? { ...i, quantity: newQuantity } : i,
+                ),
               });
             } else if (result.cartNotFound) {
               clearCart();
