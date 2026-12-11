@@ -31,7 +31,7 @@ export function SiteFooter() {
             src={wordmarkSrc}
             alt="plaeyard"
             aspect={1400 / 391}
-            ink="#36151c"
+            ink="#000000"
             warm="#e395a6"
             dotGap={6}
             radius={80}
