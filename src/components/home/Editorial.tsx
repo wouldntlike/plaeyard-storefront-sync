@@ -9,6 +9,11 @@ import valuesVideo from "@/assets/values-background.mp4.asset.json";
 import beachPhoto from "@/assets/hero-beach.jpg";
 import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
 import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
+import igMatSquat from "@/assets/community/ig-mat-squat.jpg";
+import igBottles from "@/assets/community/ig-bottles.jpg";
+import igReformer from "@/assets/community/ig-reformer.jpg";
+import igPuzzle from "@/assets/community/ig-puzzle.jpg";
+import igLaptop from "@/assets/community/ig-laptop.jpg";
 
 const INSTAGRAM = "https://www.instagram.com/plaeyard/";
 
@@ -122,12 +127,33 @@ export function LineupBanner() {
 }
 
 /* ── "you + plaeyard": community photos with progress bar ────────────── */
+// Photos from @plaeyard on Instagram; each tile opens its post.
 const COMMUNITY_SHOTS = [
-  { src: heroAsset.url, alt: "plum plaeyard mat carried outdoors" },
-  { src: founderPhoto.url, alt: "plaeyard founder mirror selfie" },
-  { src: tezzaPhoto.url, alt: "" },
-  { src: beachPhoto, alt: "" },
-  { src: sketchAsset.url, alt: "" },
+  {
+    src: igMatSquat,
+    alt: "Holding a rolled plum plaeyard mat in a studio",
+    href: "https://www.instagram.com/p/DdpCYJdltte/",
+  },
+  {
+    src: igBottles,
+    alt: "Pink, cream and raspberry plae bottles on a shelf",
+    href: "https://www.instagram.com/reel/DboAvMBBPEf/",
+  },
+  {
+    src: igReformer,
+    alt: "Sitting on a pilates reformer above a plaeyard mat",
+    href: "https://www.instagram.com/p/DdpCYJdltte/",
+  },
+  {
+    src: igPuzzle,
+    alt: "Laying out plaeyard letters on a plum mat",
+    href: "https://www.instagram.com/reel/DdaCcIcBni8/",
+  },
+  {
+    src: igLaptop,
+    alt: "plaeyard mat and laptop by the window",
+    href: "https://www.instagram.com/reel/Dezl4yYBHvi/",
+  },
 ];
 
 export function CommunityCarousel() {
@@ -171,19 +197,21 @@ export function CommunityCarousel() {
           ref={scroller}
           className="no-scrollbar mt-6 flex snap-x gap-4 overflow-x-auto scroll-px-6 px-6 sm:gap-5 sm:scroll-px-7 sm:px-7"
         >
-          {COMMUNITY_SHOTS.map((shot, i) => (
-            <div
-              key={i}
-              className="aspect-square w-[70vw] shrink-0 snap-start overflow-hidden rounded-[10px] bg-tile sm:w-[310px]"
+          {COMMUNITY_SHOTS.map((shot) => (
+            <a
+              key={shot.src}
+              href={shot.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group aspect-square w-[70vw] shrink-0 snap-start overflow-hidden rounded-[10px] bg-tile sm:w-[310px]"
             >
               <img
                 src={shot.src}
                 alt={shot.alt}
-                aria-hidden={!shot.alt}
                 loading="lazy"
-                className="size-full object-cover"
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
-            </div>
+            </a>
           ))}
         </div>
 
