@@ -62,7 +62,7 @@ export function EditorialBanner() {
 export function SplitFeature() {
   return (
     <Block>
-      <div className="frame grid bg-[#fae0ed] shadow-[0_2px_6px_rgba(56,21,33,0.06),0_18px_40px_-10px_rgba(56,21,33,0.22)] md:aspect-[17/10] md:grid-cols-2">
+      <div className="frame grid bg-[#fcf0f6] shadow-[0_2px_6px_rgba(56,21,33,0.06),0_18px_40px_-10px_rgba(56,21,33,0.22)] md:aspect-[17/10] md:grid-cols-2">
         <div className="order-2 flex min-h-0 flex-col p-7 text-plum sm:p-10 md:order-1">
           {/* product shot fills the space above the copy and never overlaps it */}
           <div className="relative h-[300px] min-h-0 md:h-auto md:flex-1">
