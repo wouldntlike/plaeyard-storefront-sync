@@ -37,7 +37,7 @@ function Index() {
   return (
     <SiteLayout overlayHeader>
       <section className="mx-3 mt-2 sm:mx-4">
-        <div className="frame relative isolate h-[calc(100svh-4.5rem)] min-h-[560px]">
+        <div className="frame relative isolate h-[78svh] min-h-[520px] sm:aspect-[17/10] sm:h-auto sm:min-h-0">
           <img
             src={heroPhoto}
             alt="Woman in pink and white athletic wear resting on a rolled plum plaeyard yoga mat"
