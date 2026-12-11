@@ -203,7 +203,7 @@ export function CommunityCarousel() {
               href={shot.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group aspect-square w-[70vw] shrink-0 snap-start overflow-hidden rounded-[10px] bg-tile sm:w-[310px]"
+              className="group aspect-square w-[70vw] shrink-0 snap-start overflow-hidden rounded-[10px] bg-tile outline-none focus-visible:ring-2 focus-visible:ring-plum/50 focus-visible:ring-offset-2 focus-visible:ring-offset-panel sm:w-[310px]"
             >
               <img
                 src={shot.src}
