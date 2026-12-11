@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
+import wordmarkSrc from "@/assets/plaeyard-wordmark-plum.png";
 import { EmailCapture } from "./EmailCapture";
 
 const COLLECTIONS = [

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
+import wordmarkSrc from "@/assets/plaeyard-wordmark-plum.png";
 import { useCartStore } from "@/stores/cartStore";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SiteSearch } from "./SiteSearch";
