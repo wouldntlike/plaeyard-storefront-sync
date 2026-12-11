@@ -33,7 +33,9 @@ export function EditorialBanner() {
         <div className="relative max-w-sm p-7 text-plum sm:p-12 md:max-w-md md:p-16">
           <h2 className="section-title sm:text-[2.1rem]">your foundation to plae</h2>
           <p className="mt-4 text-sm leading-relaxed text-plum/75">
-            made for wherever you move, the studio, the park, the living room floor.
+            Movement was never meant to look the same.
+            <br />
+            Plae with it. Make it yours.
           </p>
           <Link
             to="/collection/$handle"
