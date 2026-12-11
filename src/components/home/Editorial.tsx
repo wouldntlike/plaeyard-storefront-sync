@@ -10,6 +10,7 @@ import clothingPoster from "@/assets/clothing-banner-poster.jpg";
 import beachPhoto from "@/assets/hero-beach.jpg";
 import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
 import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
+import bottlesTrio from "@/assets/bottles-trio.jpg";
 import igMatSquat from "@/assets/community/ig-mat-squat.jpg";
 import igBottles from "@/assets/community/ig-bottles.jpg";
 import igReformer from "@/assets/community/ig-reformer.jpg";
@@ -62,8 +63,19 @@ export function SplitFeature() {
   return (
     <Block>
       <div className="frame grid bg-panel shadow-[0_2px_6px_rgba(56,21,33,0.06),0_18px_40px_-10px_rgba(56,21,33,0.22)] md:aspect-[17/10] md:grid-cols-2">
-        <div className="order-2 flex flex-col justify-end p-7 text-plum sm:p-10 md:order-1">
-          <h2 className="text-display text-3xl font-bold sm:text-[2.1rem]">
+        <div className="order-2 flex min-h-0 flex-col p-7 text-plum sm:p-10 md:order-1">
+          {/* product shot fills the space above the copy and never overlaps it */}
+          <div className="relative h-[300px] min-h-0 md:h-auto md:flex-1">
+            <img
+              src={bottlesTrio}
+              alt="Pink, cream and raspberry plae bottles"
+              loading="lazy"
+              width={863}
+              height={1100}
+              className="absolute inset-0 size-full object-contain mix-blend-multiply"
+            />
+          </div>
+          <h2 className="mt-6 text-display text-3xl font-bold sm:text-[2.1rem]">
             made for your next plae.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-plum/75">
