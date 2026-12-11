@@ -7,6 +7,7 @@ import tezzaPhoto from "@/assets/tezza-2240.jpg.asset.json";
 import sketchAsset from "@/assets/plaeyard-hero-sketch.png.asset.json";
 import valuesVideo from "@/assets/values-background.mp4.asset.json";
 import beachPhoto from "@/assets/hero-beach.jpg";
+import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
 
 const INSTAGRAM = "https://www.instagram.com/plaeyard/";
 
@@ -19,23 +20,25 @@ function Block({ children, className = "" }: { children: ReactNode; className?: 
 export function EditorialBanner() {
   return (
     <Block>
-      <div className="frame relative flex min-h-[460px] items-center justify-center bg-tile sm:min-h-[560px]">
+      <div className="frame relative h-[560px] bg-[#f4f4f4] sm:aspect-[3/2] sm:h-auto">
         <img
-          src={beachPhoto}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 size-full object-cover"
+          src={matUnfurlPhoto}
+          alt="Model in white leggings and pink sneakers unrolling a plum plaeyard mat"
+          loading="lazy"
+          width={2400}
+          height={1616}
+          className="absolute inset-0 size-full object-cover object-[62%_50%] sm:object-center"
         />
-        <div className="absolute inset-0 bg-plum/35" />
-        <div className="relative max-w-md px-6 text-center text-cream">
-          <h2 className="section-title">your foundation to plae</h2>
-          <p className="mt-4 text-sm leading-relaxed text-cream/90">
+        {/* copy sits in the empty white space, top-left */}
+        <div className="relative max-w-sm p-7 text-plum sm:p-12 md:max-w-md md:p-16">
+          <h2 className="section-title sm:text-[2.1rem]">your foundation to plae</h2>
+          <p className="mt-4 text-sm leading-relaxed text-plum/75">
             made for wherever you move, the studio, the park, the living room floor.
           </p>
           <Link
             to="/collection/$handle"
             params={{ handle: "mats" }}
-            className="pill-line mt-6 hover:bg-cream hover:text-plum"
+            className="pill-line mt-6 hover:bg-plum hover:text-cream"
           >
             shop mats
           </Link>
