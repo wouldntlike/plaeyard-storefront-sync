@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
+import heroPhoto from "@/assets/hero-plum-mat.jpg";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ProductRail } from "@/components/home/ProductRail";
 import {
@@ -39,11 +39,11 @@ function Index() {
       <section className="mx-3 mt-2 sm:mx-4">
         <div className="frame relative isolate h-[calc(100svh-4.5rem)] min-h-[560px]">
           <img
-            src={heroAsset.url}
-            alt="Woman in white athletic wear carrying a rolled plum plaeyard yoga mat with a pink strap outdoors by the water"
-            width={1920}
-            height={1824}
-            className="absolute inset-0 -z-10 size-full object-cover object-center"
+            src={heroPhoto}
+            alt="Woman in pink and white athletic wear resting on a rolled plum plaeyard yoga mat"
+            width={1320}
+            height={815}
+            className="absolute inset-0 -z-10 size-full object-cover object-[55%_40%]"
           />
           {/* soft top + bottom shade so the floating nav and copy stay readable */}
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-plum/35 via-transparent to-plum/45" />
