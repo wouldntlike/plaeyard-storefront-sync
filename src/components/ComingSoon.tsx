@@ -1,5 +1,5 @@
 import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
-import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
+import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
 import { EmailCapture } from "./EmailCapture";
 import { PasswordUnlock } from "./PasswordUnlock";
 
@@ -9,7 +9,7 @@ export function ComingSoon() {
       <img
         src={heroAsset.url}
         alt="woman carrying a rolled plaeyard mat by the water"
-        width={1920}
+        width={1400}
         height={1824}
         className="absolute inset-0 size-full object-cover object-center"
       />
@@ -17,10 +17,10 @@ export function ComingSoon() {
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-5 py-7 sm:px-8 sm:py-9">
         <img
-          src={wordmarkAsset.url}
+          src={wordmarkSrc}
           alt="plaeyard"
-          width={1920}
-          height={537}
+          width={1400}
+          height={391}
           className="h-8 w-auto self-center sm:h-10"
         />
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
+import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
 import { useCartStore } from "@/stores/cartStore";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { SiteSearch } from "./SiteSearch";
@@ -116,10 +116,10 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
             <Link to="/" className="shrink-0" aria-label="plaeyard home">
               <img
-                src={wordmarkAsset.url}
+                src={wordmarkSrc}
                 alt="plaeyard"
-                width={1920}
-                height={537}
+                width={1400}
+                height={391}
                 className="h-7 w-auto sm:h-8"
               />
             </Link>

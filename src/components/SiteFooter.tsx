@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import wordmarkAsset from "@/assets/plaeyard-wordmark.png.asset.json";
+import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
 import { EmailCapture } from "./EmailCapture";
 
 const COLLECTIONS = [
@@ -26,11 +26,11 @@ export function SiteFooter() {
       <div className="frame bg-panel text-plum">
         <div className="px-5 pt-8 pb-6 sm:px-10 sm:pt-12 sm:pb-10">
           <img
-            src={wordmarkAsset.url}
+            src={wordmarkSrc}
             alt="plaeyard"
             loading="lazy"
-            width={1920}
-            height={537}
+            width={1400}
+            height={391}
             className="mx-auto w-full max-w-none"
           />
         </div>
