@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import wordmarkSrc from "@/assets/plaeyard-wordmark-plum.png";
 import { EmailCapture } from "./EmailCapture";
-import { HalftoneLogo } from "./ui/halftone-logo";
 
 const COLLECTIONS = [
   { label: "mats", handle: "mats" },
@@ -20,25 +18,12 @@ const SUPPORT = [
   { label: "find your plae", to: "/find-your-plae" },
 ] as const;
 
-/** rhode-style footer: one inset panel, giant wordmark, then newsletter + link columns. */
+/** rhode-style footer: one inset panel with newsletter + link columns. */
 export function SiteFooter() {
   return (
     <footer id="site-footer" className="mx-3 mt-4 mb-3 sm:mx-4 sm:mt-6 sm:mb-4">
       <div className="frame bg-panel text-plum">
-        <div className="px-5 pt-8 pb-6 sm:px-10 sm:pt-12 sm:pb-10">
-          {/* halftone wordmark: dots part around the pointer, click sends a ripple */}
-          <HalftoneLogo
-            src={wordmarkSrc}
-            alt="plaeyard"
-            aspect={1400 / 391}
-            ink="#000000"
-            warm="#e395a6"
-            dotGap={6}
-            radius={80}
-          />
-        </div>
-
-        <div className="grid border-t border-plum/20 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div className="px-6 py-8 sm:px-9 md:border-r md:border-plum/20">
             <p className="text-sm">be the first to plae.</p>
             <p className="mt-3 max-w-xs text-sm text-plum/70">
