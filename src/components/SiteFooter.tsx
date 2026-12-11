@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import wordmarkSrc from "@/assets/plaeyard-wordmark-plum.png";
 import { EmailCapture } from "./EmailCapture";
+import { HalftoneLogo } from "./ui/halftone-logo";
 
 const COLLECTIONS = [
   { label: "mats", handle: "mats" },
@@ -25,13 +26,15 @@ export function SiteFooter() {
     <footer id="site-footer" className="mx-3 mt-4 mb-3 sm:mx-4 sm:mt-6 sm:mb-4">
       <div className="frame bg-panel text-plum">
         <div className="px-5 pt-8 pb-6 sm:px-10 sm:pt-12 sm:pb-10">
-          <img
+          {/* halftone wordmark: dots part around the pointer, click sends a ripple */}
+          <HalftoneLogo
             src={wordmarkSrc}
             alt="plaeyard"
-            loading="lazy"
-            width={1400}
-            height={391}
-            className="mx-auto w-full max-w-none"
+            aspect={1400 / 391}
+            ink="#36151c"
+            warm="#e395a6"
+            dotGap={6}
+            radius={80}
           />
         </div>
 
