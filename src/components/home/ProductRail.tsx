@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
@@ -125,9 +125,63 @@ function descriptor(description: string) {
   return (cut > 0 ? tagline.slice(0, cut) : tagline).trim().toLowerCase();
 }
 
+/**
+ * The colour along a photo's edges, so the card can be painted the same colour
+ * and the shot sits in it with no visible box. Falls back to null (card keeps
+ * its grey) if the image can't be read.
+ */
+function useEdgeColor(url: string | undefined) {
+  const [color, setColor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!url) return;
+    let alive = true;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const size = 48;
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, size, size);
+        const d = ctx.getImageData(0, 0, size, size).data;
+        let r = 0,
+          g = 0,
+          b = 0,
+          n = 0;
+        for (let i = 0; i < size; i++) {
+          // top row, left and right columns (bottom often has shadows/props)
+          for (const [x, y] of [
+            [i, 0],
+            [0, i],
+            [size - 1, i],
+          ] as const) {
+            const k = (y * size + x) * 4;
+            r += d[k] ?? 0;
+            g += d[k + 1] ?? 0;
+            b += d[k + 2] ?? 0;
+            n++;
+          }
+        }
+        if (alive) setColor(`rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`);
+      } catch {
+        /* cross-origin read blocked: keep the default tile colour */
+      }
+    };
+    img.src = url;
+    return () => {
+      alive = false;
+    };
+  }, [url]);
+  return color;
+}
+
 function RailCard({ product }: { product: ShopifyProduct }) {
   const node = product.node;
   const image = node.images.edges[0]?.node;
+  const edge = useEdgeColor(image?.url);
   const cardVariant = product.cardVariantId
     ? node.variants.edges.find((v) => v.node.id === product.cardVariantId)?.node
     : undefined;
@@ -164,7 +218,10 @@ function RailCard({ product }: { product: ShopifyProduct }) {
   const line = descriptor(node.description);
 
   return (
-    <article className="group frame relative flex w-[82vw] shrink-0 snap-start flex-col bg-tile text-plum sm:w-[400px]">
+    <article
+      className="group frame relative flex w-[82vw] shrink-0 snap-start flex-col bg-tile text-plum transition-colors duration-300 sm:w-[400px]"
+      style={edge ? { backgroundColor: edge } : undefined}
+    >
       <Link
         to="/product/$handle"
         params={{ handle: node.handle }}
@@ -188,7 +245,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
               src={image.url}
               alt={image.altText ?? node.title}
               loading="lazy"
-              className="size-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
+              className="photo-feather size-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex size-full items-center justify-center text-xs text-plum/40">
