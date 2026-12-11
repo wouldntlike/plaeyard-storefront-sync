@@ -80,7 +80,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           className={`transition-[background-color,box-shadow] duration-300 ${
             clear
               ? "bg-transparent"
-              : "bg-cream/90 shadow-[0_1px_0_0_rgba(56,21,33,0.06)] backdrop-blur-xl"
+              : "bg-white/90 shadow-[0_1px_0_0_rgba(56,21,33,0.06)] backdrop-blur-xl"
           }`}
         >
           <div

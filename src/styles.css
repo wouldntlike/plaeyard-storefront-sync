@@ -80,7 +80,7 @@
   --tile: oklch(0.955 0.006 40);
   --panel: oklch(0.94 0.012 50);
 
-  --background: oklch(0.9787 0.0051 48.69);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.2534 0.0577 0.45);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2534 0.0577 0.45);
