@@ -3,9 +3,8 @@
 // Halftone logo — adapted from the 21st "Halftone Wordmark Footer".
 // Instead of setting type, it prints an image (the plaeyard wordmark PNG) as a
 // field of dots: each dot is sized by how much of the logo covers its cell.
-// Move across it and the dots part around the pointer on springs, warming from
-// ink toward the warm colour as they're pushed off their place; click and a
-// shock ring runs through the word. One 2D canvas; sleeps when nothing moves
+// Move across it and the dots near the cursor get carried along with it on
+// springs, so the logo smears and wobbles back into shape. One 2D canvas; sleeps when nothing moves
 // and pauses when off-screen. Static under prefers-reduced-motion.
 
 import * as React from "react";
@@ -36,7 +35,11 @@ export function hwfRadius(coverage: number, gap: number) {
   return Math.sqrt(c) * gap * 0.56;
 }
 
-/** One spring step toward home, plus the push from a pointer at (px, py) within radius r. */
+/**
+ * One spring step toward home, plus a drag from the pointer: dots within radius
+ * r of (px, py) are carried along the pointer's last movement (mx, my), softly,
+ * so the logo smears and wobbles with the cursor instead of opening a hole.
+ */
 export function hwfStep(
   x: number,
   y: number,
@@ -47,18 +50,20 @@ export function hwfStep(
   px: number,
   py: number,
   r: number,
+  mx = 0,
+  my = 0,
 ) {
   const dx = x - px;
   const dy = y - py;
   const d2 = dx * dx + dy * dy;
   if (r > 0 && d2 < r * r) {
-    const d = Math.sqrt(d2) + 0.001;
-    const f = (1 - d / r) * 2.6;
-    vx += (dx / d) * f;
-    vy += (dy / d) * f;
+    const falloff = 1 - Math.sqrt(d2) / r;
+    const f = falloff * falloff * 0.35;
+    vx += mx * f;
+    vy += my * f;
   }
-  vx = (vx + (hx - x) * 0.05) * 0.84;
-  vy = (vy + (hy - y) * 0.05) * 0.84;
+  vx = (vx + (hx - x) * 0.06) * 0.86;
+  vy = (vy + (hy - y) * 0.06) * 0.86;
   return [x + vx, y + vy, vx, vy] as const;
 }
 
@@ -113,8 +118,6 @@ export function HalftoneLogo({
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const inkRgb = hwfHex(opts.current.ink) ?? [54, 21, 28];
-    const warmRgb = hwfHex(opts.current.warm) ?? [227, 149, 166];
 
     let w = 0;
     let h = 0;
@@ -125,7 +128,9 @@ export function HalftoneLogo({
     let visible = true;
     let awake = true;
     let alive = true;
-    let ring = { x: 0, y: 0, t: -1 };
+    // pointer movement since the last frame, eased so a flick fades out
+    let mx = 0;
+    let my = 0;
     // Flat array: x, y, vx, vy, hx, hy, r per dot.
     let dots = new Float32Array(0);
     let count = 0;
@@ -188,9 +193,8 @@ export function HalftoneLogo({
       ctx.clearRect(0, 0, w, h);
 
       const r = o.interactive && !reduced ? Math.max(0, o.radius) : 0;
-      const ringAge = ring.t < 0 ? 1e9 : now - ring.t;
-      const ringR = ringAge * 0.9;
       let moving = false;
+      ctx.fillStyle = o.ink;
 
       for (let i = 0; i < count; i++) {
         const j = i * 7;
@@ -201,18 +205,7 @@ export function HalftoneLogo({
         const hx = dots[j + 4]!;
         const hy = dots[j + 5]!;
         if (!reduced) {
-          if (ringAge < 900) {
-            const dx = hx - ring.x;
-            const dy = hy - ring.y;
-            const d = Math.sqrt(dx * dx + dy * dy) + 0.001;
-            const band = 1 - Math.min(1, Math.abs(d - ringR) / 26);
-            if (band > 0) {
-              const f = band * 3.2 * (1 - ringAge / 900);
-              vx += (dx / d) * f;
-              vy += (dy / d) * f;
-            }
-          }
-          [x, y, vx, vy] = hwfStep(x, y, vx, vy, hx, hy, px, py, r);
+          [x, y, vx, vy] = hwfStep(x, y, vx, vy, hx, hy, px, py, r, mx, my);
           if (Math.abs(vx) + Math.abs(vy) > 0.02 || Math.abs(x - hx) + Math.abs(y - hy) > 0.05) {
             moving = true;
           } else {
@@ -226,19 +219,14 @@ export function HalftoneLogo({
           dots[j + 2] = vx;
           dots[j + 3] = vy;
         }
-        const k = hwfWarmth(x, y, hx, hy, 28);
-        ctx.fillStyle =
-          k > 0.02
-            ? `rgb(${Math.round(inkRgb[0] + (warmRgb[0] - inkRgb[0]) * k)},${Math.round(
-                inkRgb[1] + (warmRgb[1] - inkRgb[1]) * k,
-              )},${Math.round(inkRgb[2] + (warmRgb[2] - inkRgb[2]) * k)})`
-            : o.ink;
         ctx.beginPath();
         ctx.arc(x, y, dots[j + 6]!, 0, 6.2832);
         ctx.fill();
       }
-      // Sleep once everything is home and nothing is pushing.
-      awake = moving || ringAge < 900 || px > -1e4;
+      mx *= 0.7;
+      my *= 0.7;
+      // Sleep once everything is home and the pointer has stopped.
+      awake = moving || Math.abs(mx) + Math.abs(my) > 0.05;
     };
 
     const loop = (now: number) => {
@@ -258,7 +246,14 @@ export function HalftoneLogo({
     };
     const onMove = (e: PointerEvent) => {
       if (!opts.current.interactive) return;
-      [px, py] = toLocal(e);
+      const [x, y] = toLocal(e);
+      if (px > -1e4) {
+        // clamp so a fast swipe nudges rather than flings
+        mx = Math.max(-40, Math.min(40, mx + (x - px)));
+        my = Math.max(-40, Math.min(40, my + (y - py)));
+      }
+      px = x;
+      py = y;
       wake();
     };
     const onLeave = () => {
@@ -266,13 +261,6 @@ export function HalftoneLogo({
       py = -1e5;
       wake();
     };
-    const onDown = (e: PointerEvent) => {
-      if (!opts.current.interactive || reduced) return;
-      const [x, y] = toLocal(e);
-      ring = { x, y, t: performance.now() };
-      wake();
-    };
-
     const relayout = () => {
       if (!alive) return;
       layout();
@@ -284,7 +272,6 @@ export function HalftoneLogo({
 
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerleave", onLeave);
-    root.addEventListener("pointerdown", onDown);
     const ro = new ResizeObserver(relayout);
     ro.observe(root);
     const io = new IntersectionObserver((entries) => {
@@ -301,7 +288,6 @@ export function HalftoneLogo({
       io.disconnect();
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
-      root.removeEventListener("pointerdown", onDown);
     };
   }, [src, ink, warm, dotGap]);
 
