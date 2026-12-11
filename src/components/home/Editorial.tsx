@@ -79,8 +79,7 @@ export function SplitFeature() {
             made for your next plae.
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-plum/75">
-            the plae bottle in pink, raspberry and cream. fill it, carry it, take it everywhere you
-            go.
+            Your bottle made for your next plae
           </p>
           <Link
             to="/collection/$handle"
