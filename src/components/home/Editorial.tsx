@@ -8,6 +8,7 @@ import sketchAsset from "@/assets/plaeyard-hero-sketch.png.asset.json";
 import valuesVideo from "@/assets/values-background.mp4.asset.json";
 import beachPhoto from "@/assets/hero-beach.jpg";
 import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
+import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
 
 const INSTAGRAM = "https://www.instagram.com/plaeyard/";
 
@@ -73,11 +74,12 @@ export function SplitFeature() {
         </div>
         <div className="order-1 aspect-[4/5] md:order-2 md:aspect-auto">
           <img
-            src={tezzaPhoto.url}
-            alt=""
-            aria-hidden
+            src={bottlesPhoto}
+            alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
             loading="lazy"
-            className="size-full object-cover"
+            width={1400}
+            height={2489}
+            className="size-full object-cover object-[50%_42%]"
           />
         </div>
       </div>
