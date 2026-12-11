@@ -5,7 +5,8 @@ import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
 import founderPhoto from "@/assets/plaeyard-founder-mirror.jpg.asset.json";
 import tezzaPhoto from "@/assets/tezza-2240.jpg.asset.json";
 import sketchAsset from "@/assets/plaeyard-hero-sketch.png.asset.json";
-import valuesVideo from "@/assets/values-background.mp4.asset.json";
+import clothingVideo from "@/assets/clothing-banner.mp4";
+import clothingPoster from "@/assets/clothing-banner-poster.jpg";
 import beachPhoto from "@/assets/hero-beach.jpg";
 import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
 import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
@@ -96,7 +97,7 @@ export function SplitFeature() {
 export function LineupBanner() {
   return (
     <Block>
-      <div className="frame relative min-h-[420px] bg-plum sm:min-h-[520px]">
+      <div className="frame relative h-[460px] bg-plum sm:aspect-[1078/542] sm:h-auto">
         <video
           aria-hidden="true"
           autoPlay
@@ -104,9 +105,10 @@ export function LineupBanner() {
           muted
           playsInline
           preload="metadata"
+          poster={clothingPoster}
           className="absolute inset-0 size-full object-cover"
         >
-          <source src={valuesVideo.url} type="video/mp4" />
+          <source src={clothingVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-plum/55 via-plum/10 to-transparent" />
         <div className="relative p-6 text-cream sm:p-8">
