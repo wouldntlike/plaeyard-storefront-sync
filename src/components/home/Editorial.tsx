@@ -55,8 +55,8 @@ export function EditorialBanner() {
 export function SplitFeature() {
   return (
     <Block>
-      <div className="frame grid bg-panel md:grid-cols-2">
-        <div className="order-2 flex flex-col justify-end p-7 text-plum sm:p-10 md:order-1 md:min-h-[620px]">
+      <div className="frame grid bg-panel md:aspect-[17/10] md:grid-cols-2">
+        <div className="order-2 flex flex-col justify-end p-7 text-plum sm:p-10 md:order-1">
           <h2 className="text-display text-3xl font-bold sm:text-[2.1rem]">
             made for your next plae.
           </h2>
@@ -72,14 +72,14 @@ export function SplitFeature() {
             shop bottles
           </Link>
         </div>
-        <div className="order-1 aspect-[4/5] md:order-2 md:aspect-auto">
+        <div className="relative order-1 aspect-[4/5] md:order-2 md:aspect-auto">
           <img
             src={bottlesPhoto}
             alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
             loading="lazy"
             width={1400}
             height={2489}
-            className="size-full object-cover object-[50%_42%]"
+            className="absolute inset-0 size-full object-cover object-[50%_42%]"
           />
         </div>
       </div>
