@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2, X } from "lucide-react";
 import { subscribeEmail } from "@/lib/customers.functions";
-import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
+import popupPhoto from "@/assets/popup-mat-hug.jpg";
 
 const STORAGE_KEY = "plaeyard-welcome-popup-seen";
 
@@ -72,9 +72,11 @@ export function WelcomePopup() {
         </button>
 
         <img
-          src={heroAsset.url}
-          alt="plaeyard mat"
-          className="aspect-[4/3.4] w-full object-cover"
+          src={popupPhoto}
+          alt="Model in a pink top hugging a rolled plum plaeyard mat"
+          width={900}
+          height={1350}
+          className="aspect-[4/3.4] w-full object-cover object-[50%_35%]"
         />
 
         <div className="px-6 pb-8 pt-6 text-center">
