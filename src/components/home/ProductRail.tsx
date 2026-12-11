@@ -130,8 +130,8 @@ function descriptor(description: string) {
  * and the shot sits in it with no visible box. Falls back to null (card keeps
  * its grey) if the image can't be read.
  */
-function useEdgeColor(url: string | undefined) {
-  const [color, setColor] = useState<string | null>(null);
+function useBackdropLift(url: string | undefined) {
+  const [lift, setLift] = useState(1);
   useEffect(() => {
     if (!url) return;
     let alive = true;
@@ -162,15 +162,15 @@ function useEdgeColor(url: string | undefined) {
           }
         }
         if (!bg.length) return;
-        // Pick a shade at the darker end of the backdrop: with mix-blend "darken"
-        // every lighter backdrop pixel then takes the card colour, so the photo's
-        // own background disappears into the card.
+        // Take a shade at the darker end of the backdrop and lift the photo just
+        // enough that it clears the card colour (#f5f5f5 = 245). With mix-blend
+        // "darken", every backdrop pixel lighter than the card then disappears.
         bg.sort((p, q) => p[0] + p[1] + p[2] - (q[0] + q[1] + q[2]));
         const [r, g, b] = bg[Math.floor(bg.length * 0.15)]!;
-        if (alive)
-          setColor(`rgb(${Math.max(0, r - 3)},${Math.max(0, g - 3)},${Math.max(0, b - 3)})`);
+        const darkest = Math.min(r, g, b);
+        if (alive) setLift(Math.min(1.15, Math.max(1, 249 / Math.max(1, darkest))));
       } catch {
-        /* cross-origin read blocked: keep the default tile colour */
+        /* cross-origin read blocked: no lift */
       }
     };
     img.src = url;
@@ -178,13 +178,13 @@ function useEdgeColor(url: string | undefined) {
       alive = false;
     };
   }, [url]);
-  return color;
+  return lift;
 }
 
 function RailCard({ product }: { product: ShopifyProduct }) {
   const node = product.node;
   const image = node.images.edges[0]?.node;
-  const edge = useEdgeColor(image?.url);
+  const lift = useBackdropLift(image?.url);
   const cardVariant = product.cardVariantId
     ? node.variants.edges.find((v) => v.node.id === product.cardVariantId)?.node
     : undefined;
@@ -221,10 +221,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
   const line = descriptor(node.description);
 
   return (
-    <article
-      className="group frame relative flex w-[82vw] shrink-0 snap-start flex-col bg-tile text-plum transition-colors duration-300 sm:w-[400px]"
-      style={edge ? { backgroundColor: edge } : undefined}
-    >
+    <article className="group frame relative flex w-[82vw] shrink-0 snap-start flex-col bg-[#f5f5f5] text-plum sm:w-[400px]">
       <Link
         to="/product/$handle"
         params={{ handle: node.handle }}
@@ -249,6 +246,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
               alt={image.altText ?? node.title}
               loading="lazy"
               className="size-full object-contain mix-blend-darken [clip-path:inset(1.5%_0_0_0)] transition-transform duration-500 group-hover:scale-[1.03]"
+              style={lift > 1 ? { filter: `brightness(${lift.toFixed(3)})` } : undefined}
             />
           ) : (
             <div className="flex size-full items-center justify-center text-xs text-plum/40">
