@@ -248,7 +248,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
               src={image.url}
               alt={image.altText ?? node.title}
               loading="lazy"
-              className="size-full object-contain mix-blend-darken transition-transform duration-500 group-hover:scale-[1.03]"
+              className="size-full object-contain mix-blend-darken [clip-path:inset(1.5%_0_0_0)] transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex size-full items-center justify-center text-xs text-plum/40">
