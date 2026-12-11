@@ -1,11 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
 import { SiteLayout } from "@/components/SiteLayout";
-import { CollectionRow } from "@/components/CollectionRow";
-import { CategoryTiles } from "@/components/CategoryTiles";
-import { ValuesSection } from "@/components/ValuesSection";
-import { NewsletterBand } from "@/components/NewsletterBand";
-import { PillButton } from "@/components/PillButton";
+import { ProductRail } from "@/components/home/ProductRail";
+import {
+  CommunityCarousel,
+  EditorialBanner,
+  LineupBanner,
+  SplitFeature,
+  ValuesSplit,
+} from "@/components/home/Editorial";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,8 +16,7 @@ export const Route = createFileRoute("/")({
       { title: "plaeyard - be the first to plae" },
       {
         name: "description",
-        content:
-          "plaeyard is coming soon. be the first to plae — join the list for early access.",
+        content: "plaeyard is coming soon. be the first to plae — join the list for early access.",
       },
       { property: "og:title", content: "plaeyard - be the first to plae" },
       {
@@ -28,43 +30,41 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Layout follows rhodeskin.com: inset rounded hero with the header floating on it,
+// product rail, editorial banner, split feature, second rail, wide banner,
+// community carousel, values split, panel footer.
 function Index() {
   return (
-    <SiteLayout>
-      <section className="relative isolate min-h-[78vh] overflow-hidden sm:min-h-[86vh]">
-
-
-        <img
-          src={heroAsset.url}
-          alt="Woman in white athletic wear carrying a rolled plum plaeyard yoga mat with a pink strap outdoors by the water"
-          width={1920}
-          height={1824}
-          className="absolute inset-0 size-full object-cover object-center"
-        />
-        <div className="hero-scrim absolute inset-0" />
-        <div className="relative mx-auto flex min-h-[78vh] max-w-7xl flex-col items-start justify-end px-4 pb-14 sm:min-h-[86vh] sm:px-6 sm:pb-20">
-          <div>
-            <h1 className="text-display whitespace-nowrap text-[clamp(1.15rem,4.05vw,3.2rem)] text-cream">
+    <SiteLayout overlayHeader>
+      <section className="mx-3 mt-2 sm:mx-4">
+        <div className="frame relative isolate h-[calc(100svh-4.5rem)] min-h-[560px]">
+          <img
+            src={heroAsset.url}
+            alt="Woman in white athletic wear carrying a rolled plum plaeyard yoga mat with a pink strap outdoors by the water"
+            width={1920}
+            height={1824}
+            className="absolute inset-0 -z-10 size-full object-cover object-center"
+          />
+          {/* soft top + bottom shade so the floating nav and copy stay readable */}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-plum/35 via-transparent to-plum/45" />
+          <div className="absolute bottom-0 left-0 p-6 text-cream sm:p-9">
+            <h1 className="text-display text-[1.75rem] font-medium tracking-tight normal-case sm:text-[2.1rem]">
               your playground of movement.
             </h1>
-            <p className="mt-1 max-w-2xl text-[1rem] font-medium text-cream/90 sm:text-[1.1rem]">
-              come as you are.{"\u00a0"}
-            </p>
-          </div>
-          <div className="mt-6">
-            <PillButton asChild variant="blushOutline" size="lg">
-              <Link to="/shop">shop the collection</Link>
-            </PillButton>
+            <Link to="/shop" className="pill-line mt-4 hover:bg-cream hover:text-plum">
+              shop the collection
+            </Link>
           </div>
         </div>
       </section>
 
-      <CollectionRow />
-      <CategoryTiles />
-      <ValuesSection />
-      <NewsletterBand />
+      <ProductRail title="inside the plaeyard" filter={(p) => p.node.availableForSale} />
+      <EditorialBanner />
+      <SplitFeature />
+      <ProductRail title="coming to plae" filter={(p) => !p.node.availableForSale} />
+      <LineupBanner />
+      <CommunityCarousel />
+      <ValuesSplit />
     </SiteLayout>
-
-
   );
 }

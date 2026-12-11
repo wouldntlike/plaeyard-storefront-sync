@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { CartDrawer } from "./CartDrawer";
 import { WelcomePopup } from "./WelcomePopup";
+import { AnnouncementBar } from "./AnnouncementBar";
 
 // product photos: block right-click "save image as" and drag-to-desktop.
 // a screenshot can never be stopped on the web, so this only removes the easy ways.
@@ -21,13 +22,21 @@ function useProtectImages() {
   }, []);
 }
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+export function SiteLayout({
+  children,
+  overlayHeader = false,
+}: {
+  children: ReactNode;
+  /** homepage: header floats over the hero (rhode-style) */
+  overlayHeader?: boolean;
+}) {
   useCartSync();
   useProtectImages();
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
+      {overlayHeader && <AnnouncementBar />}
+      <SiteHeader overlay={overlayHeader} />
       <main className="flex-1">{children}</main>
       <SiteFooter />
       <CartDrawer />
