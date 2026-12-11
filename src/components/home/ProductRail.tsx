@@ -147,25 +147,28 @@ function useEdgeColor(url: string | undefined) {
         if (!ctx) return;
         ctx.drawImage(img, 0, 0, size, size);
         const d = ctx.getImageData(0, 0, size, size).data;
-        let r = 0,
-          g = 0,
-          b = 0,
-          n = 0;
+        // Background pixels along all four edges (skip anything dark: that's product).
+        const bg: [number, number, number][] = [];
         for (let i = 0; i < size; i++) {
-          // top row, left and right columns (bottom often has shadows/props)
           for (const [x, y] of [
             [i, 0],
+            [i, size - 1],
             [0, i],
             [size - 1, i],
           ] as const) {
             const k = (y * size + x) * 4;
-            r += d[k] ?? 0;
-            g += d[k + 1] ?? 0;
-            b += d[k + 2] ?? 0;
-            n++;
+            const px: [number, number, number] = [d[k] ?? 0, d[k + 1] ?? 0, d[k + 2] ?? 0];
+            if (px[0] + px[1] + px[2] > 3 * 185) bg.push(px);
           }
         }
-        if (alive) setColor(`rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`);
+        if (!bg.length) return;
+        // Pick a shade at the darker end of the backdrop: with mix-blend "darken"
+        // every lighter backdrop pixel then takes the card colour, so the photo's
+        // own background disappears into the card.
+        bg.sort((p, q) => p[0] + p[1] + p[2] - (q[0] + q[1] + q[2]));
+        const [r, g, b] = bg[Math.floor(bg.length * 0.15)]!;
+        if (alive)
+          setColor(`rgb(${Math.max(0, r - 3)},${Math.max(0, g - 3)},${Math.max(0, b - 3)})`);
       } catch {
         /* cross-origin read blocked: keep the default tile colour */
       }
@@ -245,7 +248,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
               src={image.url}
               alt={image.altText ?? node.title}
               loading="lazy"
-              className="photo-feather size-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+              className="size-full object-contain mix-blend-darken transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="flex size-full items-center justify-center text-xs text-plum/40">
