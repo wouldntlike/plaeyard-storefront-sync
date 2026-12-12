@@ -1,8 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-const SHOPIFY_API_VERSION = "2025-07";
-const SHOP_DOMAIN = "rttq6t-id.myshopify.com";
+import { SHOPIFY_API_VERSION, SHOPIFY_STORE_PERMANENT_DOMAIN as SHOP_DOMAIN } from "./shopify";
 
 const CUSTOMER_CREATE = `
   mutation customerCreate($input: CustomerInput!) {
