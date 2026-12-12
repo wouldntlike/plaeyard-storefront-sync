@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { ValuesSection } from "@/components/ValuesSection";
 import { PillButton } from "@/components/PillButton";
+import { Bubble } from "@/components/Bubble";
 import founderPhoto from "@/assets/plaeyard-founder-mirror.jpg.asset.json";
 
 export const Route = createFileRoute("/about")({
@@ -38,67 +39,6 @@ type TabId = (typeof TABS)[number]["id"];
 // Changes every time this file reloads during editing, so the panels are
 // rebuilt from scratch instead of patching text the editor already touched.
 const CONTENT_VERSION = Date.now();
-
-function Bubble({
-  title,
-  support,
-  supportNowrap,
-  children,
-  dark,
-  outline,
-}: {
-  title?: string;
-  support?: ReactNode;
-  supportNowrap?: boolean;
-  children: ReactNode;
-  dark?: boolean;
-  outline?: boolean;
-}) {
-  if (dark) {
-    return (
-      <section className="rounded-[28px] border-2 border-blush bg-plum p-6 text-blush shadow-card sm:p-10">
-        {children}
-      </section>
-    );
-  }
-  return (
-    <section
-      className={`rounded-[28px] p-6 shadow-card sm:p-10 ${
-        outline ? "border-2 border-blush bg-transparent" : "bg-blush-soft"
-      }`}
-    >
-      {title && (
-        <h2
-          className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${
-            outline ? "bg-blush text-plum" : "bg-plum text-blush"
-          }`}
-        >
-          {title}
-        </h2>
-      )}
-      {support && (
-        <p
-          className={`mt-4 font-semibold italic leading-snug ${
-            outline ? "text-blush" : "text-plum"
-          } ${
-            supportNowrap
-              ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
-              : "text-[13px] sm:text-[15px]"
-          }`}
-        >
-          {support}
-        </p>
-      )}
-      <div
-        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed sm:text-[18px] ${
-          outline ? "text-blush" : "text-plum/80"
-        }`}
-      >
-        {children}
-      </div>
-    </section>
-  );
-}
 
 function OurWorld() {
   return (
