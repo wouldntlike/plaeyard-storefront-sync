@@ -74,21 +74,12 @@ export function EditorialBanner() {
   );
 }
 
-/* ── bottles: same layout, copy in the top-right over the wall ───────── */
+/* ── bottles: the whole photo, uncropped, beside its own copy panel ──── */
 export function SplitFeature() {
   return (
     <Block>
-      <div className="frame relative h-[560px] bg-white sm:aspect-[3/2] sm:h-auto">
-        <img
-          src={bottlesPhoto}
-          alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
-          loading="lazy"
-          width={1400}
-          height={2489}
-          className={`${BANNER_IMG} object-[50%_18%] sm:object-[50%_28%]`}
-        />
-        <CornerHaze side="right" rgb="255,255,255" />
-        <div className="relative p-7 text-plum sm:ml-auto sm:w-[40%] sm:p-8 sm:pl-0 lg:p-14 lg:pl-0">
+      <div className="frame flex flex-col bg-[#fcf0f6] sm:aspect-[3/2] sm:flex-row">
+        <div className="order-2 flex min-w-0 flex-1 flex-col justify-end p-7 text-plum sm:order-1 sm:p-8 lg:p-14">
           <h2 className="section-title lg:text-[2.1rem]">made for your next plae.</h2>
           <p className="mt-3 text-sm leading-relaxed text-plum/85">
             Your bottle made for your next plae
@@ -96,11 +87,20 @@ export function SplitFeature() {
           <Link
             to="/collection/$handle"
             params={{ handle: "water-bottles" }}
-            className="pill-line mt-5 hover:bg-plum hover:text-cream"
+            className="pill-line mt-5 self-start hover:bg-plum hover:text-cream"
           >
             shop bottles
           </Link>
         </div>
+        {/* full photo: natural shape on phones, full card height on larger screens */}
+        <img
+          src={bottlesPhoto}
+          alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
+          loading="lazy"
+          width={1400}
+          height={2489}
+          className="order-1 block h-auto w-full sm:order-2 sm:h-full sm:w-auto sm:shrink-0"
+        />
       </div>
     </Block>
   );
