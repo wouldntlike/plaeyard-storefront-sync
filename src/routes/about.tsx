@@ -350,7 +350,7 @@ function About() {
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
           <h1 className="text-display text-4xl text-blush sm:text-5xl">About Plaeyard</h1>
-          <div className="mx-auto w-full mt-8 max-w-md overflow-hidden rounded-[28px] border-2 border-blush bg-cream shadow-card">
+          <div className="mx-auto mt-8 w-full max-w-[224px] overflow-hidden rounded-[20px] border-2 border-blush bg-cream shadow-card">
             <img
               src={founderPhoto}
               alt="Alyssa, founder of plaeyard, holding a cream plae bottle"
