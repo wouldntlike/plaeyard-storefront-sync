@@ -98,7 +98,7 @@ export function HalftoneLogo({
   src,
   alt,
   aspect,
-  ink = "#36151c",
+  ink = "#612638",
   warm = "#e395a6",
   dotGap = 6,
   radius = 80,
