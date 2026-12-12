@@ -194,10 +194,8 @@ function useBackdropLift(url: string | undefined) {
 function RailCard({ product }: { product: ShopifyProduct }) {
   const node = product.node;
   const variants = node.variants.edges.map((e) => e.node);
-  // Colour variants (only when the product has a Color option with 2+ values)
-  const hasColors = node.options.some(
-    (o) => o.name.toLowerCase() === "color" && o.values.length > 1,
-  );
+  // Colour variants: 2+ variants whose names are colours we have swatches for
+  const hasColors = variants.length > 1 && variants.every((v) => colorLabel(v.title) in SWATCH);
   const colorVariants = hasColors
     ? [...variants].sort(
         (a, b) =>
