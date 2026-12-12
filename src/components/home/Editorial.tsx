@@ -123,8 +123,8 @@ export function LineupBanner() {
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-plum/55 via-plum/10 to-transparent" />
         <div className="relative p-6 text-cream sm:p-8">
-          <h2 className="text-display text-3xl font-medium tracking-tight sm:text-[2.6rem]">
-            get dressed to plae.
+          <h2 className="text-display text-3xl font-medium tracking-tight normal-case sm:text-[2.6rem]">
+            A place to Plae
           </h2>
           <Link
             to="/collection/$handle"
