@@ -23,6 +23,24 @@ function Block({ children, className = "" }: { children: ReactNode; className?: 
 }
 
 /* ── full-width image banner, copy centred ───────────────────────────── */
+// Soft light haze in one top corner so copy stays readable over the photo (sm+).
+function CornerHaze({ side, rgb }: { side: "left" | "right"; rgb: string }) {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 hidden sm:block"
+      style={{
+        backgroundImage: `radial-gradient(ellipse 54% 66% at ${side === "left" ? "0%" : "100%"} 0%, rgba(${rgb},0.97) 0%, rgba(${rgb},0.9) 60%, rgba(${rgb},0) 100%)`,
+      }}
+    />
+  );
+}
+
+// Phones: copy gets its own clear band on top and the photo starts below it,
+// fading in so there is no seam. sm+: photo fills the card, copy sits in a corner.
+const BANNER_IMG =
+  "absolute inset-x-0 bottom-0 h-[calc(100%-200px)] w-full object-cover max-sm:[-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_14%)] max-sm:[mask-image:linear-gradient(to_bottom,transparent,#000_14%)] sm:inset-0 sm:h-full";
+
 export function EditorialBanner() {
   return (
     <Block>
@@ -33,12 +51,12 @@ export function EditorialBanner() {
           loading="lazy"
           width={2400}
           height={1616}
-          className="absolute inset-0 size-full object-cover object-[62%_50%] sm:object-center"
+          className={`${BANNER_IMG} object-[62%_50%] sm:object-center`}
         />
-        {/* copy sits in the empty white space, top-left */}
-        <div className="relative max-w-sm p-7 text-plum sm:p-12 md:max-w-md md:p-16">
-          <h2 className="section-title sm:text-[2.1rem]">your foundation to plae</h2>
-          <p className="mt-4 text-sm leading-relaxed text-plum/75">
+        <CornerHaze side="left" rgb="244,244,244" />
+        <div className="relative p-7 text-plum sm:w-[40%] sm:p-8 lg:p-14">
+          <h2 className="section-title lg:text-[2.1rem]">your foundation to plae</h2>
+          <p className="mt-3 text-sm leading-relaxed text-plum/85">
             Movement was never meant to look the same.
             <br />
             Plae with it. Make it yours.
@@ -46,7 +64,7 @@ export function EditorialBanner() {
           <Link
             to="/collection/$handle"
             params={{ handle: "mats" }}
-            className="pill-line mt-6 hover:bg-plum hover:text-cream"
+            className="pill-line mt-5 hover:bg-plum hover:text-cream"
           >
             shop mats
           </Link>
@@ -56,7 +74,7 @@ export function EditorialBanner() {
   );
 }
 
-/* ── beige copy panel left, photo right ──────────────────────────────── */
+/* ── bottles: same layout, copy in the top-right over the wall ───────── */
 export function SplitFeature() {
   return (
     <Block>
@@ -67,18 +85,18 @@ export function SplitFeature() {
           loading="lazy"
           width={1400}
           height={2489}
-          className="absolute inset-0 size-full object-cover object-[50%_4%] sm:object-[50%_28%]"
+          className={`${BANNER_IMG} object-[50%_12%] sm:object-[50%_28%]`}
         />
-        {/* copy sits in the white wall, top-right, clear of the model */}
-        <div className="relative ml-auto max-w-sm p-7 text-plum sm:p-12 md:p-16">
-          <h2 className="section-title sm:text-[2.1rem]">made for your next plae.</h2>
-          <p className="mt-4 text-sm leading-relaxed text-plum/75">
+        <CornerHaze side="right" rgb="255,255,255" />
+        <div className="relative p-7 text-plum sm:ml-auto sm:w-[40%] sm:p-8 sm:pl-0 lg:p-14 lg:pl-0">
+          <h2 className="section-title lg:text-[2.1rem]">made for your next plae.</h2>
+          <p className="mt-3 text-sm leading-relaxed text-plum/85">
             Your bottle made for your next plae
           </p>
           <Link
             to="/collection/$handle"
             params={{ handle: "water-bottles" }}
-            className="pill-line mt-6 hover:bg-plum hover:text-cream"
+            className="pill-line mt-5 hover:bg-plum hover:text-cream"
           >
             shop bottles
           </Link>
