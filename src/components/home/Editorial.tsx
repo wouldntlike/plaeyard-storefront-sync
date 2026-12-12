@@ -13,7 +13,6 @@ import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
 import bottlesTrio from "@/assets/bottles-trio.jpg";
 import igMatSquat from "@/assets/community/ig-mat-squat.jpg";
 import igBottles from "@/assets/community/ig-bottles.jpg";
-import igReformer from "@/assets/community/ig-reformer.jpg";
 import igPuzzle from "@/assets/community/ig-puzzle.jpg";
 import igLaptop from "@/assets/community/ig-laptop.jpg";
 
@@ -151,11 +150,6 @@ const COMMUNITY_SHOTS = [
     src: igBottles,
     alt: "Pink, cream and raspberry plae bottles on a shelf",
     href: "https://www.instagram.com/reel/DboAvMBBPEf/",
-  },
-  {
-    src: igReformer,
-    alt: "Sitting on a pilates reformer above a plaeyard mat",
-    href: "https://www.instagram.com/p/DdpCYJdltte/",
   },
   {
     src: igPuzzle,
