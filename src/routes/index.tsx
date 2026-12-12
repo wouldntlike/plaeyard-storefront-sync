@@ -36,7 +36,7 @@ function Index() {
   return (
     <SiteLayout overlayHeader>
       <section className="mx-3 mt-2 sm:mx-4">
-        <div className="frame relative isolate h-[85svh] min-h-[650px] sm:aspect-[34/25] sm:h-auto sm:min-h-0">
+        <div className="frame relative isolate aspect-[34/25]">
           <img
             src={heroPhoto}
             alt="Woman in pink and white athletic wear resting on a rolled plum plaeyard yoga mat"
@@ -46,11 +46,11 @@ function Index() {
           />
           {/* soft top + bottom shade so the floating nav and copy stay readable */}
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-plum/35 via-transparent to-plum/45" />
-          <div className="absolute bottom-0 left-0 p-6 text-cream sm:p-9">
-            <h1 className="text-display text-[1.75rem] font-medium tracking-tight normal-case sm:text-[2.1rem]">
+          <div className="absolute bottom-0 left-0 p-5 text-cream sm:p-9">
+            <h1 className="text-display text-[1.3rem] font-medium tracking-tight normal-case sm:text-[2.1rem]">
               your playground of movement.
             </h1>
-            <Link to="/shop" className="pill-line mt-4 hover:bg-cream hover:text-plum">
+            <Link to="/shop" className="pill-line mt-3 hover:bg-cream hover:text-plum sm:mt-4">
               shop the collection
             </Link>
           </div>
