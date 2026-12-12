@@ -82,7 +82,7 @@ export function SplitFeature() {
       <div className="frame relative flex flex-col bg-[#fcf0f6] lg:aspect-[3/2] lg:flex-row">
         <div className="absolute inset-x-0 top-0 z-10 flex min-w-0 flex-col justify-start px-5 pt-4 text-plum sm:p-7 lg:static lg:flex-1 lg:p-14">
           <h2 className="section-title text-[1.25rem] sm:text-[1.5rem] lg:text-[2.1rem]">made for your next plae.</h2>
-          <p className="mt-0.5 text-xs text-plum/85 sm:mt-3 sm:text-sm sm:leading-relaxed">
+          <p className="mt-3 text-xs text-plum/85 sm:text-sm sm:leading-relaxed">
             Your bottle made for your next plae
           </p>
           <Link
