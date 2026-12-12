@@ -55,32 +55,20 @@ function Bubble({
   outline?: boolean;
 }) {
   if (dark) {
-    return (
-      <section className="rounded-[28px] border-2 border-blush bg-plum p-6 text-blush shadow-card sm:p-10">
-        {children}
-      </section>
-    );
+    return <section className="rounded-[14px] bg-plum p-6 text-cream sm:p-10">{children}</section>;
   }
   return (
-    <section
-      className={`rounded-[28px] p-6 shadow-card sm:p-10 ${
-        outline ? "border-2 border-blush bg-transparent" : "bg-blush-soft"
-      }`}
-    >
+    <section className={`rounded-[14px] p-6 sm:p-10 ${outline ? "bg-[#f5f5f5]" : "bg-panel"}`}>
       {title && (
         <h2
-          className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${
-            outline ? "bg-blush text-plum" : "bg-plum text-blush"
-          }`}
+          className={`inline-block w-fit max-w-full rounded-full px-3.5 py-1.5 text-display text-[clamp(8px,4vw_-_4px,14px)] font-bold leading-snug text-nowrap sm:px-4 sm:py-1.5 sm:text-[17px] ${"bg-plum text-cream"}`}
         >
           {title}
         </h2>
       )}
       {support && (
         <p
-          className={`mt-4 font-semibold italic leading-snug ${
-            outline ? "text-blush" : "text-plum"
-          } ${
+          className={`mt-4 font-semibold italic leading-snug ${"text-plum"} ${
             supportNowrap
               ? "text-nowrap text-[clamp(9px,4.4vw_-_4px,13px)] sm:text-[15px]"
               : "text-[13px] sm:text-[15px]"
@@ -90,9 +78,7 @@ function Bubble({
         </p>
       )}
       <div
-        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed sm:text-[18px] ${
-          outline ? "text-blush" : "text-plum/80"
-        }`}
+        className={`${title || support ? "mt-5" : ""} space-y-5 text-[16px] leading-relaxed sm:text-[18px] ${"text-plum/80"}`}
       >
         {children}
       </div>
@@ -226,10 +212,10 @@ function MeetTheFounder() {
         <p>{"\n"}</p>
       </Bubble>
       <Bubble dark>
-        <p className="text-display whitespace-pre-wrap text-xl font-bold text-blush sm:text-2xl">
+        <p className="text-display whitespace-pre-wrap text-xl font-bold text-cream sm:text-2xl">
           {"the world is your plaeyard.\ncome as you are.\nyour foundation to plae."}
         </p>
-        <p className="text-blush">{"— Alyssa marie, founder of plaeyard\n"}</p>
+        <p className="text-cream/70">{"— Alyssa marie, founder of plaeyard\n"}</p>
       </Bubble>
     </>
   );
@@ -299,9 +285,9 @@ function About() {
 
   return (
     <SiteLayout>
-      <div ref={topRef} className="bg-plum">
+      <div ref={topRef} className="bg-background">
         <div
-          className="sticky z-40 border-b border-plum/10 bg-blush-soft/95 backdrop-blur-xl"
+          className="sticky z-40 border-b border-plum/10 bg-white/90 backdrop-blur-xl"
           style={{ top: headerH }}
         >
           <div className="relative mx-auto max-w-3xl">
@@ -339,7 +325,7 @@ function About() {
             </div>
             <div
               aria-hidden
-              className={`pointer-events-none absolute inset-y-0 right-0 w-14 items-center justify-end bg-gradient-to-l from-blush-soft to-transparent pr-2 sm:hidden ${
+              className={`pointer-events-none absolute inset-y-0 right-0 w-14 items-center justify-end bg-gradient-to-l from-white to-transparent pr-2 sm:hidden ${
                 canScrollRight ? "flex" : "hidden"
               }`}
             >
@@ -349,8 +335,8 @@ function About() {
         </div>
 
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20">
-          <h1 className="text-display text-4xl text-blush sm:text-5xl">About Plaeyard</h1>
-          <div className="mx-auto mt-8 w-full max-w-[224px] overflow-hidden rounded-[20px] border-2 border-blush bg-cream shadow-card">
+          <h1 className="text-display text-4xl text-plum sm:text-5xl">About Plaeyard</h1>
+          <div className="mx-auto mt-8 w-full max-w-[224px] overflow-hidden rounded-[14px] bg-[#f5f5f5] shadow-card">
             <img
               src={founderPhoto}
               alt="Alyssa, founder of plaeyard, holding a cream plae bottle"
