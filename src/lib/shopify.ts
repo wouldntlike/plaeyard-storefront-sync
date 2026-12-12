@@ -1,9 +1,15 @@
 import { toast } from "sonner";
 
 export const SHOPIFY_API_VERSION = "2025-07";
-export const SHOPIFY_STORE_PERMANENT_DOMAIN = "rttq6t-id.myshopify.com";
+// Storefront API settings. Set VITE_SHOPIFY_STORE_DOMAIN and
+// VITE_SHOPIFY_STOREFRONT_TOKEN (e.g. in Vercel env vars) to override the
+// defaults without a code change. The Storefront token is a public,
+// read-only token meant for browser use; never put an Admin (shpat_) token here.
+export const SHOPIFY_STORE_PERMANENT_DOMAIN =
+  import.meta.env["VITE_SHOPIFY_STORE_DOMAIN"] || "rttq6t-id.myshopify.com";
 export const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-export const SHOPIFY_STOREFRONT_TOKEN = "019a938c794a0134fb8db280cefb3f26";
+export const SHOPIFY_STOREFRONT_TOKEN =
+  import.meta.env["VITE_SHOPIFY_STOREFRONT_TOKEN"] || "019a938c794a0134fb8db280cefb3f26";
 
 export interface ShopifyProduct {
   node: {
