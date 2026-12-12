@@ -2,11 +2,20 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestUrl, useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
 
-type GateSession = { unlocked?: boolean };
+type GateSession = { unlocked?: boolean; previewGate?: boolean };
+
+// Cookie-signing secret. Uses SESSION_SECRET when set (32+ chars); otherwise derives one
+// from SITE_PASSWORD, so changing the password also signs everyone out.
+function sessionSecret() {
+  const explicit = process.env["SESSION_SECRET"]?.trim();
+  if (explicit && explicit.length >= 32) return explicit;
+  const seed = process.env["SITE_PASSWORD"]?.trim() || "plaeyard-gate-locked";
+  return createHash("sha256").update(`plaeyard-gate:${seed}`, "utf8").digest("hex");
+}
 
 function sessionConfig() {
   return {
-    password: process.env["SESSION_SECRET"]!,
+    password: sessionSecret(),
     name: "plaeyard-gate",
     maxAge: 60 * 60 * 24 * 30,
     // "none" so the unlock cookie also works inside the editor preview frame.
@@ -35,15 +44,27 @@ function isPreviewHost(hostname: string) {
   );
 }
 
-// Launch switch: true = the full store is public on every domain.
-// Set back to false to put the coming-soon page (with password unlock) in front again.
-const STORE_IS_LIVE = true;
+// Launch switch: set the STORE_IS_LIVE env var to "true" in Vercel to open the full store
+// to everyone. Anything else (or unset) keeps the coming-soon page + password in front.
+function storeIsLive() {
+  return process.env["STORE_IS_LIVE"]?.trim().toLowerCase() === "true";
+}
 
 export const getGateStatus = createServerFn({ method: "GET" }).handler(async () => {
-  if (STORE_IS_LIVE) return { unlocked: true };
-  if (isPreviewHost(getRequestUrl().hostname)) return { unlocked: true };
+  if (storeIsLive()) return { unlocked: true };
+  const url = getRequestUrl();
   const session = await useSession<GateSession>(sessionConfig());
-  return { unlocked: !!session.data.unlocked };
+  if (session.data.unlocked) return { unlocked: true };
+  if (isPreviewHost(url.hostname)) {
+    // Preview URLs skip the gate, unless opened once with ?gate=on to test the locked view
+    // (?gate=off turns it back off for that browser).
+    const flag = url.searchParams.get("gate");
+    if (flag === "on" && !session.data.previewGate) await session.update({ previewGate: true });
+    if (flag === "off" && session.data.previewGate) await session.update({ previewGate: false });
+    const previewGate = flag === "on" || (flag !== "off" && !!session.data.previewGate);
+    return { unlocked: !previewGate };
+  }
+  return { unlocked: false };
 });
 
 export const unlockSite = createServerFn({ method: "POST" })
