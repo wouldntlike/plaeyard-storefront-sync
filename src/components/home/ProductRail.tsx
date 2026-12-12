@@ -44,7 +44,7 @@ export function ProductRail({
 
   return (
     <section className="pt-16 pb-4 sm:pt-20">
-      <h2 className="section-title text-center text-plum normal-case">{title}</h2>
+      <h2 className="section-title text-center text-plum">{title}</h2>
 
       <div className="relative mt-8 sm:mt-10">
         {isLoading ? (
