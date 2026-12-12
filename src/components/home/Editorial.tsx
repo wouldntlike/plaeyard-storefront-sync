@@ -190,7 +190,7 @@ export function CommunityCarousel() {
 
   return (
     <Block>
-      <div className="frame bg-panel py-7 text-plum sm:py-9">
+      <div className="frame bg-white py-7 text-plum sm:py-9">
         <div className="flex items-center justify-between gap-4 px-6 sm:px-7">
           <h2 className="section-title sm:text-[1.9rem]">you + plaeyard</h2>
           <a
