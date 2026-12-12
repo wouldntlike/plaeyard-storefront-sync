@@ -273,7 +273,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
           )}
         </div>
 
-        <div className={`mt-auto px-6 pt-4 ${colorVariants.length ? "pb-3" : "pb-6"}`}>
+        <div className="mt-auto px-6 pt-4 pb-3">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="truncate font-sans text-sm font-bold tracking-wide uppercase">
               {node.title}
@@ -290,7 +290,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
       </Link>
 
       {colorVariants.length > 0 && (
-        <div className="flex items-center gap-2.5 px-6 pb-6" role="radiogroup" aria-label="colour">
+        <div className="flex items-center gap-2.5 px-6 pb-3" role="radiogroup" aria-label="colour">
           {colorVariants.map((v) => {
             const label = colorLabel(v.title);
             const on = v.id === activeId;
@@ -317,8 +317,8 @@ function RailCard({ product }: { product: ShopifyProduct }) {
         </div>
       )}
 
-      {/* quick action: always on touch, on hover with a mouse */}
-      <div className="absolute inset-x-6 top-[58%] transition-opacity duration-200 sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
+      {/* add to bag / notify me, under the product details */}
+      <div className="px-6 pt-1 pb-6">
         {soldOut ? (
           notify ? (
             <EmailCapture
@@ -330,7 +330,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
           ) : (
             <button
               onClick={() => setNotify(true)}
-              className="pill-line w-full border-plum bg-cream/90 text-plum backdrop-blur hover:bg-plum hover:text-cream"
+              className="pill-line w-full border-plum text-plum hover:bg-plum hover:text-cream"
             >
               notify me
             </button>
@@ -339,7 +339,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
           <button
             onClick={handleAdd}
             disabled={adding || !variant}
-            className="pill-line w-full border-plum bg-cream/90 text-plum backdrop-blur hover:bg-plum hover:text-cream disabled:opacity-60"
+            className="pill-line w-full border-plum text-plum hover:bg-plum hover:text-cream disabled:opacity-60"
           >
             {adding ? <Loader2 className="size-4 animate-spin" /> : "add to bag"}
           </button>
