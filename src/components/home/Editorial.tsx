@@ -60,31 +60,28 @@ export function EditorialBanner() {
 export function SplitFeature() {
   return (
     <Block>
-      <div className="frame grid bg-[#fcf0f6] shadow-[0_2px_6px_rgba(56,21,33,0.06),0_18px_40px_-10px_rgba(56,21,33,0.22)] md:aspect-[17/10] md:grid-cols-2">
-        <div className="order-2 flex flex-col justify-end p-7 text-plum sm:p-10 md:order-1">
-          <h2 className="text-display text-3xl font-bold sm:text-[2.1rem]">
-            made for your next plae.
-          </h2>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-plum/75">
+      <div className="frame relative h-[560px] bg-white sm:aspect-[3/2] sm:h-auto">
+        <img
+          src={bottlesPhoto}
+          alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
+          loading="lazy"
+          width={1400}
+          height={2489}
+          className="absolute inset-0 size-full object-cover object-[50%_4%] sm:object-[50%_36%]"
+        />
+        {/* copy sits in the white wall, top-right, clear of the model */}
+        <div className="relative ml-auto max-w-sm p-7 text-plum sm:p-12 md:max-w-md md:p-16">
+          <h2 className="section-title sm:text-[2.1rem]">made for your next plae.</h2>
+          <p className="mt-4 text-sm leading-relaxed text-plum/75">
             Your bottle made for your next plae
           </p>
           <Link
             to="/collection/$handle"
             params={{ handle: "water-bottles" }}
-            className="pill-line mt-6 self-start hover:bg-plum hover:text-cream"
+            className="pill-line mt-6 hover:bg-plum hover:text-cream"
           >
             shop bottles
           </Link>
-        </div>
-        <div className="relative order-1 aspect-[4/5] md:order-2 md:aspect-auto">
-          <img
-            src={bottlesPhoto}
-            alt="Model on a plum plaeyard mat holding a cream plae bottle, with pink and raspberry bottles beside her"
-            loading="lazy"
-            width={1400}
-            height={2489}
-            className="absolute inset-0 size-full object-cover object-[50%_42%]"
-          />
         </div>
       </div>
     </Block>
