@@ -1,4 +1,4 @@
-import heroAsset from "@/assets/plaeyard-hero-mat-v2.png.asset.json";
+import heroSrc from "@/assets/coming-soon-mat.jpg";
 import wordmarkSrc from "@/assets/plaeyard-wordmark.png";
 import { EmailCapture } from "./EmailCapture";
 import { PasswordUnlock } from "./PasswordUnlock";
@@ -7,10 +7,10 @@ export function ComingSoon() {
   return (
     <main className="relative isolate flex min-h-screen overflow-hidden bg-plum">
       <img
-        src={heroAsset.url}
-        alt="woman carrying a rolled plaeyard mat by the water"
-        width={1400}
-        height={1824}
+        src={heroSrc}
+        alt="woman holding a rolled plum plaeyard mat"
+        width={1080}
+        height={1361}
         className="absolute inset-0 size-full object-cover object-center"
       />
       <div className="hero-scrim absolute inset-0" />
