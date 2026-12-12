@@ -5,13 +5,13 @@ import { PasswordUnlock } from "./PasswordUnlock";
 
 export function ComingSoon() {
   return (
-    <main className="relative isolate flex min-h-screen overflow-hidden bg-plum">
+    <main className="relative isolate flex min-h-screen overflow-hidden bg-plum md:bg-[#eeeeee]">
       <img
         src={heroSrc}
-        alt="woman holding a rolled plum plaeyard mat"
-        width={1080}
-        height={1361}
-        className="absolute inset-0 size-full object-cover object-center"
+        alt="woman holding a plum plaeyard mat"
+        width={1400}
+        height={2101}
+        className="absolute inset-0 size-full object-cover object-[50%_30%] md:object-contain md:object-right"
       />
       <div className="hero-scrim absolute inset-0" />
 
