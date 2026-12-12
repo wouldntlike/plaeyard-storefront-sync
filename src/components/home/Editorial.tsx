@@ -67,10 +67,10 @@ export function SplitFeature() {
           loading="lazy"
           width={1400}
           height={2489}
-          className="absolute inset-0 size-full object-cover object-[50%_4%] sm:object-[50%_36%]"
+          className="absolute inset-0 size-full object-cover object-[50%_4%] sm:object-[50%_28%]"
         />
         {/* copy sits in the white wall, top-right, clear of the model */}
-        <div className="relative ml-auto max-w-sm p-7 text-plum sm:p-12 md:max-w-md md:p-16">
+        <div className="relative ml-auto max-w-sm p-7 text-plum sm:p-12 md:p-16">
           <h2 className="section-title sm:text-[2.1rem]">made for your next plae.</h2>
           <p className="mt-4 text-sm leading-relaxed text-plum/75">
             Your bottle made for your next plae
