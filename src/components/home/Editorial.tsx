@@ -85,7 +85,7 @@ export function SplitFeature() {
           loading="lazy"
           width={1400}
           height={2489}
-          className={`${BANNER_IMG} object-[50%_12%] sm:object-[50%_28%]`}
+          className={`${BANNER_IMG} object-[50%_18%] sm:object-[50%_28%]`}
         />
         <CornerHaze side="right" rgb="255,255,255" />
         <div className="relative p-7 text-plum sm:ml-auto sm:w-[40%] sm:p-8 sm:pl-0 lg:p-14 lg:pl-0">
