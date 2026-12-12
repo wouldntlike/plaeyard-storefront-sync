@@ -135,13 +135,6 @@ export function LineupBanner() {
           <h2 className="text-display text-2xl font-medium tracking-tight normal-case sm:text-[2.6rem]">
             A place to Plae
           </h2>
-          <Link
-            to="/collection/$handle"
-            params={{ handle: "clothing" }}
-            className="pill-line mt-3 hover:bg-cream hover:text-plum sm:mt-4"
-          >
-            shop clothing
-          </Link>
         </div>
       </div>
     </Block>
