@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import {
+  colorLabel,
   colorSlug,
-  expandColorCards,
   fetchProducts,
   formatPrice,
   splitDescription,
@@ -30,7 +30,8 @@ export function ProductRail({
     queryKey: ["products", "all"],
     queryFn: () => fetchProducts(50),
   });
-  const products = expandColorCards(data ?? []).filter(filter);
+  // one card per Shopify product; colours are chosen on the card
+  const products = (data ?? []).filter(filter);
   const scroller = useRef<HTMLDivElement>(null);
 
   const nudge = (dir: 1 | -1) => {
@@ -96,6 +97,15 @@ function RailArrow({ side, onClick }: { side: "left" | "right"; onClick: () => v
     </button>
   );
 }
+
+// Swatch fill per colour name (as shown by colorLabel).
+const SWATCH: Record<string, string> = {
+  pink: "#e3b2bc",
+  raspberry: "#8e2236",
+  burgundy: "#8e2236",
+  cream: "#efe6d4",
+};
+const SWATCH_ORDER = ["pink", "raspberry", "cream"];
 
 // The big word in the tile's corner: what the thing *is*.
 const KIND_WORDS = [
@@ -183,16 +193,26 @@ function useBackdropLift(url: string | undefined) {
 
 function RailCard({ product }: { product: ShopifyProduct }) {
   const node = product.node;
-  const image = node.images.edges[0]?.node;
+  const variants = node.variants.edges.map((e) => e.node);
+  // Colour variants (only when the product has a Color option with 2+ values)
+  const hasColors = node.options.some(
+    (o) => o.name.toLowerCase() === "color" && o.values.length > 1,
+  );
+  const colorVariants = hasColors
+    ? [...variants].sort(
+        (a, b) =>
+          (SWATCH_ORDER.indexOf(colorLabel(a.title)) + 1 || 99) -
+          (SWATCH_ORDER.indexOf(colorLabel(b.title)) + 1 || 99),
+      )
+    : [];
+  const [activeId, setActiveId] = useState<string | undefined>(
+    () => (colorVariants.find((v) => v.availableForSale) ?? colorVariants[0])?.id,
+  );
+  const activeColor = colorVariants.find((v) => v.id === activeId);
+  const variant = activeColor ?? variants.find((v) => v.availableForSale) ?? variants[0];
+  const image = activeColor?.image ?? node.images.edges[0]?.node;
   const lift = useBackdropLift(image?.url);
-  const cardVariant = product.cardVariantId
-    ? node.variants.edges.find((v) => v.node.id === product.cardVariantId)?.node
-    : undefined;
-  const variant =
-    cardVariant ??
-    node.variants.edges.find((v) => v.node.availableForSale)?.node ??
-    node.variants.edges[0]?.node;
-  const linkSearch = cardVariant ? { color: colorSlug(cardVariant.title) } : {};
+  const linkSearch = activeColor ? { color: colorSlug(activeColor.title) } : {};
   const soldOut = !node.availableForSale;
 
   const addItem = useCartStore((s) => s.addItem);
@@ -255,7 +275,7 @@ function RailCard({ product }: { product: ShopifyProduct }) {
           )}
         </div>
 
-        <div className="mt-auto px-6 pt-4 pb-6">
+        <div className={`mt-auto px-6 pt-4 ${colorVariants.length ? "pb-3" : "pb-6"}`}>
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="truncate font-sans text-sm font-bold tracking-wide uppercase">
               {node.title}
@@ -270,6 +290,34 @@ function RailCard({ product }: { product: ShopifyProduct }) {
           {line && <p className="mt-1 line-clamp-1 text-[13px] text-plum/60">{line}</p>}
         </div>
       </Link>
+
+      {colorVariants.length > 0 && (
+        <div className="flex items-center gap-2.5 px-6 pb-6" role="radiogroup" aria-label="colour">
+          {colorVariants.map((v) => {
+            const label = colorLabel(v.title);
+            const on = v.id === activeId;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                aria-label={label}
+                title={label}
+                onClick={() => setActiveId(v.id)}
+                onMouseEnter={() => setActiveId(v.id)}
+                className={`size-5 rounded-full border border-plum/15 ring-offset-2 ring-offset-[#f5f5f5] transition-shadow ${
+                  on ? "ring-1 ring-plum" : "hover:ring-1 hover:ring-plum/40"
+                } ${v.availableForSale ? "" : "opacity-45"}`}
+                style={{ backgroundColor: SWATCH[label] ?? "#ccc" }}
+              />
+            );
+          })}
+          {activeColor && (
+            <span className="ml-1 text-[12px] text-plum/60">{colorLabel(activeColor.title)}</span>
+          )}
+        </div>
+      )}
 
       {/* quick action: always on touch, on hover with a mouse */}
       <div className="absolute inset-x-6 top-[58%] transition-opacity duration-200 sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
