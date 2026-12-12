@@ -79,8 +79,8 @@ export function EditorialBanner() {
 export function SplitFeature() {
   return (
     <Block>
-      <div className="frame relative flex flex-col bg-[#fcf0f6] sm:aspect-[3/2] sm:flex-row">
-        <div className="absolute inset-x-0 top-0 z-10 flex min-w-0 flex-col justify-start px-5 pt-4 text-plum sm:static sm:flex-1 sm:p-8 lg:p-14">
+      <div className="frame relative flex flex-col bg-[#fcf0f6] lg:aspect-[3/2] lg:flex-row">
+        <div className="absolute inset-x-0 top-0 z-10 flex min-w-0 flex-col justify-start px-5 pt-4 text-plum sm:p-7 lg:static lg:flex-1 lg:p-14">
           <h2 className="section-title text-[1.25rem] sm:text-[1.5rem] lg:text-[2.1rem]">made for your next plae.</h2>
           <p className="mt-0.5 text-xs text-plum/85 sm:mt-3 sm:text-sm sm:leading-relaxed">
             Your bottle made for your next plae
@@ -100,7 +100,7 @@ export function SplitFeature() {
           loading="lazy"
           width={1600}
           height={1877}
-          className="block h-auto w-full sm:h-full sm:w-auto sm:shrink-0"
+          className="block h-auto w-full lg:h-full lg:w-auto lg:shrink-0"
         />
       </div>
     </Block>
