@@ -266,11 +266,6 @@ const VALUES = [
     body: "come plae with us. events, meetups and people who move like you.",
     to: "/community" as const,
   },
-  {
-    title: "find your plae",
-    body: "not sure where to start? answer a few questions and we'll point the way.",
-    to: "/find-your-plae" as const,
-  },
 ];
 
 export function ValuesSplit() {

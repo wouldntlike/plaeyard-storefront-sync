@@ -172,12 +172,6 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 >
                   plae me?
                 </button>
-                <button
-                  onClick={() => closeAndGo("/find-your-plae")}
-                  className="pill-line hover:bg-plum hover:text-cream"
-                >
-                  find your plae?
-                </button>
               </div>
 
               <nav className="mt-6 flex flex-col gap-4 rounded-[12px] bg-tile px-5 py-6">

@@ -15,7 +15,6 @@ const SOCIAL = [
 const SUPPORT = [
   { label: "order support", to: "/order-support" },
   { label: "shipping & returns", to: "/shipping-returns" },
-  { label: "find your plae", to: "/find-your-plae" },
 ] as const;
 
 /** rhode-style footer: one inset panel with newsletter + link columns. */
