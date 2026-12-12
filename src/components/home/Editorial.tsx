@@ -80,25 +80,19 @@ export function SplitFeature() {
   return (
     <Block>
       <div className="frame relative flex flex-col bg-[#fcf0f6] sm:aspect-[3/2] sm:flex-row">
-        <div className="absolute inset-x-0 top-0 z-10 flex min-w-0 flex-col justify-start p-7 text-plum sm:static sm:flex-1 sm:p-8 lg:p-14">
-          <h2 className="section-title lg:text-[2.1rem]">made for your next plae.</h2>
-          <p className="mt-3 text-sm leading-relaxed text-plum/85">
+        <div className="absolute inset-x-0 top-0 z-10 flex min-w-0 flex-col justify-start px-5 pt-4 text-plum sm:static sm:flex-1 sm:p-8 lg:p-14">
+          <h2 className="section-title text-[1.25rem] sm:text-[1.5rem] lg:text-[2.1rem]">made for your next plae.</h2>
+          <p className="mt-0.5 text-xs text-plum/85 sm:mt-3 sm:text-sm sm:leading-relaxed">
             Your bottle made for your next plae
           </p>
           <Link
             to="/collection/$handle"
             params={{ handle: "water-bottles" }}
-            className="pill-line mt-5 self-start hover:bg-plum hover:text-cream"
+            className="pill-line mt-2 h-[1.85rem] self-start px-5 hover:bg-plum hover:text-cream sm:mt-5 sm:h-[2.1rem] sm:px-[1.6rem]"
           >
             shop bottles
           </Link>
         </div>
-        {/* phones: a little extra of the photo's own white backdrop above it, so the copy clears her head */}
-        <div
-          aria-hidden="true"
-          className="h-12 bg-top bg-no-repeat sm:hidden"
-          style={{ backgroundImage: `url(${bottlesPhoto})`, backgroundSize: "100% auto" }}
-        />
         {/* full photo: natural shape on phones, full card height on larger screens */}
         <img
           src={bottlesPhoto}
