@@ -8,7 +8,6 @@ export const SEARCH_PAGES = [
   { title: "coming soon", to: "/collection/coming-soon", keywords: "coming to plae restock sold out" },
   { title: "about", to: "/about", keywords: "about us founder alyssa story what plae means" },
   { title: "community events", to: "/community", keywords: "community events movement" },
-  { title: "find your plae", to: "/find-your-plae", keywords: "quiz questionnaire find your plae" },
   { title: "plae me?", to: "/plae-me", keywords: "scratch surprise plae me" },
   { title: "shipping & returns", to: "/shipping-returns", keywords: "delivery shipping returns tax policy final sale" },
   { title: "order support", to: "/order-support", keywords: "contact help order support" },
