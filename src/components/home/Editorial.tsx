@@ -117,7 +117,7 @@ export function SplitFeature() {
 export function LineupBanner() {
   return (
     <Block>
-      <div className="frame relative h-[460px] bg-plum sm:aspect-[1078/542] sm:h-auto">
+      <div className="frame relative aspect-[1078/542] bg-plum">
         <video
           aria-hidden="true"
           autoPlay
@@ -131,14 +131,14 @@ export function LineupBanner() {
           <source src={clothingVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-plum/55 via-plum/10 to-transparent" />
-        <div className="relative p-6 text-cream sm:p-8">
-          <h2 className="text-display text-3xl font-medium tracking-tight normal-case sm:text-[2.6rem]">
+        <div className="relative p-5 text-cream sm:p-8">
+          <h2 className="text-display text-2xl font-medium tracking-tight normal-case sm:text-[2.6rem]">
             A place to Plae
           </h2>
           <Link
             to="/collection/$handle"
             params={{ handle: "clothing" }}
-            className="pill-line mt-4 hover:bg-cream hover:text-plum"
+            className="pill-line mt-3 hover:bg-cream hover:text-plum sm:mt-4"
           >
             shop clothing
           </Link>
