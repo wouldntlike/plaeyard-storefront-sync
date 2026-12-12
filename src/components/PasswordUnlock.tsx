@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { unlockSite } from "@/lib/gate.functions";
 import { PillButton } from "./PillButton";
 
 export function PasswordUnlock() {
-  const router = useRouter();
   const unlock = useServerFn(unlockSite);
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
@@ -31,7 +29,8 @@ export function PasswordUnlock() {
     setError(false);
     try {
       const { ok } = await unlock({ data: { password } });
-      if (ok) await router.invalidate();
+      // Always land on the home page after unlocking, whatever URL they arrived on.
+      if (ok) window.location.assign("/");
       else setError(true);
     } catch {
       setError(true);
