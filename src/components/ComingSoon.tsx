@@ -5,17 +5,17 @@ import { PasswordUnlock } from "./PasswordUnlock";
 
 export function ComingSoon() {
   return (
-    <main className="relative isolate flex min-h-screen overflow-hidden bg-plum md:bg-[#eeeeee]">
+    <main className="fixed inset-0 isolate flex h-dvh w-full overflow-hidden overscroll-none bg-plum">
       <img
         src={heroSrc}
         alt="woman holding a plum plaeyard mat"
         width={1400}
         height={2101}
-        className="absolute inset-0 size-full object-cover object-[50%_30%] md:object-contain md:object-right"
+        className="absolute inset-0 size-full object-cover object-[50%_30%]"
       />
       <div className="hero-scrim absolute inset-0" />
 
-      <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-between px-5 py-7 sm:px-8 sm:py-9">
+      <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 py-7 sm:px-8 sm:py-9">
         <img
           src={wordmarkSrc}
           alt="plaeyard"
