@@ -6,7 +6,7 @@
 
 /*
  * plaeyard design system.
- * plum #612638 / blush #E395A6 / cream #FBF7F5
+ * plum #381521 / blush #E395A6 / cream #FBF7F5
  */
 
 @theme inline {
@@ -70,9 +70,9 @@
 :root {
   --radius: 0.75rem;
 
-  --plum: #612638;
-  --plum-deep: #4f1e2d;
-  --plum-soft: #74344a;
+  --plum: oklch(0.2534 0.0577 0.45);
+  --plum-deep: oklch(0.2144 0.0469 358.42);
+  --plum-soft: oklch(0.313 0.0729 2.15);
   --blush: oklch(0.7525 0.096 5.4);
   --blush-soft: oklch(0.8791 0.058 356.42);
   --cream: oklch(0.9787 0.0051 48.69);
@@ -81,19 +81,19 @@
   --panel: oklch(0.94 0.012 50);
 
   --background: oklch(1 0 0);
-  --foreground: #612638;
+  --foreground: oklch(0.2534 0.0577 0.45);
   --card: oklch(1 0 0);
-  --card-foreground: #612638;
+  --card-foreground: oklch(0.2534 0.0577 0.45);
   --popover: oklch(0.9787 0.0051 48.69);
-  --popover-foreground: #612638;
-  --primary: #612638;
+  --popover-foreground: oklch(0.2534 0.0577 0.45);
+  --primary: oklch(0.2534 0.0577 0.45);
   --primary-foreground: oklch(0.9787 0.0051 48.69);
   --secondary: oklch(0.7525 0.096 5.4);
-  --secondary-foreground: #612638;
+  --secondary-foreground: oklch(0.2534 0.0577 0.45);
   --muted: oklch(0.9456 0.0092 40);
   --muted-foreground: oklch(0.5 0.035 2);
   --accent: oklch(0.7525 0.096 5.4);
-  --accent-foreground: #612638;
+  --accent-foreground: oklch(0.2534 0.0577 0.45);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.9787 0.0051 48.69);
   --border: oklch(0.2534 0.0577 0.45 / 12%);

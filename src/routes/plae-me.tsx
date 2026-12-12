@@ -34,7 +34,7 @@ function PlaeMe() {
     const styles = getComputedStyle(document.documentElement);
     ctx.fillStyle = styles.getPropertyValue("--color-blush").trim() || "#E395A6";
     ctx.fillRect(0, 0, rect.width, rect.height);
-    ctx.fillStyle = styles.getPropertyValue("--color-plum").trim() || "#612638";
+    ctx.fillStyle = styles.getPropertyValue("--color-plum").trim() || "#381521";
     ctx.font = "bold 22px Inter, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
