@@ -57,7 +57,7 @@ export function EditorialBanner() {
         <CornerHaze side="left" rgb="244,244,244" />
         <div className="relative p-7 text-plum sm:w-[40%] sm:p-8 lg:p-14">
           <h2 className="section-title lg:text-[2.1rem]">your foundation to plae</h2>
-          <p className="mt-3 text-sm leading-relaxed text-plum/85">
+          <p className="mt-3 text-sm leading-[1.27] text-plum/85">
             Movement was never meant to look the same.
             <br />
             Plae with it. Make it yours.
