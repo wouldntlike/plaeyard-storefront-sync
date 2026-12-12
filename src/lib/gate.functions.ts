@@ -24,6 +24,8 @@ function passwordMatches(input: string, expected: string) {
 function isPreviewHost(hostname: string) {
   const h = hostname.toLowerCase();
   if (h === "localhost" || h === "127.0.0.1") return true;
+  // Vercel preview URLs skip the gate; the real domain (plaeyard.com) stays gated.
+  if (h.endsWith(".vercel.app")) return true;
   if (h.endsWith(".lovableproject.com") || h.endsWith(".lovableproject-dev.com")) return true;
   if (/^project--[^.]+-dev\.lovable\.app$/.test(h)) return true;
   const first = h.split(".")[0] ?? "";
@@ -33,7 +35,12 @@ function isPreviewHost(hostname: string) {
   );
 }
 
+// Launch switch: true = the full store is public on every domain.
+// Set back to false to put the coming-soon page (with password unlock) in front again.
+const STORE_IS_LIVE = true;
+
 export const getGateStatus = createServerFn({ method: "GET" }).handler(async () => {
+  if (STORE_IS_LIVE) return { unlocked: true };
   if (isPreviewHost(getRequestUrl().hostname)) return { unlocked: true };
   const session = await useSession<GateSession>(sessionConfig());
   return { unlocked: !!session.data.unlocked };

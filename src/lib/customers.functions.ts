@@ -43,12 +43,8 @@ export const subscribeEmail = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     // Klaviyo is the primary email destination.
-    let klaviyoOk = false;
-    if (process.env["KLAVIYO_PRIVATE_API_KEY"]) {
-      const { sendToKlaviyo } = await import("./klaviyo.server");
-      const result = await sendToKlaviyo(data.email, data.tags);
-      klaviyoOk = result.ok;
-    }
+    const { sendToKlaviyo } = await import("./klaviyo.server");
+    const klaviyoOk = (await sendToKlaviyo(data.email, data.tags)).ok;
 
     // Prefer a dedicated admin token (raw shpat_...). The connector's online
     // token is stored as a JSON blob ({ access_token, scope, ... }) and lacks
