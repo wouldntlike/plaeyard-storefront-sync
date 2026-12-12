@@ -10,6 +10,7 @@ import clothingPoster from "@/assets/clothing-banner-poster.jpg";
 import beachPhoto from "@/assets/hero-beach.jpg";
 import matUnfurlPhoto from "@/assets/mat-unfurl.jpg";
 import bottlesPhoto from "@/assets/bottles-on-mat.jpg";
+import instagramLogo from "@/assets/instagram-logo.svg";
 import igMatSquat from "@/assets/community/ig-mat-squat.jpg";
 import igBottles from "@/assets/community/ig-bottles.jpg";
 import igPuzzle from "@/assets/community/ig-puzzle.jpg";
@@ -200,20 +201,7 @@ export function CommunityCarousel() {
             className="inline-flex shrink-0 items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-plum underline-offset-4 outline-none hover:underline focus-visible:underline"
           >
             find us on social
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              className="h-[18px] w-[18px]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
-            </svg>
+            <img src={instagramLogo} alt="" width={20} height={20} className="h-5 w-5" />
           </a>
         </div>
 
