@@ -7,7 +7,6 @@ import {
   EditorialBanner,
   LineupBanner,
   SplitFeature,
-  ValuesSplit,
 } from "@/components/home/Editorial";
 
 export const Route = createFileRoute("/")({
@@ -64,7 +63,6 @@ function Index() {
       <ProductRail title="coming to plae" filter={(p) => !p.node.availableForSale} />
       <LineupBanner />
       <CommunityCarousel />
-      <ValuesSplit />
     </SiteLayout>
   );
 }
