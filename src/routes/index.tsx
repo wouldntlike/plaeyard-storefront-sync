@@ -57,7 +57,7 @@ function Index() {
         </div>
       </section>
 
-      <ProductRail title="inside the plaeyard" filter={(p) => p.node.availableForSale} />
+      <ProductRail title="inside the Plaeyard" filter={(p) => p.node.availableForSale} />
       <EditorialBanner />
       <SplitFeature />
       <ProductRail title="coming to plae" filter={(p) => !p.node.availableForSale} />
