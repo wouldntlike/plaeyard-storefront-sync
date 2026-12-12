@@ -197,9 +197,23 @@ export function CommunityCarousel() {
             href={INSTAGRAM}
             target="_blank"
             rel="noopener noreferrer"
-            className="pill-line hover:bg-plum hover:text-cream"
+            className="inline-flex shrink-0 items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-plum underline-offset-4 outline-none hover:underline focus-visible:underline"
           >
             find us on social
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-[18px] w-[18px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
+            </svg>
           </a>
         </div>
 
